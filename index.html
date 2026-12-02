@@ -529,7 +529,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
 .bedit>span:not(.ic2){flex:1;min-width:0;font-weight:700;font-size:14px}
 .bedit input{width:140px;text-align:right;border:0;border-radius:12px;background:var(--input);padding:11px 12px;outline:none;font-weight:700}
 /* qidiruv */
-.sbox{flex:1;display:flex;align-items:center;gap:8px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 12px;color:var(--hint)}
+.sbox{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 12px;color:var(--hint)}
 .sbox input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-weight:600;font-size:15px}
 .stot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .stot div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:12px;color:var(--hint);display:flex;flex-direction:column;gap:3px}
@@ -543,6 +543,69 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
 .mrow2 b{font-size:14px;font-weight:700}
 .mrow2 small{font-size:12px;color:var(--hint)}
 :root[data-theme] #settings .card h2{font-size:14px}
+
+.cell .mine{font-style:normal;font-size:10px;font-weight:800;color:var(--inc);background:var(--inc-bg);padding:2px 6px;border-radius:6px;flex:none}
+.cell.add{border-style:dashed;color:var(--inc);justify-content:center;gap:6px}
+.newsub{grid-column:1/-1;display:flex;gap:8px}
+.newsub input{flex:1;min-width:0;border:1.5px solid var(--accent);border-radius:14px;background:var(--bg);padding:12px 14px;outline:none;font-weight:600}
+.newsub button{padding:0 16px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-weight:800}
+#freqBox .chip small{font-size:11px}
+
+.crow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--div);color:var(--text)}
+.crow:last-child{border-bottom:0}
+.crow>span:not(.ic2){flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.crow b{font-weight:700;font-size:14px} .crow small{font-size:12px;color:var(--hint)}
+.crow>svg{color:var(--hint)} .crow.hid{opacity:.5}
+.sw{width:48px;height:28px;flex:none;border-radius:99px;background:var(--track);padding:3px;display:flex;justify-content:flex-start}
+.sw i{width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw.on{background:var(--accent);justify-content:flex-end}
+.subgrid{display:flex;flex-wrap:wrap;gap:8px}
+.subc{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);overflow:hidden}
+.subc>button:first-child{padding:8px 4px 8px 13px;font-weight:700;font-size:13.5px}
+.subc em{font-style:normal;font-size:10px;font-weight:800;color:var(--inc);background:var(--inc-bg);padding:1px 5px;border-radius:5px}
+.subc .k{width:34px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--hint)}
+.subc.hid{opacity:.45;border-style:dashed} .subc.hid>button:first-child{text-decoration:line-through}
+.subc.sel{border-color:var(--accent)} .subc.sel .k{color:var(--inc)}
+.icpick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.icpick button{height:42px;border-radius:12px;background:var(--input);color:var(--text);display:flex;align-items:center;justify-content:center;border:2px solid transparent}
+.icpick button.on{border-color:var(--accent);color:var(--inc)}
+.cpick{display:flex;gap:10px;flex-wrap:wrap}
+.cpick button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;background:currentColor}
+.cpick button.on{border-color:var(--text)}
+
+#undo{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--text);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;font-size:14px;font-weight:700;z-index:10;box-shadow:0 8px 24px var(--shadow)}
+#undo button{background:var(--accent);color:var(--accent-text);border-radius:10px;padding:8px 12px;font-weight:800}
+.fee{display:flex;align-items:center;gap:10px;margin-top:10px}
+.fee span{flex:1;font-size:13px;color:var(--hint)}
+.fee input{width:150px;text-align:right;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;outline:none;font-weight:700}
+.rfl{display:flex;flex-direction:column}
+.rfl .row.on{background:var(--inc-bg);border-radius:12px;padding-left:8px;padding-right:8px}
+.split{margin-top:4px}
+.split .sl{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.split select{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;font-weight:600}
+.split input{width:120px;text-align:right;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;outline:none;font-weight:700}
+.split .x{width:36px;height:36px;color:var(--hint)}
+.split .main{display:flex;justify-content:space-between;font-size:13px;color:var(--hint);margin:0 2px 10px}
+.split .main b{color:var(--text)}
+
+.acc button.top{width:100%;text-align:left;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acc button.top::after{content:"›";color:var(--hint);font-size:18px;margin-left:-4px}
+.sfil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.sfil select,.sfil input{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;font-weight:600;font-size:13.5px;outline:none}
+.stot.tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.dup{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--div)}
+.dup span{flex:1;min-width:0;font-weight:700;font-size:14px}
+.dup small{display:block;font-weight:500;font-size:12px;color:var(--hint)}
+.dup button{padding:8px 14px;border-radius:12px;background:var(--accent);color:var(--accent-text);font-weight:800}
+.dup button.x{background:var(--input);color:var(--text)}
+
+.goal .gt{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.goal .gt>span:not(.ic2){flex:1;min-width:0;display:flex;flex-direction:column}
+.goal .gt b{font-weight:800} .goal .gt small{font-size:12px;color:var(--hint)}
+.goal .gt em{font-style:normal;font-weight:800;color:var(--inc)}
+.goal .gb{display:flex;gap:8px} .goal .gb .secondary{margin:0;flex:1}
+.goal .gb .x{width:46px;height:46px;border-radius:14px;background:var(--input);color:var(--hint);display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -601,6 +664,8 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
   <main id="dash" hidden></main>
   <main id="settings" hidden></main>
   <main id="budget" hidden></main>
+  <main id="cats" hidden></main>
+  <main id="acct" hidden></main>
   <main id="search" hidden></main>
 
   <main id="add" hidden>
@@ -616,6 +681,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
     </div>
     <div id="accBox"></div>
     <div id="catBox">
+      <div id="freqBox"></div>
       <nav class="crumbs" id="crumbs"></nav>
       <div class="grid" id="grid"></div>
     </div>
@@ -631,6 +697,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
       <input id="date" type="date" aria-label="Sana">
     </div>
     <button id="save" class="primary" disabled>Saqlash</button>
+    <button id="repeatEntry" class="secondary" data-act="repeat" hidden style="margin-top:10px">Yana shunday kiritish</button>
     <button id="delEntry" class="danger" hidden>Yozuvni o'chirish</button>
   </main>
 </div>
@@ -643,6 +710,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
   <button data-tab="accounts"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Hisoblar</span></button>
 </nav>
 <div id="toast" role="status"></div>
+<div id="undo" role="status" hidden><span></span><button data-act="undo">↩ Qaytarish</button></div>
 <div id="net" role="status" hidden></div>
 
 <script>
@@ -707,7 +775,7 @@ const ICO = {
 };
 const ic = (n, s = 20, w = 2) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICO[n] || ICO.dots}</svg>`;
 // Kategoriya nomidagi emoji faqat ko'rinishdan olib tashlanadi (yozuvlardagi nom o'zgarmaydi)
-const catLabel = s => String(s || "").replace(/^[\p{Extended_Pictographic}‍️\s]+/u, "") || String(s || "");
+const catLabel = s => CAT_ALIAS[s] || String(s || "").replace(/^[\p{Extended_Pictographic}\u200d\ufe0f\s]+/u, "") || String(s || "");
 const CAT_IC = [
   [/oziq|bozor|supermarket|non va|meva|dilorom/i, "cart", "blue"], [/kafe|restoran|tayyor ovqat|gap \(kafe\)/i, "cup", "violet"],
   [/mashina|yoqilg|benzin|taksi|transport|yo'l|park|yandex/i, "car", "green"], [/kommunal|elektr|gaz|suv|chiqindi|isitish/i, "bolt", "orange"],
@@ -719,6 +787,7 @@ const CAT_IC = [
 ];
 function iconOf(e) {
   if (e.k === "o") return ["swap", "violet"];
+  const m = cfg.catMeta && cfg.catMeta[e.c]; if (m) return [m.i || "dots", m.c || "gray"];
   for (const str of [e.s, e.b, e.c]) { if (!str) continue; const t = catLabel(str); for (const [re, i, c] of CAT_IC) if (re.test(t)) return [i, c]; }
   return e.k === "t" ? ["down", "green"] : ["dots", "gray"];
 }
@@ -754,9 +823,20 @@ function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600);
 }
-function ask(msg) {
-  msg = typeof tr === "function" ? tr(msg) : msg;
-  return new Promise(res => { if (ver("6.2")) tg.showConfirm(msg, ok => res(!!ok)); else res(confirm(msg)); });
+// Aniq tugmali oynalar (1.11): «OK / Bekor» o'rniga ish nomi yozilgan tugma
+function ask(msg, okText = "Davom etish", danger = false) {
+  return choose(msg, [{ id: "ok", type: danger ? "destructive" : "default", text: okText }, { id: "no", type: "cancel" }]).then(r => r === "ok");
+}
+function choose(msg, buttons) {
+  const T = x => typeof tr === "function" ? tr(x) : x;
+  msg = T(msg);
+  return new Promise(res => {
+    if (ver("6.2") && tg.showPopup) {
+      try { return tg.showPopup({ message: msg.slice(0, 256), buttons: buttons.map(b => b.type === "cancel" ? { id: b.id, type: "cancel" } : { id: b.id, type: b.type || "default", text: T(b.text).slice(0, 64) }) }, id => res(id || null)); } catch (e) {}
+    }
+    if (ver("6.2")) return tg.showConfirm(msg, ok => res(ok ? buttons[0].id : null));
+    res(confirm(msg) ? buttons[0].id : null);
+  });
 }
 
 /* ================= SAQLASH ================= */
@@ -845,6 +925,7 @@ const pendingCount = () => Object.keys(OUT.ops).length + (OUT.cfg ? 1 : 0);
 // Xotiradagi holatni oxirgi saqlangani bilan solishtirib, faqat o'zgargan yozuvlarni navbatga qo'yadi.
 // Yozuv boshqa oyga ko'chsa ham to'g'ri ishlaydi: o'chirish faqat yozuv hech bir oyda qolmaganda yuboriladi.
 function persist() {
+  LEG = null;
   const all = new Map();
   for (const mk in DB) for (const e of DB[mk]) all.set(e.id, e);
   for (const [id, e] of all) { const s = JSON.stringify(e); if (SNAP.get(id) !== s) { SNAP.set(id, s); OUT.ops[id] = { d: e.d, data: s }; } }
@@ -856,6 +937,7 @@ const saveCfgStore = () => enqueue(async () => { OUT.cfg = true; saveCache(); sy
 
 /* --- server bilan almashish --- */
 function applyRows(rows) {
+  LEG = null;
   let changed = false;
   const loc = new Map(); for (const mk in DB) for (const e of DB[mk]) loc.set(e.id, mk);
   for (const row of rows) {
@@ -903,6 +985,7 @@ async function fetchAll() {
   return { rows, cfgRow, cfgUpd, fresh, cur };
 }
 function installAll(res) {
+  LEG = null;
   const nd = {};
   for (const x of res.rows.values()) {
     if (x.del || OUT.ops[x.id]) continue;
@@ -1084,59 +1167,122 @@ const BIZ_X = [ITEM_IN, ITEM_CARGO, "Reklama", "Yetkazish", "Xizmat haqi", "Komi
 const BIZ_T = [ITEM_SALE, "Boshqa"];
 
 const PRESETS = { asosiy: "Umumiy", ayol: "Ayollar uchun" };
-function treeAyol(kind) {
-  const KID = ["Kiyim-kechak", "Poyabzal", "Maktab/bog'cha", "O'quv qurollari", "To'garak/kurs", "O'yinchoq", "Dori-darmon", "Shirinlik/ovqat", "Cho'ntak puli", "Boshqa"];
-  const fam = {}; cfg.family.forEach(n => fam[n] = KID);
-  fam["Umumiy oila"] = ["Oilaviy sayr", "Sayohat", "Bayram", "Boshqa"];
-  const biz = {}; cfg.biz.forEach(b => biz[b] = kind === "x" ? BIZ_X : BIZ_T);
-  if (kind === "x") return {
-    "🛒 Oziq-ovqat": ["Bozor", "Supermarket", "Non va sut", "Meva-sabzavot", "Shirinliklar", "Tayyor ovqat", "Boshqa"],
-    "🏠 Uy-ro'zg'or": ["Xo'jalik mollari", "Tozalash vositalari", "Idish-tovoq", "Uy bezaklari", "Maishiy texnika", "Boshqa"],
-    [CAT.FAMILY]: fam,
-    "💄 O'zim": ["Kiyim", "Poyabzal", "Kosmetika", "Parvarish (soch, tirnoq)", "Salon", "Sog'liq/dori", "Sport/fitnes", "Kurs/o'qish", "Aksessuar", "Boshqa"],
-    "🎁 Sovg'a va marosim": ["Gap (kafe)", "To'y", "Tug'ilgan kun", "Mehmondorchilik", "Hayit/bayram", "Boshqa"],
-    "🚕 Transport": ["Taksi", "Jamoat transporti", "Boshqa"],
-    "📱 Aloqa": ["Telefon", "Internet", "Obunalar", "Boshqa"],
-    "💝 Xayriya": ["Sadaqa", "Boshqa"],
-    [CAT.BIZ]: biz,
-    "📌 Boshqa": ["Kutilmagan", "Boshqa"]
-  };
-  return {
-    [CAT.BIZ]: biz,
-    "💰 Boshqa tushumlar": ["Turmush o'rtog'imdan", "Oylik", "Sovg'a", "Qarz qaytarildi", "Boshqa"]
-  };
+/* ---- 1.2 Professional standart shablon ----
+   Kalitlar (yozuvlarda saqlanadigan nomlar) eskisi bilan mos qoladi, ko'rinishda emoji va eski nom o'rniga catLabel() ishlaydi. */
+const CAT_ALIAS = { "👤 O'zim": "Shaxsiy", "📱 Aloqa": "Aloqa va obunalar", "💄 O'zim": "Go'zallik va parvarish" };
+const HOUSE_CATS = ["🏠 Uy", "💡 Kommunal", "🏠 Uy-ro'zg'or", "Ijara daromadi"];
+const FAM2 = ["Kiyim", "Ta'lim (maktab, bog'cha, kurs)", "Dori-darmon", "Gigiyena", "O'yinchoq", "Cho'ntak puli", "Ovqat/shirinlik"];
+const CAR_X2 = ["Yoqilg'i", "Ta'mir va ehtiyot qism", "Texnik xizmat", "Yuvish", "Parkovka", "Jarima", "Sug'urta", "Texosmotr", "Aksessuarlar", "Avariya xarajatlari"];
+const CAR_TAXI_X = ["Park komissiyasi", "Litsenziya va ruxsatnoma"];
+const CAR_T2 = ["Yandex Pro", "Shaxsiy yo'lovchi (naqd)", "Yetkazib berish xizmati", "Bonus"];
+const isTaxi = car => (cfg.taxiCars || []).includes(car);
+function treeBase(kind) {
+  const L = a => a.slice();
+  const dictOf = (names, fn) => { const o = {}; names.forEach(n => o[n] = fn(n)); return o; };
+  const fam = dictOf(cfg.family, () => L(FAM2)); fam["Umumiy oila"] = ["Oilaviy sayr", "Sayohat", "Bayram"];
+  const biz = dictOf(cfg.biz, () => L(kind === "x" ? BIZ_X.filter(s => s !== "Boshqa") : [ITEM_SALE]));
+  const carsX = dictOf(cfg.cars, c => isTaxi(c) ? CAR_X2.concat(CAR_TAXI_X) : L(CAR_X2));
+  const carsT = dictOf(cfg.cars.filter(isTaxi), () => L(CAR_T2));
+  const T = {};
+  const put = (k, v) => { if (Array.isArray(v) || Object.keys(v).length) T[k] = v; };
+  if (cfg.preset === "ayol") {
+    if (kind === "x") {
+      put(CAT.FAMILY, Object.keys(fam).length ? fam : { "Umumiy oila": fam["Umumiy oila"] });
+      put("💄 O'zim", ["Kiyim", "Poyabzal", "Kosmetika", "Parvarish (soch, tirnoq)", "Salon", "Sport/fitnes", "Kurs/o'qish", "Aksessuar"]);
+      put("🎁 Sovg'a va marosim", ["Gap (kafe)", "To'y", "Tug'ilgan kun", "Mehmondorchilik", "Hayit/bayram", "Ma'raka"]);
+      put("🛒 Oziq-ovqat", ["Bozor", "Supermarket", "Non va sut", "Go'sht va tovuq", "Meva-sabzavot", "Shirinlik va ichimlik"]);
+      put("🏠 Uy-ro'zg'or", ["Xo'jalik mollari", "Tozalash vositalari", "Idish-tovoq", "Uy bezaklari", "Maishiy texnika"]);
+      put("💡 Kommunal", ["Elektr", "Gaz", "Sovuq suv", "Issiq suv", "Isitish", "Chiqindi", "Uy-joy xizmati"]);
+      put("Sog'liq", ["Dori-darmon", "Shifokor/klinika", "Tahlillar", "Stomatologiya"]);
+      put("🚕 Transport", ["Taksi", "Metro/avtobus", "Poyezd/avia"]);
+      put("📱 Aloqa", ["Mobil aloqa", "Internet", "Obunalar"]);
+      put("💝 Xayriya", ["Sadaqa", "Zakot", "Ehson"]);
+      put(CAT.BIZ, biz); put("📌 Boshqa", ["Kutilmagan", "Qoldiq farqi"]);
+    } else {
+      put(CAT.BIZ, biz); put("Ish haqi", ["Oylik", "Avans/bonus", "Qo'shimcha ish"]);
+      put("Sovg'a va yordam", ["Turmush o'rtog'imdan", "Sovg'a", "Oiladan yordam"]); put("Keshbek", ["Keshbek"]);
+      put("💰 Boshqa tushumlar", ["Qoldiq farqi"]);
+    }
+    return T;
+  }
+  if (kind === "x") {
+    put("🛒 Oziq-ovqat", ["Bozor", "Supermarket", "Non va sut", "Go'sht va tovuq", "Meva-sabzavot", "Shirinlik va ichimlik"]);
+    put("Kafe va restoran", ["Kafe/restoran", "Fast-fud", "Ovqat yetkazish", "Ishda tushlik"]);
+    put("🏠 Uy", ["Ijara", "Ta'mirlash", "Mebel va jihoz", "Maishiy texnika", "Xo'jalik mollari"]);
+    put("💡 Kommunal", ["Elektr", "Gaz", "Sovuq suv", "Issiq suv", "Isitish", "Chiqindi", "Uy-joy xizmati"]);
+    put("📱 Aloqa", ["Mobil aloqa", "Internet", "Obunalar", "TV"]);
+    put("🚕 Transport", ["Taksi", "Metro/avtobus", "Poyezd/avia"]);
+    put(CAT.CAR, carsX);
+    put(CAT.FAMILY, fam);
+    put("👤 O'zim", ["Kiyim-poyabzal", "Parvarish", "Sport", "Dam olish va sayohat", "Kurs va kitoblar", "Hobbi"]);
+    put("Sog'liq", ["Dori-darmon", "Shifokor/klinika", "Tahlillar", "Stomatologiya"]);
+    put("🎁 Sovg'a va marosim", ["To'y", "Tug'ilgan kun", "Hayit/bayram", "Ma'raka", "Sovg'a"]);
+    put("💝 Xayriya", ["Sadaqa", "Zakot", "Ehson"]);
+    put("Bank va moliya", ["Bank komissiyasi", "Kredit foizi", "Soliq", "Sug'urta"]);
+    put("💼 Ish", ["Yo'l", "Ish uchun xarid"]);
+    put(CAT.BIZ, biz);
+    put("📌 Boshqa", ["Kutilmagan", "Qoldiq farqi"]);
+  } else {
+    put("Ish haqi", ["Oylik", "Avans/bonus", "Qo'shimcha ish"]);
+    put(CAT.CAR, carsT);
+    put(CAT.BIZ, biz);
+    put("Ijara daromadi", ["Ijara"]);
+    put("Investitsiya", ["Foyda/dividend", "Depozit foizi"]);
+    put("Keshbek", ["Keshbek", "Soliq keshbegi"]);
+    put("Sovg'a va yordam", ["Sovg'a", "Oiladan yordam"]);
+    put("💰 Boshqa tushumlar", ["Qoldiq farqi"]);
+  }
+  return T;
 }
+/* ---- 1.3 o'z kategoriyalari, eski bo'limlar, yashirish ---- */
+let LEG = null;   // yozuvlarda ishlatilgan bo'limlar (shablonda yo'q bo'lsa ham saqlanib qoladi); DB o'zgarganda tozalanadi
+function legacyUsed() {
+  if (LEG) return LEG;
+  LEG = { x: {}, t: {} };
+  for (const e of allEntries()) {
+    if ((e.k !== "x" && e.k !== "t") || !e.c || !e.s) continue;
+    const m = LEG[e.k], mid = e.b || "";
+    ((m[e.c] = m[e.c] || {})[mid] = m[e.c][mid] || new Set()).add(e.s);
+  }
+  return LEG;
+}
+const addList = (arr, subs) => subs.forEach(s => { if (s && !arr.includes(s)) arr.push(s); });
 function tree(kind) {
-  const t = treeFull(kind);
+  const t = treeBase(kind);
+  for (const c of (cfg.addCat && cfg.addCat[kind]) || []) if (c && c.name && !t[c.name]) t[c.name] = [];
+  for (const [cat, subs] of Object.entries((cfg.addSub && cfg.addSub[kind]) || {})) {
+    const n = t[cat]; if (!n) continue;
+    if (Array.isArray(n)) addList(n, subs); else Object.values(n).forEach(a => Array.isArray(a) && addList(a, subs));
+  }
+  for (const [cat, mids] of Object.entries(legacyUsed()[kind] || {})) {
+    const n = t[cat];
+    if (n && !Array.isArray(n)) { for (const [mid, subs] of Object.entries(mids)) if (mid && Array.isArray(n[mid])) addList(n[mid], [...subs]); continue; }
+    if ([CAT.FAMILY, CAT.CAR, CAT.BIZ].includes(cat)) continue;            // a'zo/mashina/biznes o'chirilgan bo'lsa ko'rsatilmaydi
+    const all = []; Object.values(mids).forEach(s => addList(all, [...s]));
+    if (n) addList(n, all); else t[cat] = all;
+  }
+  const tail = n => { if (Array.isArray(n)) { const i = n.indexOf("Boshqa"); if (i >= 0) n.splice(i, 1); n.push("Boshqa"); } else Object.values(n).forEach(tail); };
+  Object.values(t).forEach(tail);
   if (!isPremium()) delete t[CAT.BIZ];
   return t;
 }
-function treeFull(kind) {
-  if (cfg.preset === "ayol") return treeAyol(kind);
-  const fam = {}; cfg.family.forEach(n => fam[n] = FAM_ITEMS);
-  fam["Umumiy oila"] = ["To'y-marosim", "Sovg'a", "Sayohat", "Bayram", "Boshqa"];
-  const cars = {}, biz = {};
-  cfg.cars.forEach(c => cars[c] = kind === "x" ? CAR_X : CAR_T);
-  cfg.biz.forEach(b => biz[b] = kind === "x" ? BIZ_X : BIZ_T);
-  if (kind === "x") return {
-    "🛒 Oziq-ovqat": ["Bozor", "Supermarket", "Dilorom", "Non va sut", "Tayyor ovqat", "Kafe/restoran", "Boshqa"],
-    "🏠 Uy": ["Uy jihozlari", "Ta'mirlash", "Xo'jalik mollari", "Mebel", "Boshqa"],
-    [CAT.FAMILY]: fam,
-    "💡 Kommunal": ["Elektr", "Gaz", "Suv", "Chiqindi", "Isitish", "Boshqa"],
-    "👤 O'zim": ["Shaxsiy", "Kiyim", "Sog'liq", "Boshqa"],
-    "💼 Ish": ["Yo'l", "Ish jihozlari", "Boshqa"],
-    "📱 Aloqa": ["Telefon", "Internet", "Boshqa"],
-    "💻 Texnika": ["Telefon/kompyuter", "Aksessuar", "Ta'mirlash", "Boshqa"],
-    [CAT.CAR]: cars,
-    "📅 Doimiy (oylik)": ["Kredit", "Ijara", "Obunalar", "Bog'cha/maktab", "Boshqa"],
-    "📌 Boshqa": ["Do'stlar uchun", "Transport/taksi", "Xayriya", "Sovg'a", "Kutilmagan", "Boshqa"],
-    [CAT.BIZ]: biz
-  };
-  return {
-    [CAT.CAR]: cars,
-    [CAT.BIZ]: biz,
-    "💰 Boshqa tushumlar": ["Ish haqi", "Qo'shimcha ish", "Sovg'a", "Qarz qaytarildi", "Boshqa"]
-  };
+const treeFull = tree;
+const hideKey = (kind, cat, sub) => sub ? `${kind}|${cat}|${sub}` : `${kind}|${cat}`;
+const isHidden = (kind, cat, sub) => (cfg.hide || []).includes(hideKey(kind, cat, sub));
+const isCustomSub = (kind, cat, sub) => (((cfg.addSub || {})[kind] || {})[cat] || []).includes(sub);
+const isCustomCat = (kind, cat) => ((cfg.addCat || {})[kind] || []).some(c => c.name === cat);
+const askHouseCat = cat => HOUSE_CATS.includes(cat) || (cfg.houseCats || []).includes(cat);
+const askHouse = cat => (cfg.houses || []).length >= 2 && (HOUSE_CATS.includes(cat) || (cfg.houseCats || []).includes(cat));
+const kwOf = (kind, cat, sub) => ((cfg.kw || {})[hideKey(kind, cat, sub)] || []);
+// Eng ko'p ishlatiladigan 6 ta bo'lim (oxirgi 90 kun)
+function frequentPaths(kind) {
+  const from = dayShift(todayStr(), -90), cnt = new Map();
+  for (const e of allEntries()) {
+    if (e.k !== kind || !e.c || !e.s || e.d < from || e.rf) continue;
+    const p = e.b ? [e.c, e.b, e.s] : [e.c, e.s], k = p.join("\u0001");
+    cnt.set(k, (cnt.get(k) || 0) + 1);
+  }
+  return [...cnt.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k.split("\u0001")).filter(p => resolve(kind, p) && !isHidden(kind, p[0]) && !isHidden(kind, p[0], p[p.length - 1])).slice(0, 6);
 }
 function resolve(kind, path) {
   let n = tree(kind);
@@ -1158,7 +1304,7 @@ const mkOf = (y, m) => `${y}_${pad(m)}`;
 const allEntries = () => Object.values(DB).flat();
 function totals(E) {
   let inc = 0, exp = 0;
-  E.forEach(e => { if (e.k === "o" || e.c === CAT.BIZ) return; e.k === "t" ? inc += uzsOf(e) : exp += uzsOf(e); });
+  E.forEach(e => { if (e.k === "o" || e.c === CAT.BIZ || e.adj) return; e.k === "t" ? inc += uzsOf(e) : exp += uzsOf(e); });
   return { inc, exp };
 }
 const isDebt = id => { const a = accById(id); return !!(a && a.type === "debt"); };
@@ -1208,14 +1354,14 @@ const dmy = d => d ? `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}` : "";
 function debtors() {
   const m = {};
   const get = n => m[n] = m[n] || { name: n, sum: {}, accOf: {}, items: [] };
-  const add = (name, a, v, d, n) => { const o = get(name); o.sum[a.cur] = (o.sum[a.cur] || 0) + v; o.accOf[a.cur] = a.id; o.items.push({ d, v, cur: a.cur, n }); };
+  const add = (name, a, v, d, n, due) => { const o = get(name); o.sum[a.cur] = (o.sum[a.cur] || 0) + v; o.accOf[a.cur] = a.id; o.items.push({ d, v, cur: a.cur, n }); if (due) o.due = due; };
   cfg.accounts.filter(a => a.type === "recv" && +a.open).forEach(a => add(NONAME, a, +a.open, "", "Boshlang'ich qoldiq"));
   const list = allEntries().slice().sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
   for (const e of list) {
     const fr = accById(e.acc), to = e.k === "o" ? accById(e.to) : null;
     const name = (e.p || "").trim() || NONAME;
     if (e.k === "o") {
-      if (to && to.type === "recv" && !(fr && fr.type === "recv")) add(name, to, e.a2 ?? e.a, e.d, e.n || "");
+      if (to && to.type === "recv" && !(fr && fr.type === "recv")) add(name, to, e.a2 ?? e.a, e.d, e.n || "", e.due);
       else if (fr && fr.type === "recv" && !(to && to.type === "recv")) add(name, fr, -e.a, e.d, e.n || "");
     } else if (fr && fr.type === "recv") add(name, fr, e.k === "t" ? e.a : -e.a, e.d, e.n || "");
   }
@@ -1228,7 +1374,8 @@ function debtorsHtml() {
   const tot = o => live(o).reduce((s, [c, v]) => s + toUzs(v, c), 0);
   const row = o => {
     const shut = !live(o).length;
-    return `<details class="debtor${shut ? " shut" : ""}"><summary><span class="nt">${esc(o.name)}</span><b>${shut ? "yopilgan" : val(o)}</b></summary>` +
+    const late = !shut && o.due && o.due <= todayStr();
+    return `<details class="debtor${shut ? " shut" : ""}"><summary><span><span class="nt">${esc(o.name)}</span>${!shut && o.due ? `<small class="${late ? "over" : ""}" style="display:block;font-size:12px;color:${late ? "var(--over)" : "var(--hint)"}">${late ? "Muddati o'tgan" : "Qaytarish sanasi"}: ${dmy(o.due)}</small>` : ""}</span><b>${shut ? "yopilgan" : val(o)}</b></summary>` +
       o.items.slice().reverse().map(i => `<div class="dl"><span>${dmy(i.d)}</span>${i.n ? `<span class="nt">${esc(i.n)}</span>` : `<span>${i.v > 0 ? "Qarz berildi" : "Qaytarildi"}</span>`}<b class="${i.v > 0 ? "" : "inc"}">${i.v > 0 ? "" : "−"}${money(Math.abs(i.v), i.cur)}</b></div>`).join("") +
       (shut ? "" : `<button class="rp" data-act="repay" data-name="${esc(o.name)}">Qaytardi</button>`) + `</details>`;
   };
@@ -1257,7 +1404,7 @@ let backTo = "home";
 function show(name) {
   if (NAV.includes(screen) && !NAV.includes(name)) backTo = screen;
   screen = name;
-  ["home", "dash", "report", "accounts", "gap", "settings", "add", "onb", "prem", "budget", "search"].forEach(id => $("#" + id).hidden = id !== name);
+  ["home", "dash", "report", "accounts", "gap", "settings", "add", "onb", "prem", "budget", "search", "cats", "acct"].forEach(id => $("#" + id).hidden = id !== name);
   $("#monthBar").hidden = true;
   $("#tabs").hidden = !NAV.includes(name);
   const tab = name === "report" ? "dash" : name;
@@ -1267,7 +1414,7 @@ function show(name) {
 }
 // Ekrandan chiqish: sozlamalardan saqlanmagan o'zgarish so'raladi, to'lov oynasidan sozlamalarga qaytiladi
 function goBack() {
-  if (screen === "prem") return show("settings");
+  if (screen === "prem" || screen === "cats") return show("settings");
   if (screen === "settings") return leaveSettings().then(ok => ok && show(backTo));
   show(NAV.includes(backTo) ? backTo : "home");
 }
@@ -1276,7 +1423,7 @@ const statSeg = () => `<div class="seg"><button data-tab="dash" class="${screen 
 function render() {
   $("#monthTitle").textContent = `${MONTHS[view.m - 1]} ${view.y}`;
   applyTheme();
-  ({ home: renderHome, report: renderReport, accounts: renderAccounts, gap: renderGap, settings: renderSettings, add: renderAdd, onb: renderOnb, prem: renderPrem, dash: renderDash, budget: renderBudget, search: renderSearch })[screen]();
+  ({ home: renderHome, report: renderReport, accounts: renderAccounts, gap: renderGap, settings: renderSettings, add: renderAdd, onb: renderOnb, prem: renderPrem, dash: renderDash, budget: renderBudget, search: renderSearch, cats: renderCats, acct: renderAcct })[screen]();
   if (screen === "dash" || screen === "report") $("#" + screen).insertAdjacentHTML("afterbegin", `<div class="ph"><h1>Statistika</h1></div>${statSeg()}${monthNav()}`);
   if (screen === "accounts") $("#accounts").insertAdjacentHTML("afterbegin", `<div class="ph"><h1>Hisoblar</h1></div>`);
   if (screen === "gap") $("#gap").insertAdjacentHTML("afterbegin", `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Gap</b><span class="ib ghost"></span></div>`);
@@ -1288,9 +1435,10 @@ function greeting() {
 }
 // Bitta yozuv qatori (bosh sahifa va qidiruvda bir xil)
 function rowHtml(e, attr = "data-edit") {
-  const cls = e.k === "t" ? "inc" : e.k === "x" ? "exp" : "tr";
-  const sign = e.k === "t" ? "+" : e.k === "x" ? "−" : "";
-  const sub = e.k === "o" ? "O'tkazma" : catLabel(e.c) + (e.item ? ", " + e.b : "") + (e.acc ? " · " + accName(e.acc) : "");
+  const rf = e.k === "x" && e.a < 0;
+  const cls = rf || e.k === "t" ? "inc" : e.k === "x" ? "exp" : "tr";
+  const sign = rf || e.k === "t" ? "+" : e.k === "x" ? "−" : "";
+  const sub = e.k === "o" ? "O'tkazma" : (rf ? "Qaytarildi · " : "") + catLabel(e.c) + (e.item ? ", " + e.b : "") + (e.h ? " · " + e.h : "") + (e.acc ? " · " + accName(e.acc) : "");
   return `<button class="row" ${attr}="${e.id}">${icBox(e)}<span class="t"><b>${esc(entryTitle(e))}</b><small>${esc(sub)}${e.n ? ` — <span class="nt">${esc(e.n)}</span>` : ""}</small></span><span class="sum ${cls}">${sign}${money(e.a, e.cur)}</span></button>`;
 }
 
@@ -1368,7 +1516,7 @@ function bars(map, cls) {
   const max = arr.length ? arr[0][1] : 1;
   return arr.map(([k, v]) => `<div class="bar"><div class="bl"><span>${esc(catLabel(k))}</span><b>${fmt(v)}</b></div><div class="track"><i class="${cls}" style="width:${Math.max(2, v / max * 100)}%"></i></div></div>`).join("");
 }
-function dbars(groups, cls, subOf) {
+function dbars(groups, cls, subOf, catLink) {
   const arr = Object.entries(groups).map(([k, L]) => [k, L, L.reduce((s, e) => s + uzsOf(e), 0)]).sort((a, b) => b[2] - a[2]);
   const max = arr.length ? arr[0][2] || 1 : 1;
   return arr.map(([k, L, v]) => {
@@ -1376,7 +1524,7 @@ function dbars(groups, cls, subOf) {
     const subHtml = Object.entries(subs).sort((a, b) => b[1] - a[1]).map(([sk, sv]) => `<div class="kv sub"><span>${esc(sk)}</span><b>${fmt(sv)}</b></div>`).join("");
     const items = [...L].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0).map(e =>
       `<div class="it"><span>${e.d.slice(8)}.${e.d.slice(5, 7)} ${esc(entryTitle(e))}${e.n ? ` — <i>${esc(e.n)}</i>` : ""}</span><b>${money(e.a, e.cur)}</b></div>`).join("");
-    return `<details class="bar"><summary><div class="bl"><span>${esc(catLabel(k))}</span><b>${fmt(v)}<span class="arr">›</span></b></div><div class="track"><i class="${cls}" style="width:${Math.max(2, v / max * 100)}%"></i></div></summary><div class="det">${subHtml}<div class="its">${items}</div></div></details>`;
+    return `<details class="bar"><summary><div class="bl"><span>${esc(catLabel(k))}</span><b>${fmt(v)}<span class="arr">›</span></b></div><div class="track"><i class="${cls}" style="width:${Math.max(2, v / max * 100)}%"></i></div></summary><div class="det">${subHtml}<div class="its">${items}</div>${catLink ? `<button class="link" data-scat="${esc(k)}" style="width:100%;text-align:center">Barcha yozuvlarni ko'rish</button>` : ""}</div></details>`;
   }).join("");
 }
 function renderReport() {
@@ -1392,6 +1540,7 @@ function renderReport() {
   let hasUsd = false;
   for (const e of E) {
     const v = uzsOf(e); if (e.cur === "USD") hasUsd = true;
+    if (e.adj) continue;                     // qoldiq farqi oddiy xarajatlarga aralashmaydi
     if (e.c === CAT.BIZ) { const r = biz[e.b] || (biz[e.b] = { t: 0, x: 0 }); r[e.k] += v; continue; }
     const m = e.k === "x" ? xc : tc; m[e.c] = (m[e.c] || 0) + v;
     const g = e.k === "x" ? xg : tgp; (g[e.c] = g[e.c] || []).push(e);
@@ -1408,15 +1557,25 @@ function renderReport() {
     <div class="kv total"><span>Oy natijasi</span><b>${sfmt(inc - exp - pay)}</b></div>
     ${hasUsd ? `<p class="hint" style="margin:8px 0 0">Dollardagi yozuvlar kiritilgan kundagi kurs bo'yicha hisoblangan.</p>` : ""}</section>`;
   const bySub = e => e.b ? `${e.b}: ${e.s}` : e.s;
-  if (Object.keys(xc).length) h += `<section class="card"><h2>Xarajatlar</h2><p class="hint" style="margin:-4px 0 10px">Tafsilotlarni ko'rish uchun kategoriyani bosing.</p>${dbars(xg, "exp", bySub)}</section>`;
+  if (Object.keys(xc).length) h += `<section class="card"><h2>Xarajatlar</h2><p class="hint" style="margin:-4px 0 10px">Tafsilotlarni ko'rish uchun kategoriyani bosing.</p>${dbars(xg, "exp", bySub, true)}</section>`;
   if (Object.keys(fam).length) h += `<section class="card"><h2>Oila a'zolari bo'yicha</h2>${dbars(famg, "exp", e => e.s)}</section>`;
   const carNames = [...new Set([...cfg.cars, ...Object.keys(cars)])];
   for (const car of carNames) h += carPL(monthEntries(), car);
-  if (Object.keys(tc).length) h += `<section class="card"><h2>Tushumlar</h2>${dbars(tgp, "inc", bySub)}</section>`;
+  if (Object.keys(tc).length) h += `<section class="card"><h2>Tushumlar</h2>${dbars(tgp, "inc", bySub, true)}</section>`;
   const bizNames = [...new Set([...cfg.biz, ...Object.keys(biz)])];
   if (isPremium()) for (const bn of bizNames) h += bizPL(monthEntries(), bn);
   h += `<button class="secondary" data-act="export">Excel uchun nusxa olish</button>
     <p class="hint">Oyning barcha yozuvlari jadval ko'rinishida nusxalanadi. Excel'da bitta katakni tanlab, joylashtiring (Ctrl+V).</p>`;
+  // 1.4 har bir uy alohida: kommunal, uy xarajatlari, ijara tushumi va natija
+  const HS = [...new Set(E.filter(e => e.h).map(e => e.h))];
+  if (HS.length) h += `<section class="card"><h2>Uy-joylar bo'yicha</h2>${HS.map(hn => {
+    const L = E.filter(e => e.h === hn), sumOf = f => L.filter(f).reduce((s_, e) => s_ + uzsOf(e), 0);
+    const util = sumOf(e => e.k === "x" && e.c === "💡 Kommunal"), home = sumOf(e => e.k === "x" && e.c !== "💡 Kommunal"), rent = sumOf(e => e.k === "t");
+    return `<div class="pl" style="margin-bottom:10px"><div class="kv"><b>${esc(hn)}</b><b class="${rent - util - home < 0 ? "neg" : "inc"}">${sfmt(rent - util - home)}</b></div>
+      ${util ? `<div class="kv sub"><span>Kommunal</span><b>${fmt(util)}</b></div>` : ""}${home ? `<div class="kv sub"><span>Uy xarajatlari</span><b>${fmt(home)}</b></div>` : ""}${rent ? `<div class="kv sub"><span>Ijara tushumi</span><b>+${fmt(rent)}</b></div>` : ""}</div>`;
+  }).join("")}</section>`;
+  const adj = E.filter(e => e.adj);
+  if (adj.length) h += `<p class="hint">Qoldiq farqi (hisoblar to'g'rilangan): ${adj.map(e => (e.k === "t" ? "+" : "−") + money(e.a, e.cur)).join(", ")}. Bu summalar oy natijasiga qo'shilmagan.</p>`;
   $("#report").innerHTML = h;
 }
 
@@ -1482,11 +1641,11 @@ function bizPL(E, biz) {
     <p class="hint" style="margin:8px 0 0">Tovar xaridi xarajat emas, omborga tushgan aktiv. Tannarx sotilganda hisobdan chiqadi (o'rtacha narx bo'yicha, kargo va tamojnya bilan).</p></section>`;
 }
 const ACC_ICON = { card: "💳", cash: "💵", invest: "📈", asset: "🏷️", debt: "🧾", recv: "🤝", gap: "👭" };
-const ACC_IC = { card: ["card", "blue"], cash: ["cash", "green"], invest: ["up", "violet"], asset: ["tag", "orange"], debt: ["receipt", "red"], recv: ["users", "cyan"], gap: ["family", "pink"] };
+const ACC_IC = { save: ["target", "green"], card: ["card", "blue"], cash: ["cash", "green"], invest: ["up", "violet"], asset: ["tag", "orange"], debt: ["receipt", "red"], recv: ["users", "cyan"], gap: ["family", "pink"] };
 const accIc = t => { const [i, c] = ACC_IC[t] || ACC_IC.card; return `<span class="ic2 s c-${c}">${ic(i, 17)}</span>`; };
 function renderAccounts() {
   const b = balances();
-  const groups = [["Pul", a => a.type === "card" || a.type === "cash"], ["Investitsiyalar", a => a.type === "invest"], ["Mulk", a => a.type === "asset"], ["Menga qarzdorlar", a => a.type === "recv"], ["Gap guruhlari", a => a.type === "gap"], ["Qarzlar va nasiya", a => a.type === "debt"]];
+  const groups = [["Pul", a => a.type === "card" || a.type === "cash"], ["Jamg'armalar", a => a.type === "save"], ["Investitsiyalar", a => a.type === "invest"], ["Mulk", a => a.type === "asset"], ["Menga qarzdorlar", a => a.type === "recv"], ["Gap guruhlari", a => a.type === "gap"], ["Qarzlar va nasiya", a => a.type === "debt"]];
   let assets = 0, debts = 0, html = "";
   const bizStock = isPremium() ? cfg.biz.map(b => [b, stockValue(b)]).filter(([, v]) => v > 0) : [];
   if (bizStock.length) {
@@ -1501,7 +1660,7 @@ function renderAccounts() {
       if (a.type === "debt") {
         const owe = Math.max(0, -bal); debts += toUzs(owe, a.cur);
         const left = a.monthly ? Math.ceil(owe / a.monthly - 1e-9) : 0;
-        html += `<div class="acc"><div class="top"><span>${accIc("debt")}${esc(a.name)}</span><b class="neg">${money(owe, a.cur)}</b></div>
+        html += `<div class="acc"><button class="top" data-acct="${esc(a.id)}"><span>${accIc("debt")}${esc(a.name)}</span><b class="neg">${money(owe, a.cur)}</b></button>
           <small>${a.monthly ? `Oylik to'lov ${money(a.monthly, a.cur)}${a.day ? `, har oy ${a.day}-sanada` : ""}. Qolgan to'lovlar: ${left} ta.` : "Qolgan qarz."}</small>
           ${owe > 0.001 && isPremium() ? `<div class="inv"><button data-act="pay" data-id="${esc(a.id)}" style="flex:1;height:36px">To'lov kiritish</button></div>` : `<small class="inc">Qarz to'liq yopilgan</small>`}</div>`;
         continue;
@@ -1509,7 +1668,7 @@ function renderAccounts() {
       const valued = (a.type === "invest" || a.type === "asset") && a.val !== undefined && a.val !== null && a.val !== "";
       const cur = valued ? +a.val : bal;
       if (a.type === "gap" && cur < 0) debts += toUzs(-cur, a.cur); else assets += toUzs(cur, a.cur);
-      html += `<div class="acc"><div class="top"><span>${accIc(a.type)}${esc(a.name)}</span><b class="${cur < 0 ? "neg" : ""}">${cur < 0 ? "−" : ""}${money(cur, a.cur)}</b></div>`;
+      html += `<div class="acc"><button class="top" data-acct="${esc(a.id)}"><span>${accIc(a.type)}${esc(a.name)}</span><b class="${cur < 0 ? "neg" : ""}">${cur < 0 ? "−" : ""}${money(cur, a.cur)}</b></button>`;
       if (a.type === "invest" || a.type === "asset") {
         const diff = valued ? +a.val - bal : 0;
         html += `<small>${a.type === "asset" ? "Xarid qiymati" : "Kiritilgan (sof)"}: ${money(bal, a.cur)}${valued ? `. <span class="${diff < 0 ? "exp" : "inc"}">${diff < 0 ? "Zarar" : "Foyda"}: ${money(diff, a.cur)}</span>` : ""}</small>
@@ -1528,8 +1687,8 @@ function renderAccounts() {
     <p class="hint">Qoldiq = boshlang'ich qoldiq + tushumlar − xarajatlar ± o'tkazmalar.</p>`;
 }
 
-const rowInput = v => `<div class="irow"><input value="${esc(v)}" maxlength="40" placeholder="Nomi"><button data-act="delrow" aria-label="O'chirish">✕</button></div>`;
-const TYPES = [["card", "Karta"], ["cash", "Naqd"], ["invest", "Invest"], ["asset", "Mulk"], ["recv", "Menga qarzdor"], ["gap", "Gap"], ["debt", "Qarz/nasiya"]];
+const rowInput = v => `<div class="irow"><input value="${esc(v)}" data-orig="${esc(v)}" maxlength="40" placeholder="Nomi"><button data-act="delrow" aria-label="O'chirish">✕</button></div>`;
+const TYPES = [["card", "Karta"], ["cash", "Naqd"], ["save", "Jamg'arma"], ["invest", "Invest"], ["asset", "Mulk"], ["recv", "Menga qarzdor"], ["gap", "Gap"], ["debt", "Qarz/nasiya"]];
 const accRow = a => {
   const debt = a.type === "debt", ov = debt ? -(+a.open || 0) : (+a.open || 0);
   const num = v => +v ? cleanNum(String(v), true) : "";
@@ -1557,6 +1716,7 @@ function settingsHead() {
     <section class="card"><div class="mrow2"><b>Mavzu</b><small>${t === "avto" ? "Telegram mavzusiga moslashadi" : t === "kun" ? "Doim yorug'" : "Doim qorong'i"}</small></div>
       <div class="seg" role="radiogroup" aria-label="Mavzu">${[["avto", "Avto"], ["kun", "Kun"], ["tun", "Tun"]].map(([k, l]) => `<button role="radio" aria-checked="${k === t}" data-act="theme" data-v="${k}" class="${k === t ? "on" : ""}">${l}</button>`).join("")}</div>
       <div class="mrow2" style="margin-top:4px"><b>Til</b></div>${langButtons()}</section>
+    ${dupesCard()}
     <div class="sh">Sozlamalar</div>`;
 }
 function renderSettings() {
@@ -1576,14 +1736,19 @@ function renderSettings() {
       <button class="secondary" data-act="remind" style="margin-top:8px;background:var(--input)">Eslatmani saqlash</button>
       <p class="hint" style="margin:6px 0 0">Saqlaganingizdan keyin bot tasdiq xabarini yuboradi.</p></section>`}
     <section class="card"><h2>Kategoriyalar shabloni</h2><select id="preset" style="width:100%;border:0;border-radius:9px;background:var(--input);padding:9px 10px">${Object.entries(PRESETS).map(([k, l]) => `<option value="${k}"${(cfg.preset || "asosiy") === k ? " selected" : ""}>${l}</option>`).join("")}</select></section>
-    <section class="card"><h2>Dollar kursi</h2><div class="rate"><span>1$ =</span><input id="rate" inputmode="decimal" value="${cfg.rate}"><span>so'm</span></div></section>
+    <section class="card"><h2>Dollar kursi</h2><div class="rate"><span>1$ =</span><input id="rate" inputmode="decimal" value="${cfg.rate}"${cfg.rateAuto !== false && inTg ? " readonly" : ""}><span>so'm</span></div>
+      ${inTg ? `<div class="mrow2" style="margin:12px 0 0"><span><b>Markaziy bank kursi</b><small style="display:block">${cfg.rateAuto !== false ? `Har kuni o'zi yangilanadi${cfg.rateDate ? " · " + esc(cfg.rateDate) : ""}` : "Kursni o'zingiz yozasiz"}</small></span><button class="sw${cfg.rateAuto !== false ? " on" : ""}" role="switch" data-act="rateauto"><i></i></button></div>` : ""}</section>
     <section class="card"><h2>Hisoblar</h2><div id="accList">${cfg.accounts.map(accRow).join("")}</div>
       <button class="link" data-act="addacc">+ Hisob qo'shish</button>
       <p class="hint" style="margin:6px 0 0">Qarz/nasiya uchun: qolgan qarz, oylik to'lov, to'lov kuni va birinchi to'lov oyi. Qarz mashina yoki biznes uchun olingan bo'lsa, «Bog'lash» orqali tanlang: to'lovlari o'sha hisobotda ham ko'rinadi.</p></section>
     <section class="card"><h2>Oila a'zolari</h2><div id="famList">${cfg.family.map(rowInput).join("")}</div>
       <button class="link" data-act="addrow" data-to="famList">+ Ism qo'shish</button></section>
     <section class="card"><h2>Mashinalar</h2><div id="carList">${cfg.cars.map(rowInput).join("")}</div>
-      <button class="link" data-act="addrow" data-to="carList">+ Mashina qo'shish</button></section>
+      <button class="link" data-act="addrow" data-to="carList">+ Mashina qo'shish</button>
+      ${cfg.cars.length ? `<p class="hint" style="margin:8px 0 6px">Taksi / ish uchun mashina (Yandex tushumi, park komissiyasi, smena):</p><div class="chips" style="flex-wrap:wrap">${cfg.cars.map(c => `<button class="chip${isTaxi(c) ? " on" : ""}" data-act="taxi" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}</section>
+    <section class="card"><h2>Uy-joylar</h2><p class="hint" style="margin:-4px 0 6px">Ikki yoki undan ko'p uy bo'lsa, Uy, Kommunal va Ijara daromadida «Qaysi uy?» so'raladi, hisobotda har bir uy alohida chiqadi.</p><div id="houseList">${(cfg.houses || []).map(rowInput).join("")}</div>
+      <button class="link" data-act="addrow" data-to="houseList">+ Uy qo'shish</button></section>
+    <section class="card"><h2>Kategoriyalar</h2><p class="hint" style="margin:-4px 0 10px">O'z bo'limlaringizni qo'shing, keraksizini yashiring, botga yozganda tanilishi uchun kalit so'z bering.</p><button class="secondary" data-act="opencats">Kategoriyalarni sozlash</button></section>
     ${!P ? "" : `<section class="card"><h2>Bizneslar</h2><div id="bizList">${cfg.biz.map(rowInput).join("")}</div>
       <button class="link" data-act="addrow" data-to="bizList">+ Biznes qo'shish</button>
       <div class="kv" style="align-items:center;margin-top:8px"><span>Tovar kam qolganda ogohlantirish (dona)</span><input id="lowStock" class="limin" style="width:70px" inputmode="numeric" value="${cfg.lowStock ?? 3}"></div></section>`}
@@ -1597,6 +1762,10 @@ function renderSettings() {
       <label class="filebtn">Fayldan tanlash<input type="file" id="impFile" accept=".txt,.csv,.tsv,text/plain" hidden></label>
       <textarea id="imp" placeholder="2026-09-23;Xarajat;Oziq-ovqat;;Bozor;72000;UZS;izoh;"></textarea>
       <button class="secondary" data-act="import">Import qilish</button></section>
+    <section class="card"><h2>Eksport</h2><p class="hint" style="margin:-4px 0 10px">Tanlangan davrdagi barcha yozuvlar bitta Excel faylga yig'iladi va bot uni chatga yuboradi.</p>
+      <div class="sfil"><select id="expPer" style="grid-column:1/-1"><option value="m0">Shu oy</option><option value="m1">O'tgan oy</option><option value="y0">Shu yil</option><option value="all" selected>Barcha oylar</option><option value="own">O'zim tanlayman</option></select>
+      <input id="expFrom" type="date" hidden><input id="expTo" type="date" hidden></div>
+      <button class="secondary" data-act="export">${P ? "Excel faylni botga yuborish" : "🔒 Excel eksport Premium'da"}</button></section>
     <button class="danger" data-act="reset">Barcha ma'lumotlarni o'chirish</button>
     <div class="foot nt"><img src="${LOGO}" alt="">SubFinance</div>
     <p class="hint" id="syncInfo">${syncText()}</p>`;
@@ -1604,7 +1773,7 @@ function renderSettings() {
 }
 /* Sozlamalardagi saqlanmagan o'zgarishlar */
 let settingsDirty = false;
-const SET_SKIP = new Set(["imp", "impFile", "tIn", "remHour", "remPay"]);
+const SET_SKIP = new Set(["imp", "impFile", "tIn", "remHour", "remPay", "expPer", "expFrom", "expTo"]);
 function setDirty(v) {
   settingsDirty = v;
   const bar = $("#saveBar"); if (bar) bar.hidden = !v;
@@ -1613,11 +1782,51 @@ function setDirty(v) {
 }
 async function leaveSettings() {
   if (screen !== "settings" || !settingsDirty) return true;
-  if (await ask("Sozlamalardagi o'zgarishlar saqlanmagan. Saqlaymi?")) return saveCfg();
-  setDirty(false); return true;
+  const r = await choose("Sozlamalardagi o'zgarishlar saqlanmagan.", [{ id: "save", text: "Saqlash" }, { id: "drop", type: "destructive", text: "Saqlamasdan chiqish" }, { id: "stay", text: "Qolish" }]);
+  if (r === "save") return saveCfg();
+  if (r === "drop") { setDirty(false); return true; }
+  return false;
+}
+// 1.5 Nomni o'zgartirish: yozuvlar, bog'lanishlar va narxlar birga yangilanadi
+const NAME_LISTS = { famList: ["family", CAT.FAMILY], carList: ["cars", CAT.CAR], bizList: ["biz", CAT.BIZ], houseList: ["houses", null] };
+const usesName = (cat, name) => allEntries().filter(e => cat ? e.c === cat && e.b === name : e.h === name);
+function renameEverywhere(cat, from, to) {
+  for (const e of allEntries()) {
+    if (cat && e.c === cat && e.b === from) e.b = to;
+    if (!cat && e.h === from) e.h = to;
+  }
+  if (cat === CAT.CAR) { cfg.accounts.forEach(a => { if (a.car === from) a.car = to; }); cfg.taxiCars = (cfg.taxiCars || []).map(x => x === from ? to : x); }
+  if (cat === CAT.BIZ) {
+    cfg.accounts.forEach(a => { if (a.biz === from) a.biz = to; });
+    if (cfg.prices && cfg.prices[from]) { cfg.prices[to] = Object.assign({}, cfg.prices[to], cfg.prices[from]); delete cfg.prices[from]; }
+    if (cfg.muteStock) for (const k of Object.keys(cfg.muteStock)) if (k.startsWith(from + "|")) { cfg.muteStock[to + k.slice(from.length)] = cfg.muteStock[k]; delete cfg.muteStock[k]; }
+  }
+  if (!cat && cfg.lastHouse === from) cfg.lastHouse = to;
+}
+let LAST_RN = {};
+async function checkRenames() {
+  const done = []; LAST_RN = {};
+  for (const [id, [key, cat]] of Object.entries(NAME_LISTS)) {
+    if (!$("#" + id)) continue;
+    const cur = $$(`#${id} input`).map(i => i.value.trim());
+    for (const inp of $$(`#${id} input[data-orig]`)) {
+      const from = inp.dataset.orig, to = inp.value.trim();
+      if (!from || from === to) continue;
+      const n = usesName(cat, from).length;
+      if (!to) {   // o'chirildi
+        if (n && !await ask(`«${from}»: ${n} ta yozuv bor. O'chirilsa ham yozuvlar va hisobot saqlanadi.`, "O'chirish", true)) return false;
+        continue;
+      }
+      if (n && await ask(`${from} → ${to}: ${n} ta yozuv yangi nomga o'tkazilsinmi?`, "O'tkazish")) { renameEverywhere(cat, from, to); done.push(n); }
+      if (cat === CAT.CAR || cat === CAT.BIZ) (LAST_RN[cat] = LAST_RN[cat] || {})[from] = to;
+    }
+  }
+  if (done.length) persist();
+  return true;
 }
 async function saveCfg() {
-  const read = id => $("#" + id) ? [...new Set($$(`#${id} input`).map(i => i.value.trim()).filter(v => v && v !== "Umumiy oila"))] : cfg[{ famList: "family", carList: "cars", bizList: "biz" }[id]];
+  if (!await checkRenames()) return false;
+  const read = id => $("#" + id) ? [...new Set($$(`#${id} input`).map(i => i.value.trim()).filter(v => v && v !== "Umumiy oila"))] : cfg[{ famList: "family", carList: "cars", bizList: "biz", houseList: "houses" }[id]];
   const accounts = $$("#accList .arow").map(r => {
     const old = accById(r.dataset.id) || {};
     const type = r.querySelector(".at").value, ov = parseNum(r.querySelector(".ao").value), dd = parseInt(r.querySelector(".ad").value, 10);
@@ -1627,7 +1836,8 @@ async function saveCfg() {
   let limits = {}; $$(".limin[data-cat]").forEach(i => { const v = parseNum(i.value); if (v > 0) limits[i.dataset.cat] = v; });
   if (!$$(".limin[data-cat]").length) limits = cfg.limits || {};
   const ls = parseInt($("#lowStock")?.value, 10);
-  const next = { ...cfg, limits, lowStock: ls >= 0 ? ls : (cfg.lowStock ?? 3), preset: $("#preset").value, rate: parseNum($("#rate").value) || cfg.rate, accounts, family: read("famList"), cars: read("carList"), biz: read("bizList") };
+  const next = { ...cfg, limits, lowStock: ls >= 0 ? ls : (cfg.lowStock ?? 3), preset: $("#preset").value, rate: parseNum($("#rate").value) || cfg.rate, accounts, family: read("famList"), cars: read("carList"), biz: read("bizList"), houses: read("houseList") || [] };
+  next.accounts.forEach(a => { const rc = LAST_RN[CAT.CAR] || {}, rb = LAST_RN[CAT.BIZ] || {}; if (a.car && rc[a.car]) a.car = rc[a.car]; if (a.biz && rb[a.biz]) a.biz = rb[a.biz]; });
   const prev = cfg; cfg = next; applyTheme();
   try { await saveCfgStore(); haptic("success"); toast("Saqlandi"); if (screen === "settings") renderSettings(); syncRemindDays(); return true; }
   catch (e) { cfg = prev; toast("Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."); return false; }
@@ -1937,7 +2147,9 @@ let onb = null;
 function startOnb() {
   const sel = {};
   cfg.accounts.filter(a => a.type === "cash" || a.type === "card").forEach(a => sel[a.name] = { id: a.id, cur: a.cur, type: a.type, open: a.open || 0 });
-  onb = { step: 0, slide: 0, preset: cfg.preset || "asosiy", sel, extra: cfg.accounts.filter(a => !(a.type === "cash" || a.type === "card")), family: cfg.family.join(", ") };
+  onb = { step: 0, slide: 0, preset: cfg.preset || "asosiy", sel, extra: cfg.accounts.filter(a => !(a.type === "cash" || a.type === "card")), family: cfg.family.join(", "),
+    car: cfg.cars.join(", "), biz: cfg.biz.join(", "), houses: (cfg.houses || []).join(", "),
+    has: { fam: cfg.family.length > 0, car: cfg.cars.length > 0, taxi: (cfg.taxiCars || []).length > 0, biz: cfg.biz.length > 0, rent: !(cfg.hide || []).includes("t|Ijara daromadi") && (cfg.houses || []).length > 0 } };
   show("onb");
 }
 const SLIDES = {
@@ -2002,10 +2214,20 @@ function renderOnb() {
       ${Object.entries(o.sel).map(([n, a]) => `<div class="obal"><span>${esc(n)}</span><input data-onbo="${esc(n)}" inputmode="decimal" placeholder="Qoldiq, ${a.cur === "USD" ? "$" : "so'm"}" value="${a.open ? fmtN(a.open) : ""}"></div>`).join("")}
       <div class="row2"><button class="secondary" data-act="onbback">Orqaga</button><button class="primary" data-act="onbnext">Davom etish</button></div>`;
   }
-  if (o.step === 3) h = `<div class="hero">${o.preset === "ayol" ? "👧👦" : "👨‍👩‍👧"}</div><h1>Oila a'zolari</h1><p class="sub">Kimlarga pul sarflashingizni alohida ko'rmoqchi bo'lsangiz, ismlarini vergul bilan yozing.</p>
-    <input id="onbFam" class="oin" maxlength="200" placeholder="${o.preset === "ayol" ? "Masalan: Aziza, Sardor" : "Masalan: Onam, Malika, Aziz"}" value="${esc(o.family)}">
-    <p class="hint" style="margin:0 4px 10px">Bu ixtiyoriy. Keyin Sozlamalarda qo'shsa bo'ladi.</p>
+  if (o.step === 3) {
+    // 1.14 Javobga qarab ortiqcha kategoriyalar ko'rsatilmaydi
+    const H = o.has, q = (k, t, d) => `<button class="opt${H[k] ? " on" : ""}" data-onbh="${k}"><b>${H[k] ? "✓ " : ""}${t}</b><small>${d}</small></button>`;
+    h = `<h1>Sizda nimalar bor?</h1><p class="sub">Belgilaganingizga qarab kerakli kategoriyalar chiqadi, keraksizlari ko'rinmaydi. Keyin Sozlamalarda o'zgartirsa bo'ladi.</p>
+    ${q("fam", o.preset === "ayol" ? "Bolalarim bor" : "Oilam / bolalarim bor", "Har bir a'zoga sarflangan pul alohida ko'rinadi")}
+    ${H.fam ? `<input id="onbFam" class="oin" maxlength="200" placeholder="Ismlar, vergul bilan: Aziza, Sardor" value="${esc(o.family)}">` : ""}
+    ${q("car", "Mashinam bor", "Yoqilg'i, ta'mir, jarima, sug'urta va boshqalar")}
+    ${H.car ? `<input id="onbCar" class="oin" maxlength="80" placeholder="Mashina nomi: Spark" value="${esc(o.car)}">${q("taxi", "Taksi / ish uchun ishlataman", "Yandex tushumi, park komissiyasi, smena yakuni")}` : ""}
+    ${q("biz", "Biznesim bor", "Tovarlar, ombor, sotuv va foyda")}
+    ${H.biz ? `<input id="onbBiz" class="oin" maxlength="80" placeholder="Biznes nomi: Vitamin do'kon" value="${esc(o.biz)}">` : ""}
+    ${q("rent", "Uy ijaraga beraman", "Ijara daromadi, har bir uy bo'yicha hisobot")}
+    ${H.rent ? `<input id="onbHouses" class="oin" maxlength="120" placeholder="Uylar, vergul bilan: 116-xonadon, 108-xonadon" value="${esc(o.houses)}">` : ""}
     <div class="row2"><button class="secondary" data-act="onbback">Orqaga</button><button class="primary" data-act="onbnext">Davom etish</button></div>`;
+  }
   if (o.step === 4) {
     const k = PLAN.kind, left = PLAN.until ? Math.max(0, Math.ceil((PLAN.until * 1000 - Date.now()) / 86400000)) : 0;
     const box = k === "trial" ? `<div class="trialbox">🎁 <b>Sizga ${left} kunlik Premium sovg'a qilindi!</b><br>Shu kunlar davomida ${o.preset === "ayol" ? "gap, biznes va ombor" : "biznes va ombor, qarz va nasiya"}, oylik limitlar va eslatmalarni bemalol sinab ko'ring.</div>`
@@ -2023,13 +2245,16 @@ function onbReadInputs() {
   if (!onb) return;
   $$("[data-onbo]").forEach(i => { const a = onb.sel[i.dataset.onbo]; if (a) a.open = parseNum(i.value); });
   const f = $("#onbFam"); if (f) onb.family = f.value;
+  for (const [id, k] of [["onbCar", "car"], ["onbBiz", "biz"], ["onbHouses", "houses"]]) { const x = $("#" + id); if (x) onb[k] = x.value; }
 }
 async function onbDone() {
   onbReadInputs();
   const accs = Object.entries(onb.sel).map(([name, a]) => ({ ...(cfg.accounts.find(x => x.id === a.id) || {}), id: a.id || uid(), name, cur: a.cur, type: a.type, open: a.open || 0 }));
   if (!accs.length) accs.push({ id: uid(), name: "Naqd so'm", cur: "UZS", type: "cash", open: 0 });
-  const family = [...new Set(onb.family.split(/[,\n]+/).map(x => x.trim()).filter(x => x && x !== "Umumiy oila"))];
-  cfg = { ...cfg, preset: onb.preset, accounts: [...accs, ...onb.extra], family, onboarded: true, lastAcc: accs[0].id };
+  const list = v => [...new Set(String(v || "").split(/[,\n]+/).map(x => x.trim()).filter(x => x && x !== "Umumiy oila"))];
+  const H = onb.has, family = H.fam ? list(onb.family) : [], cars = H.car ? list(onb.car) : [], biz = H.biz ? list(onb.biz) : [], houses = H.rent ? list(onb.houses) : (cfg.houses || []);
+  const hide = (cfg.hide || []).filter(x => x !== "t|Ijara daromadi"); if (!H.rent) hide.push("t|Ijara daromadi");
+  cfg = { ...cfg, preset: onb.preset, accounts: [...accs, ...onb.extra], family, cars, biz, houses, hide, taxiCars: H.car && H.taxi ? cars.slice(0, 1).concat((cfg.taxiCars || []).filter(x => cars.includes(x))) : [], onboarded: true, lastAcc: accs[0].id };
   applyTheme(); onb = null;
   try { await saveCfgStore(); } catch (e) { toast("Saqlab bo'lmadi, internetni tekshiring"); }
   haptic("success"); show(/gap=/.test(location.hash) ? "gap" : "home");
@@ -2289,16 +2514,17 @@ function remindDays() {
   const b = balances(), sort = a => [...new Set(a)].sort((x, y) => x - y);
   return {
     pays: sort(cfg.accounts.filter(a => a.type === "debt" && a.day && (-(b[a.id] || 0) > 0.001)).map(a => a.day)),
-    gaps: sort((cfg.gaps || []).map(g => +g.day).filter(Boolean))
+    gaps: sort((cfg.gaps || []).map(g => +g.day).filter(Boolean)),
+    dues: [...new Set(debtors().filter(o => o.due && Object.values(o.sum).some(v => v > 0.009) && o.due >= todayStr()).map(o => o.due))].sort().slice(0, 40)
   };
 }
 async function sendRemind() {
   const h = +$("#remHour").value, pay = $("#remPay").checked;
-  const { pays, gaps } = pay ? remindDays() : { pays: [], gaps: [] };
+  const { pays, gaps, dues } = pay ? remindDays() : { pays: [], gaps: [], dues: [] };
   cfg.remind = { hour: h, pay }; saveCfgStore().catch(() => {});
   if (!inTg) return toast("Faqat Telegram ichida ishlaydi");
   try {
-    await api("/api/remind", { hour: h, pays, gaps });
+    await api("/api/remind", { hour: h, pays, gaps, dues });
     PLAN.remind = { hour: h, pays: pays.join(","), gaps: gaps.join(",") };   // ekranda eski vaqt qolib ketmasin
     haptic("success"); toast("Saqlandi. Bot tasdiq xabarini yubordi.");
   }
@@ -2309,10 +2535,10 @@ let remSyncing = false;
 async function syncRemindDays() {
   const R = PLAN.remind;
   if (!inTg || remSyncing || !PLAN.premium || !R || !(R.hour > 0) || cfg.remind?.pay === false) return;
-  const { pays, gaps } = remindDays();
-  if (pays.join(",") === (R.pays || "") && gaps.join(",") === (R.gaps || "")) return;
+  const { pays, gaps, dues } = remindDays();
+  if (pays.join(",") === (R.pays || "") && gaps.join(",") === (R.gaps || "") && dues.join(",") === (R.dues || "")) return;
   remSyncing = true;
-  try { await api("/api/remind", { hour: R.hour, pays, gaps, quiet: true }); R.pays = pays.join(","); R.gaps = gaps.join(","); }
+  try { await api("/api/remind", { hour: R.hour, pays, gaps, dues, quiet: true }); R.pays = pays.join(","); R.gaps = gaps.join(","); R.dues = dues.join(","); }
   catch (e) {} finally { remSyncing = false; }
 }
 async function resetAll() {
@@ -2382,7 +2608,7 @@ function renderAdd() {
   const accPrev = [...$$("#accBox .chips")].map(r => r.scrollLeft);
   $("#add").dataset.kind = d.kind;
   $("#addTitle").textContent = d.editId ? "Yozuvni tahrirlash" : "Yangi amal";
-  $("#delEntry").hidden = !d.editId;
+  $("#delEntry").hidden = !d.editId; $("#repeatEntry").hidden = !d.editId;
   const lockCur = (d.kind === "o" && d.from) || (d.kind !== "o" && d.acc);
   $("#curBtn").textContent = d.cur === "USD" ? "$ dollar" : "so'm";
   $("#curBtn").disabled = !!lockCur;
@@ -2395,10 +2621,14 @@ function renderAdd() {
     const needP = !!(f && t) && ((t.type === "recv") !== (f.type === "recv"));
     const names = debtors().map(o => o.name).filter(n => n !== NONAME);
     const personBox = needP ? `<div class="lab">${t.type === "recv" ? "Kimga qarz berdingiz?" : "Kim qaytardi?"}</div><div class="chips">${names.map(n => chip(n, n, n === (d.p || "").trim(), "data-person")).join("")}</div>
-      <div class="card fields"><input id="pname" maxlength="40" placeholder="Yangi ism" value="${esc(names.includes((d.p || "").trim()) ? "" : (d.p || ""))}"></div>` : "";
-    $("#accBox").innerHTML = `<div class="lab">Qayerdan</div><div class="chips">${accs.map(a => chip(a.id, a.name, a.id === d.from, "data-from")).join("")}</div>
+      <div class="card fields"><input id="pname" maxlength="40" placeholder="Yangi ism" value="${esc(names.includes((d.p || "").trim()) ? "" : (d.p || ""))}"></div>
+      ${t.type === "recv" ? `<div class="fee"><span>Qaytarish sanasi (ixtiyoriy) — o'sha kuni bot eslatadi</span><input id="due" type="date" value="${esc(d.due || "")}" style="width:170px"></div>` : ""}` : "";
+    const pairs = d.editId ? [] : quickPairs();
+    $("#accBox").innerHTML = (pairs.length ? `<div class="lab">Tez o'tkazmalar</div><div class="chips">${pairs.map(([f_, t_]) => `<button class="chip${f_ === d.from && t_ === d.to ? " on" : ""}" data-pair="${esc(f_ + "|" + t_)}">${esc(accName(f_))} → ${esc(accName(t_))}</button>`).join("")}</div>` : "")
+      + `<div class="lab">Qayerdan</div><div class="chips">${accs.map(a => chip(a.id, a.name, a.id === d.from, "data-from")).join("")}</div>
       <div class="lab">Qayerga</div><div class="chips">${accs.map(a => chip(a.id, a.name, a.id === d.to, "data-to")).join("")}</div>
-      ${diff ? `<div class="card fields"><input id="amt2" inputmode="decimal" placeholder="Tushgan summa (${t.cur === "USD" ? "$" : "so'm"})" value="${esc(d.a2s)}"></div>` : ""}${personBox}`;
+      ${diff ? `<div class="card fields"><input id="amt2" inputmode="decimal" placeholder="Tushgan summa (${t.cur === "USD" ? "$" : "so'm"})" value="${esc(d.a2s)}"></div>` : ""}${personBox}
+      ${f && t && !needP ? `<div class="fee"><span>Komissiya (ixtiyoriy) — «Bank komissiyasi» xarajati bo'lib yoziladi</span><input id="fee" inputmode="decimal" placeholder="0" value="${esc(d.fee || "")}"></div>` : ""}`;
     fixChips($("#accBox"), accPrev);
     $("#itemBox").hidden = true;
     updateSave(); return;
@@ -2406,9 +2636,14 @@ function renderAdd() {
   $("#catBox").hidden = false;
   $("#accBox").innerHTML = `<div class="lab">${d.kind === "x" ? "Qaysi hisobdan" : "Qaysi hisobga"}</div>
     <div class="chips">${chip("", "Belgilanmagan", !d.acc, "data-acc")}${accs.map(a => chip(a.id, a.name, a.id === d.acc, "data-acc")).join("")}</div>`;
-  fixChips($("#accBox"), accPrev);
   let r = resolve(d.kind, d.path);
   if (!r) { d.path = []; r = resolve(d.kind, []); }
+  // 1.4 qaysi uy (Uy, Kommunal, Ijara daromadi va belgilangan kategoriyalar, 2+ uy bo'lsa)
+  if (d.path.length && askHouse(d.path[0])) {
+    if (!d.house || !cfg.houses.includes(d.house)) d.house = cfg.houses.includes(cfg.lastHouse) ? cfg.lastHouse : cfg.houses[0];
+    $("#accBox").insertAdjacentHTML("beforeend", `<div class="lab">Qaysi uy?</div><div class="chips">${cfg.houses.map(h => chip(h, h, h === d.house, "data-house")).join("")}</div>`);
+  }
+  fixChips($("#accBox"), accPrev);
   const level = r.leaf ? r.parent : r.node;
   const base = r.leaf ? d.path.slice(0, -1) : d.path;
   const sel = r.leaf ? d.path[d.path.length - 1] : null;
@@ -2416,11 +2651,33 @@ function renderAdd() {
   base.forEach((p, i) => c += `<span>›</span><button data-crumb="${i + 1}">${esc(catLabel(p))}</button>`);
   $("#crumbs").innerHTML = c;
   const isDict = !Array.isArray(level);
-  const items = isDict ? Object.keys(level) : level;
-  $("#grid").innerHTML = items.length
-    ? items.map((it, i) => `<button class="cell${it === sel ? " on" : ""}" data-i="${i}">${!base.length && isDict ? icBox({ k: d.kind, c: it }, "s") : ""}<span>${esc(catLabel(it))}</span>${isDict ? `<i>${ic("chev", 16)}</i>` : ""}</button>`).join("")
-    : `<p class="empty">Hali nom qo'shilmagan. Sozlamalar bo'limida qo'shing.</p>`;
+  // yashirilgan bo'limlar yangi yozuvda chiqmaydi (tanlangani bundan mustasno)
+  const items = (isDict ? Object.keys(level) : level).filter(it => it === sel || (base.length === 0 ? !isHidden(d.kind, it) : !isDict ? !isHidden(d.kind, base[0], it) : true));
+  const addLbl = base.length === 0 ? "Kategoriya" : isDict ? ({ [CAT.FAMILY]: "Ism", [CAT.CAR]: "Mashina", [CAT.BIZ]: "Biznes" }[base[0]] || "") : "Bo'lim";
+  const freq = !base.length && !d.editId ? frequentPaths(d.kind) : [];
+  $("#freqBox").innerHTML = freq.length ? `<div class="lab">Ko'p ishlatiladiganlar</div><div class="chips">${freq.map((p, i) => `<button class="chip" data-freq="${i}">${esc(catLabel(p[p.length - 1]))}<small style="opacity:.6;font-weight:600"> · ${esc(catLabel(p[p.length === 3 ? 1 : 0]))}</small></button>`).join("")}</div>` : "";
+  $("#freqBox")._paths = freq;
+  $("#grid").innerHTML = items.map((it, i) => `<button class="cell${it === sel ? " on" : ""}" data-i="${i}">${!base.length ? icBox({ k: d.kind, c: it }, "s") : ""}<span>${esc(catLabel(it))}</span>${!base.length && isCustomCat(d.kind, it) || base.length && !isDict && isCustomSub(d.kind, base[0], it) ? `<em class="mine">sizniki</em>` : ""}${isDict ? `<i>${ic("chev", 16)}</i>` : ""}</button>`).join("")
+    + (addLbl ? (d.adding ? `<div class="newsub"><input id="newSub" maxlength="40" placeholder="Yangi ${addLbl.toLowerCase()} nomi" value=""><button data-act="newsubok">Qo'shish</button></div>` : `<button class="cell add" data-act="newsub">${ic("plus", 18)}<span>${addLbl}</span></button>`) : "");
+  if (d.adding) setTimeout(() => $("#newSub") && $("#newSub").focus(), 30);
   $("#grid")._items = items; $("#grid")._base = base;
+  // 1.9 vozvrat: tushum bo'limining boshida «Xarid qaytarildi»
+  if (d.kind === "t" && !base.length && !d.editId) $("#grid").insertAdjacentHTML("afterbegin", `<button class="cell" data-act="refund"><span class="ic2 s c-orange">${ic("repeat", 17)}</span><span>Xarid qaytarildi</span></button>`);
+  if (d.refund) {
+    $("#crumbs").innerHTML = `<button data-act="rfback">Kategoriya</button><span>›</span><button>Xarid qaytarildi</button>`;
+    const from = dayShift(todayStr(), -90);
+    const L = allEntries().filter(e => e.k === "x" && e.a > 0 && e.d >= from && e.c !== CAT.BIZ).sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 40);
+    $("#freqBox").innerHTML = "";
+    $("#grid").innerHTML = `<div class="rfl" style="grid-column:1/-1"><p class="hint" style="margin:0 0 6px">Qaysi xarajat qaytdi? Qaytgan pul tushum bo'lmaydi, o'sha xarajatni kamaytiradi.</p>${L.map(e => rowHtml(e, "data-rf").replace('class="row"', `class="row${e.id === d.rfOf ? " on" : ""}"`)).join("") || `<p class="empty">Oxirgi 3 oyda xarajat yo'q</p>`}</div>`;
+  }
+  // 1.10 bo'lib yozish
+  const leaf = r.leaf || (d.path.length && resolve(d.kind, d.path)?.leaf);
+  if (d.kind === "x" && leaf && !d.editId && !d.refund && !itemMode(d)) {
+    const opts = leafPaths("x").filter(p => p[0] !== CAT.BIZ);
+    const lbl = p => p.map(catLabel).join(" › ");
+    $("#grid").insertAdjacentHTML("beforeend", `<div class="split" style="grid-column:1/-1">${(d.split || []).length ? `<div class="main" id="splitMain"></div>${d.split.map((x, i) => `<div class="sl"><select class="sps" data-i="${i}"><option value="">Kategoriyani tanlang</option>${opts.map(p => `<option value="${esc(p.join(""))}"${p.join("") === (x.path || []).join("") ? " selected" : ""}>${esc(lbl(p))}</option>`).join("")}</select><input class="spa" data-i="${i}" inputmode="decimal" placeholder="Summa" value="${esc(x.amt)}"><button class="x" data-act="splitdel" data-i="${i}" aria-label="Olib tashlash">✕</button></div>`).join("")}<button class="link" data-act="split">+ Yana qator</button> · <button class="link" data-act="spliteq">Teng bo'lish</button>` : `<button class="link" data-act="split">+ Bo'lib yozish (bir nechta kishi yoki kategoriya)</button>`}</div>`);
+    splitInfo();
+  }
   renderItem();
   updateSave();
 }
@@ -2454,12 +2711,15 @@ function updateSave() {
     const needP = !!(f && t) && ((t.type === "recv") !== (f.type === "recv")), noP = needP && !(d.p || "").trim();
     ok = a > 0 && f && t && f.id !== t.id && a2 > 0 && !noP;
     label = !a ? "Summani kiriting" : !f ? "Qayerdan tanlang" : !t ? "Qayerga tanlang" : f.id === t.id ? "Boshqa hisobni tanlang" : !(a2 > 0) ? "Tushgan summani kiriting" : noP ? "Ismni kiriting" : "Saqlash";
+  } else if (d.refund) {
+    ok = a > 0 && !!d.rfOf; label = !d.rfOf ? "Qaytgan xarajatni tanlang" : !a ? "Summani kiriting" : "Saqlash";
   } else {
     const r = resolve(d.kind, d.path);
     const mode = itemMode(d);
     const itemOk = !mode || (d.item && (mode === ITEM_CARGO || d.q > 0));
-    ok = a > 0 && r && r.leaf && itemOk;
-    label = !(r && r.leaf) && a ? "Kategoriyani tanlang" : mode && !d.item ? "Mahsulotni tanlang" : mode && mode !== ITEM_CARGO && !(d.q > 0) ? "Sonini kiriting" : !a ? "Summani kiriting" : !(r && r.leaf) ? "Kategoriyani tanlang" : "Saqlash";
+    const sp = (d.split || []), spBad = sp.some(x => !resolve("x", x.path || [])?.leaf || !(parseNum(x.amt) > 0)) || sp.reduce((s_, x) => s_ + parseNum(x.amt), 0) >= a;
+    ok = a > 0 && r && r.leaf && itemOk && !(sp.length && spBad);
+    label = sp.length && spBad && r && r.leaf && a ? "Bo'linishni tekshiring" : !(r && r.leaf) && a ? "Kategoriyani tanlang" : mode && !d.item ? "Mahsulotni tanlang" : mode && mode !== ITEM_CARGO && !(d.q > 0) ? "Sonini kiriting" : !a ? "Summani kiriting" : !(r && r.leaf) ? "Kategoriyani tanlang" : "Saqlash";
   }
   btn.disabled = !ok; btn.textContent = label;
 }
@@ -2472,15 +2732,19 @@ function openEdit(id) {
   openAdd(e.k, true);
   const d = draft;
   Object.assign(d, { editId: e.id, editMk: mk, orig: e, amtTouched: true, cur: e.cur });
+  if (e.rf) { d.refund = true; d.rfOf = e.rf; d.kind = "t"; d.acc = accById(e.acc) ? e.acc : ""; }
   if (e.k === "o") {
+    const fe = allEntries().find(x => x.fee === e.id); if (fe) d.fee = cleanNum(String(fe.a), true);
+    if (e.due) d.due = e.due;
     d.from = accById(e.acc) ? e.acc : ""; d.to = accById(e.to) ? e.to : ""; d.p = e.p || "";
     if (e.a2 !== undefined) d.a2s = cleanNum(String(e.a2), true);
   } else {
     d.path = e.b ? [e.c, e.b, e.s] : [e.c, e.s];
     d.acc = e.acc && accById(e.acc) ? e.acc : "";
     if (e.item) { d.item = e.item; d.q = +e.q || 0; $("#qty").value = e.q ? String(e.q) : ""; }
+    if (e.h) d.house = e.h;
   }
-  $("#amt").value = cleanNum(String(e.a), true);
+  $("#amt").value = cleanNum(String(Math.abs(e.a)), true);
   $("#note").value = e.n || ""; $("#date").value = e.d;
   renderAdd();
 }
@@ -2494,11 +2758,19 @@ async function saveEntry() {
     e = { id: old ? old.id : uid(), d: date, k: "o", a, cur: f.cur, acc: f.id, to: t.id, n: $("#note").value.trim() };
     if (f.cur !== t.cur) e.a2 = parseNum(d.a2s);
     if ((t.type === "recv") !== (f.type === "recv") && (d.p || "").trim()) e.p = d.p.trim();
+    if (t.type === "recv" && d.due) e.due = d.due;
+  } else if (d.refund || (old && old.rf)) {
+    // 1.9 vozvrat: o'sha xarajatni kamaytiradi (manfiy xarajat), tushum bo'lmaydi
+    const o = allEntries().find(x => x.id === (d.rfOf || old.rf)) || old;
+    e = { id: old ? old.id : uid(), d: date, k: "x", c: o.c, b: o.b || "", s: o.s, a: -a, cur: d.cur, acc: d.acc, n: $("#note").value.trim() || "Qaytarildi", rf: o.rf || o.id };
+    if (o.h) e.h = o.h;
   } else {
     const p = d.path;
     e = { id: old ? old.id : uid(), d: date, k: d.kind, c: p[0], b: p.length === 3 ? p[1] : "", s: p[p.length - 1], a, cur: d.cur, acc: d.acc, n: $("#note").value.trim() };
     const mode = itemMode(d);
     if (mode) { e.item = d.item; if (mode !== ITEM_CARGO) e.q = d.q; if (mode === ITEM_OPEN) e.acc = ""; }
+    if (p.length && askHouse(p[0]) && d.house) e.h = d.house;
+    else if (p.length && (cfg.houses || []).length === 1 && askHouseCat(p[0])) e.h = cfg.houses[0];
   }
   // dollar kursi: tahrirlashda yozuv kiritilgan kundagi kurs saqlanib qoladi
   if (e.cur === "USD" || (e.k === "o" && accById(e.to)?.cur === "USD")) e.r = old && +old.r ? +old.r : +cfg.rate;
@@ -2508,12 +2780,30 @@ async function saveEntry() {
     if (d.editMk === mk) DB[mk] = (DB[mk] || []).map(x => x.id === old.id ? e : x);
     else { DB[d.editMk] = (DB[d.editMk] || []).filter(x => x.id !== old.id); (DB[mk] = DB[mk] || []).push(e); }
   } else (DB[mk] = DB[mk] || []).push(e);
+  const extra = [];
+  // 1.8 o'tkazma komissiyasi: alohida «Bank komissiyasi» xarajati, o'tkazmaga bog'langan
+  if (e.k === "o") {
+    const fee = parseNum(d.fee), prev = allEntries().find(x => x.fee === e.id);
+    if (fee > 0) { const fe = { id: prev ? prev.id : uid() + "f", d: date, k: "x", c: "Bank va moliya", b: "", s: "Bank komissiyasi", a: fee, cur: e.cur, acc: e.acc, n: "O'tkazma komissiyasi", fee: e.id }; if (fe.cur === "USD") fe.r = e.r || +cfg.rate; upsertEntry(fe); extra.push(fe); }
+    else if (prev) removeEntry(prev.id);
+  }
+  // 1.10 bo'lib yozish: asosiy qism qoladi, qolganlari bog'langan alohida yozuvlar
+  if (!old && e.k === "x" && (d.split || []).length) {
+    let rest = e.a;
+    for (const x of d.split) {
+      const v = parseNum(x.amt), p2 = x.path; rest -= v;
+      const se = { id: uid() + "s" + extra.length, d: date, k: "x", c: p2[0], b: p2.length === 3 ? p2[1] : "", s: p2[p2.length - 1], a: v, cur: e.cur, acc: e.acc, n: e.n, grp: e.id };
+      if (e.r) se.r = e.r; putEntry(DB, se); extra.push(se);
+    }
+    e.a = rest; e.grp = e.id;
+  }
   $("#save").disabled = true;
   try {
     for (const k of touched) await enqueue(() => saveMonth(k));
     if (d.inboxId) inboxDone([d.inboxId]);
     let cfgDirty = false;
     if (d.kind !== "o" && cfg.lastAcc !== d.acc) { cfg.lastAcc = d.acc; cfgDirty = true; }
+    if (e.h && cfg.lastHouse !== e.h) { cfg.lastHouse = e.h; cfgDirty = true; }
     if (e.item && e.q > 0 && e.s === ITEM_SALE) { cfg.prices = cfg.prices || {}; (cfg.prices[e.b] = cfg.prices[e.b] || {})[e.item] = Math.round(uzsOf(e) / e.q); cfgDirty = true; }
     if (cfgDirty) saveCfgStore().catch(() => {});
     haptic("success"); toast(old ? "O'zgartirildi" : "Saqlandi");
@@ -2528,13 +2818,22 @@ async function saveEntry() {
 async function askDelete(id, mk = mkOf(view.y, view.m)) {
   const arr = DB[mk] || [], e = arr.find(x => x.id === id);
   if (!e) return false;
-  if (!await ask(`O'chirilsinmi?\n${entryTitle(e)} — ${money(e.a, e.cur)}${e.cur === "USD" ? "" : " so'm"}`)) return false;
-  DB[mk] = arr.filter(x => x.id !== id);
-  let ok = true;
-  try { await enqueue(() => saveMonth(mk)); haptic("success"); toast("O'chirildi"); }
-  catch (err) { DB[mk] = arr; ok = false; toast("O'chirib bo'lmadi. Qayta urinib ko'ring."); }
+  if (!await ask(`O'chirilsinmi?\n${entryTitle(e)} — ${money(Math.abs(e.a), e.cur)}${e.cur === "USD" ? "" : " so'm"}`, "O'chirish", true)) return false;
+  const linked = allEntries().filter(x => x.fee === id);           // o'tkazma komissiyasi ham birga o'chadi
+  const gone = [e, ...linked];
+  gone.forEach(x => removeEntry(x.id));
+  await enqueue(() => saveMonth(mk)); haptic("success");
+  undoToast("O'chirildi", () => { gone.forEach(x => putEntry(DB, x)); persist(); render(); toast("Qaytarildi"); });
   render();
-  return ok;
+  return true;
+}
+function removeEntry(id) { for (const k in DB) { const i = DB[k].findIndex(x => x.id === id); if (i >= 0) { DB[k].splice(i, 1); return true; } } return false; }
+function upsertEntry(e) { removeEntry(e.id); putEntry(DB, e); }
+// 5 soniya «Qaytarish» tugmasi
+let undoT = null;
+function undoToast(msg, fn) {
+  const el = $("#undo"); el.querySelector("span").textContent = tr(msg); el.hidden = false; el._fn = fn;
+  clearTimeout(undoT); undoT = setTimeout(() => { el.hidden = true; el._fn = null; }, 5000);
 }
 
 /* ---------- Eksport / import ---------- */
@@ -2704,9 +3003,15 @@ function parseQuick(text) {
   const hitLen = kws => { let L = 0; for (const k of kws) if (k && ctoks.some(t => t.startsWith(k))) L = Math.max(L, k.length); return L; };
   const hit = kws => hitLen(kws) > 0;
   const has = re => ctoks.some(t => re.test(t));
+  // 1.12: ikki va undan ko'p so'zli bo'lim nomi to'liq yozilgan bo'lsa (masalan «yandex pro»), bu so'zlar hisob tanlashga ta'sir qilmaydi
+  const strong = new Set();
+  for (const kd of ["x", "t"]) for (const p of leafPaths(kd)) {
+    const w = awords(p[p.length - 1]);
+    if (w.length >= 2 && w.every(x => ctoks.some(t => t.startsWith(x)))) ctoks.forEach(t => { if (w.some(x => t.startsWith(x))) strong.add(t); });
+  }
   // hisoblar
   const accHits = [];
-  ctoks.forEach(t => {
+  ctoks.filter(t => !strong.has(t)).forEach(t => {
     for (const a of cfg.accounts) {
       const w = awords(a.name).filter(x => !["karta", "karti", "card"].includes(x));
       const keys = a.type === "debt" || a.type === "asset" ? w.concat(a.type === "debt" ? ["nasiya", "rassroch"] : []) : w.slice(0, 1);
@@ -2735,15 +3040,22 @@ function parseQuick(text) {
     const to = moneyAcc.find(h => h !== from && /(ga|ka|qa)$/.test(h.t)) || moneyAcc.find(h => h !== from);
     return { kind: "o", amount, cur: isUsd ? "USD" : undefined, from: fixCur(from.a).id, to: to.a.id };
   }
-  // kategoriya
+  // kategoriya: hisob nomidagi so'zlar kategoriya tanlashga ta'sir qilmaydi (1.12)
+  const accTok = new Set(accHits.map(h => h.t).filter(t => !strong.has(t)));
+  const catToks = ctoks.filter(t => !accTok.has(t));
+  const hitLenC = kws => { let L = 0; for (const k of kws) if (k && catToks.some(t => t.startsWith(k))) L = Math.max(L, k.length); return L; };
   const best = kind => {
     let score = 0, paths = [];
     for (const p of leafPaths(kind)) {
       let sc = 0, depth = 0;
       p.forEach((lab, li) => {
         const isLeaf = li === p.length - 1, isMid = p.length === 3 && li === 1;
-        const L = hitLen(words(lab).concat(isLeaf ? (SYNL[lab] || []) : []));
+        const w = words(lab), kw = isLeaf ? (SYNL[lab] || []).concat(kwOf(kind, p[0], lab).map(x => lat(x))) : [];
+        const L = hitLenC(w.concat(kw));
         if (L) { sc += (isMid ? 3 : isLeaf ? 2 : 1) + L * 0.01; depth = li + 1; }
+        const aw = awords(lab);
+        if (isLeaf && aw.length >= 2 && aw.every(x => catToks.some(t => t.startsWith(x)))) sc += 5;     // to'liq ikki so'zli moslik ustun
+        if (isLeaf && kw.length && kwOf(kind, p[0], lab).some(x => catToks.join(" ").includes(lat(x)))) sc += 4;   // foydalanuvchi kalit so'zi
       });
       if (sc > score) { score = sc; paths = [{ p, depth }]; } else if (sc === score && sc > 0) paths.push({ p, depth });
     }
@@ -2844,8 +3156,9 @@ function renderBudget() {
   }
   const free = Object.entries(spent).filter(([c]) => c !== CAT.BIZ && !(cfg.limits?.[c] > 0)).sort((a, b) => b[1] - a[1]);
   if (free.length && (lim || lims.length)) h += `<div class="sh">Limitsiz xarajatlar</div><section class="card" style="padding:2px 14px">${free.map(([c, v]) => `<div class="blim"><div class="bt">${icBox({ k: "x", c }, "s")}<span><b>${esc(catLabel(c))}</b></span><em>${fmt(v)}</em></div></div>`).join("")}</section>`;
+  const gl = goalsHtml();
   if (!lim && !lims.length) h += `<section class="card" style="text-align:center"><p class="hint" style="margin:6px 0 12px">Hali limit qo'yilmagan. Oyiga qancha sarflashni rejalashtirsangiz, ilova qancha qolganini va kuniga qancha sarflash mumkinligini ko'rsatib boradi.</p><button class="primary" data-act="budedit">Limit qo'yish</button></section>`;
-  $("#budget").innerHTML = h;
+  $("#budget").innerHTML = h + gl;
 }
 async function saveBudget() {
   const limits = {}; $$(".blimin[data-cat]").forEach(i => { const v = parseNum(i.value); if (v > 0) limits[i.dataset.cat] = v; });
@@ -2855,34 +3168,391 @@ async function saveBudget() {
   render();
 }
 
-/* ================= QIDIRUV ================= */
-const SQ = { q: "", k: "" };
+/* ================= QIDIRUV (1.6) ================= */
+const SQ = { q: "", k: "", per: "all", acc: "", cat: "", min: "", max: "", page: 1, open: false };
 function renderSearch() {
   if (!$("#sq")) {
-    $("#search").innerHTML = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><label class="sbox">${ic("search", 18)}<input id="sq" type="search" placeholder="Izoh, kategoriya, hisob yoki summa" autocomplete="off" enterkeyhint="search"></label></div>
-      <div class="chips" id="skinds"></div><div id="sres"></div>`;
-    $("#sq").addEventListener("input", ev => { SQ.q = ev.target.value; searchResults(); });
+    $("#search").innerHTML = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><label class="sbox">${ic("search", 18)}<input id="sq" type="search" placeholder="Izoh, kategoriya, hisob yoki summa" autocomplete="off" enterkeyhint="search"></label><button class="ib" data-act="sfil" aria-label="Filtrlar">${ic("tag", 18)}</button></div>
+      <div class="chips" id="skinds"></div><div id="sfils"></div><div id="sres"></div>`;
+    $("#sq").addEventListener("input", ev => { SQ.q = ev.target.value; SQ.page = 1; searchResults(); });
   }
   $("#sq").value = SQ.q;
   searchResults();
-  if (!SQ.q) setTimeout(() => $("#sq") && $("#sq").focus(), 60);
+  if (!SQ.q && !SQ.acc && !SQ.cat) setTimeout(() => $("#sq") && $("#sq").focus(), 60);
+}
+const PERIODS = [["all", "Hammasi"], ["m0", "Shu oy"], ["m1", "O'tgan oy"], ["m3", "3 oy"], ["y0", "Shu yil"]];
+function periodFrom(per) {
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth() + 1;
+  if (per === "m0") return [`${y}-${pad(m)}-01`, "9999"];
+  if (per === "m1") { const d = new Date(y, m - 2, 1); return [`${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`, `${y}-${pad(m)}-01`]; }
+  if (per === "m3") { const d = new Date(y, m - 3, 1); return [`${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`, "9999"]; }
+  if (per === "y0") return [`${y}-01-01`, "9999"];
+  return ["0", "9999"];
+}
+function searchList() {
+  const toks = lat(SQ.q).replace(/[\s ]+/g, " ").trim().split(" ").filter(Boolean);
+  const [from, to] = periodFrom(SQ.per), mn = parseNum(SQ.min), mx = parseNum(SQ.max);
+  const hay = e => lat([e.n, e.s, e.b, catLabel(e.c), e.c, e.item, e.p, e.h, accName(e.acc), e.to ? accName(e.to) : "", String(Math.abs(e.a)), String(Math.round(Math.abs(uzsOf(e))))].join(" "));
+  return allEntries().filter(e => (!SQ.k || e.k === SQ.k) && e.d >= from && e.d < to && (!SQ.acc || e.acc === SQ.acc || e.to === SQ.acc) && (!SQ.cat || e.c === SQ.cat)
+    && (!mn || Math.abs(uzsOf(e)) >= mn) && (!mx || Math.abs(uzsOf(e)) <= mx)
+    && toks.every(t => /^\d+$/.test(t) ? hay(e).split(" ").some(w => w === t || w.startsWith(t)) : hay(e).includes(t)))
+    .sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
 }
 function searchResults() {
   $("#skinds").innerHTML = [["", "Hammasi"], ["x", "Xarajat"], ["t", "Tushum"], ["o", "O'tkazma"]].map(([k, l]) => `<button class="chip${SQ.k === k ? " on" : ""}" data-act="sk" data-v="${k}">${l}</button>`).join("");
-  const toks = SQ.q.toLowerCase().replace(/[\s ]+/g, " ").trim().split(" ").filter(Boolean);
-  if (!toks.length) { $("#sres").innerHTML = `<p class="empty">Masalan: «bozor», «Uzcard», «elektr» yoki «150000».</p>`; return; }
-  const hay = e => [e.n, e.s, e.b, catLabel(e.c), e.item, e.p, accName(e.acc), e.to ? accName(e.to) : "", String(e.a), fmt(e.a).replace(/\s/g, "")].join(" ").toLowerCase();
-  const L = allEntries().filter(e => (!SQ.k || e.k === SQ.k) && toks.every(t => hay(e).includes(t.replace(/\s/g, "")))).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  const cats = [...new Set(allEntries().filter(e => e.c).map(e => e.c))].sort((a, b) => catLabel(a).localeCompare(catLabel(b)));
+  $("#sfils").innerHTML = SQ.open || SQ.per !== "all" || SQ.acc || SQ.cat || SQ.min || SQ.max ? `<div class="sfil">
+    <select id="sPer">${PERIODS.map(([k, l]) => `<option value="${k}"${SQ.per === k ? " selected" : ""}>${l}</option>`).join("")}</select>
+    <select id="sAcc"><option value="">Barcha hisoblar</option>${cfg.accounts.map(a => `<option value="${esc(a.id)}"${SQ.acc === a.id ? " selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
+    <select id="sCat" style="grid-column:1/-1"><option value="">Barcha kategoriyalar</option>${cats.map(c => `<option value="${esc(c)}"${SQ.cat === c ? " selected" : ""}>${esc(catLabel(c))}</option>`).join("")}</select>
+    <input id="sMin" inputmode="numeric" placeholder="Summa dan" value="${esc(SQ.min)}"><input id="sMax" inputmode="numeric" placeholder="Summa gacha" value="${esc(SQ.max)}"></div>` : "";
+  const any = SQ.q.trim() || SQ.acc || SQ.cat || SQ.min || SQ.max || SQ.per !== "all" || SQ.k;
+  if (!any) { $("#sres").innerHTML = `<p class="empty">Masalan: «bozor», «Uzcard», «elektr» yoki «150000».</p>`; return; }
+  const L = searchList();
   if (!L.length) { $("#sres").innerHTML = `<p class="empty">Hech narsa topilmadi.</p>`; return; }
-  const ex = L.filter(e => e.k === "x"), tot = ex.reduce((s_, e) => s_ + uzsOf(e), 0), ti = L.filter(e => e.k === "t").reduce((s_, e) => s_ + uzsOf(e), 0);
-  let h = `<div class="stot"><div>Topildi<b>${L.length} ta</b></div><div>${ex.length ? "Xarajat" : "Tushum"}<b>${fmt(ex.length ? tot : ti)}</b></div><div>O'rtacha<b>${fmt((ex.length ? tot : ti) / Math.max(1, ex.length || L.filter(e => e.k === "t").length))}</b></div></div><section class="card list">`;
+  const ex = L.filter(e => e.k === "x"), ti = L.filter(e => e.k === "t"), tro = L.filter(e => e.k === "o");
+  const sx = ex.reduce((s_, e) => s_ + uzsOf(e), 0), st_ = ti.reduce((s_, e) => s_ + uzsOf(e), 0);
+  let h = `<div class="stot"><div>Topildi<b>${L.length} ta</b></div><div>Xarajat<b>${fmt(sx)}</b></div><div>Tushum<b>${fmt(st_)}</b></div></div>`;
+  if (tro.length) h += `<p class="hint" style="margin:-4px 4px 10px">O'tkazmalar jamiga qo'shilmagan: ${tro.length} ta, ${fmt(tro.reduce((s_, e) => s_ + uzsOf(e), 0))} so'm.${ex.length > 1 ? ` O'rtacha xarajat: ${fmt(sx / ex.length)}.` : ""}</p>`;
+  else if (ex.length > 1) h += `<p class="hint" style="margin:-4px 4px 10px">O'rtacha xarajat: ${fmt(sx / ex.length)} so'm.</p>`;
+  h += `<section class="card list">`;
   let last = "";
-  for (const e of L.slice(0, 300)) {
-    const mk = e.d.slice(0, 7);
-    if (mk !== last) { last = mk; h += `<h3><span>${MONTHS[+mk.slice(5) - 1]} ${mk.slice(0, 4)}</span></h3>`; }
+  const shown = L.slice(0, SQ.page * 100);
+  for (const e of shown) {
+    if (e.d !== last) { last = e.d; h += `<h3><span>${+e.d.slice(8)}-${MONTHS[+e.d.slice(5, 7) - 1].toLowerCase()} ${e.d.slice(0, 4)}</span></h3>`; }
     h += rowHtml(e, "data-sedit");
   }
-  $("#sres").innerHTML = h + `</section>` + (L.length > 300 ? `<p class="hint">Birinchi 300 tasi ko'rsatildi. So'rovni aniqroq yozing.</p>` : "");
+  h += `</section>`;
+  if (L.length > shown.length) h += `<button class="secondary" data-act="smore">Yana ko'rsatish (${L.length - shown.length})</button>`;
+  h += isPremium() ? `<button class="link" data-act="sxls" style="width:100%;text-align:center">Excel uchun nusxa olish</button>` : `<p class="hint" style="text-align:center">Natijani Excel'ga nusxalash Premium'da</p>`;
+  $("#sres").innerHTML = h;
+}
+function searchTsv() {
+  const rows = [["Sana", "Turi", "Kategoriya", "Bo'lim", "Subkategoriya", "Summa", "Valyuta", "So'mda", "Izoh", "Hisob"]];
+  searchList().forEach(e => rows.push([e.d, e.k === "o" ? "O'tkazma" : e.k === "t" ? "Tushum" : "Xarajat", catLabel(e.c), e.b, e.s, e.a, e.cur, Math.round(uzsOf(e)), e.n, e.k === "o" ? `${accName(e.acc)} → ${accName(e.to)}` : e.acc ? accName(e.acc) : ""]));
+  copyText(rows.map(r => r.map(v => String(v ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n")).then(() => toast("Nusxalandi: Excel'da Ctrl+V")).catch(() => toast("Nusxalab bo'lmadi"));
+}
+
+/* Xarajat kiritayotganda shu joyning o'zida yangi bo'lim / kategoriya / ism qo'shish (1.3) */
+function addOwnItem() {
+  const d = draft, name = ($("#newSub")?.value || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!name) return toast("Nomini yozing");
+  const base = $("#grid")._base, kind = d.kind;
+  cfg.addSub = cfg.addSub || { x: {}, t: {} }; cfg.addSub[kind] = cfg.addSub[kind] || {};
+  cfg.addCat = cfg.addCat || { x: [], t: [] }; cfg.addCat[kind] = cfg.addCat[kind] || [];
+  const exists = arr => arr.some(x => norm(x) === norm(name));
+  if (!base.length) {
+    if (exists(Object.keys(tree(kind)))) return toast("Bunday kategoriya bor");
+    cfg.addCat[kind].push({ name }); d.path = [name];
+  } else if (base.length === 1 && [CAT.FAMILY, CAT.CAR, CAT.BIZ].includes(base[0])) {
+    const key = { [CAT.FAMILY]: "family", [CAT.CAR]: "cars", [CAT.BIZ]: "biz" }[base[0]];
+    if (exists(cfg[key])) return toast("Bunday nom bor");
+    cfg[key] = [...cfg[key], name]; d.path = [base[0], name];
+  } else {
+    const list = cfg.addSub[kind][base[0]] = cfg.addSub[kind][base[0]] || [];
+    if (exists($("#grid")._items)) return toast("Bunday bo'lim bor");
+    list.push(name); d.path = [...base, name];
+  }
+  cfg.hide = (cfg.hide || []).filter(h => !h.endsWith("|" + name));
+  d.adding = false; saveCfgStore().catch(() => {}); haptic("success"); toast("Qo'shildi");
+  renderAdd();
+}
+
+/* ================= KATEGORIYALARNI SOZLASH (1.3) ================= */
+const CS = { kind: "x", cat: null, kw: null };
+const PICK_IC = ["cart", "cup", "home", "bolt", "phone", "car", "family", "shirt", "heart", "book", "gift", "laptop", "package", "repeat", "wallet", "tag", "users", "dots"];
+const PICK_C = ["blue", "green", "violet", "orange", "pink", "red", "cyan", "gray"];
+const entriesIn = (kind, cat, sub) => allEntries().filter(e => e.k === kind && e.c === cat && (!sub || e.s === sub)).length;
+function renderCats() {
+  const k = CS.kind, t = tree(k);
+  if (!CS.cat) {
+    $("#cats").innerHTML = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Kategoriyalar</b><span class="ib ghost"></span></div>
+      <div class="seg"><button data-act="cskind" data-v="x" class="${k === "x" ? "on" : ""}">Xarajat</button><button data-act="cskind" data-v="t" class="${k === "t" ? "on" : ""}">Tushum</button></div>
+      <section class="card" style="padding:2px 14px">${Object.keys(t).map(c => {
+        const n = t[c], subs = Array.isArray(n) ? n.length : Object.keys(n).length, hid = isHidden(k, c);
+        return `<button class="crow${hid ? " hid" : ""}" data-act="csopen" data-v="${esc(c)}">${icBox({ k, c }, "s")}<span><b>${esc(catLabel(c))}</b><small>${hid ? "yashirilgan · " : ""}${Array.isArray(n) ? subs + " ta bo'lim" : subs + " ta " + ({ [CAT.FAMILY]: "a'zo", [CAT.CAR]: "mashina", [CAT.BIZ]: "biznes" }[c] || "")}${isCustomCat(k, c) ? " · sizniki" : ""}</small></span>${ic("chev", 18)}</button>`;
+      }).join("")}</section>
+      <div class="sh">Yangi kategoriya</div>
+      <section class="card"><div class="newsub"><input id="newCat" maxlength="40" placeholder="Masalan: Uy hayvonlari"><button data-act="csnewcat">Qo'shish</button></div>
+      <p class="hint" style="margin:8px 0 0">Ikonka va rangini keyin kategoriya ichida tanlaysiz.</p></section>`;
+    return;
+  }
+  const c = CS.cat, node = t[c];
+  if (!node) { CS.cat = null; return renderCats(); }
+  const dict = !Array.isArray(node), subs = dict ? [...new Set(Object.values(node).flat())] : node;
+  const meta = (cfg.catMeta || {})[c] || {}, hid = isHidden(k, c), own = isCustomCat(k, c);
+  let h = `<div class="topbar"><button class="ib" data-act="csback" aria-label="Orqaga">${ic("back")}</button><b>${esc(catLabel(c))}</b><span class="ib ghost"></span></div>
+    <section class="card"><div class="mrow2"><span style="display:flex;align-items:center;gap:10px">${icBox({ k, c })}<b>${esc(catLabel(c))}</b></span>
+      <button class="sw${hid ? "" : " on"}" role="switch" aria-checked="${!hid}" aria-label="Ko'rsatish" data-act="cshide" data-v=""><i></i></button></div>
+      <p class="hint" style="margin:0">${hid ? "Yashirilgan: yangi yozuvda chiqmaydi, eski yozuvlar hisobotda qoladi." : "Yangi yozuv kiritishda ko'rinadi."}</p>
+      ${!HOUSE_CATS.includes(c) && (cfg.houses || []).length >= 2 ? `<div class="mrow2" style="margin:12px 0 0"><b>«Qaysi uy?» deb so'ralsin</b><button class="sw${(cfg.houseCats || []).includes(c) ? " on" : ""}" role="switch" data-act="cshouse"><i></i></button></div>` : ""}</section>`;
+  if (own) h += `<div class="sh">Ikonka va rang</div><section class="card"><div class="icpick">${PICK_IC.map(i => `<button class="${(meta.i || "dots") === i ? "on" : ""}" data-act="csic" data-v="${i}" aria-label="${i}">${ic(i, 19)}</button>`).join("")}</div>
+      <div class="cpick">${PICK_C.map(x => `<button class="c-${x}${(meta.c || "gray") === x ? " on" : ""}" data-act="cscol" data-v="${x}" aria-label="${x}"></button>`).join("")}</div></section>`;
+  h += `<div class="sh">Bo'limlar${dict ? " (har bir " + ({ [CAT.FAMILY]: "a'zo", [CAT.CAR]: "mashina", [CAT.BIZ]: "biznes" }[c] || "") + " uchun)" : ""}</div>
+    <section class="card"><p class="hint" style="margin:-2px 0 10px">Bossangiz yashiriladi yoki qayta ko'rsatiladi. Kalit so'z qo'shish uchun bo'limni tanlab, pastda yozing.</p>
+    <div class="subgrid">${subs.map(sb => {
+      const hs = isHidden(k, c, sb), mine = isCustomSub(k, c, sb), kw = kwOf(k, c, sb).length;
+      return `<span class="subc${hs ? " hid" : ""}${CS.kw === sb ? " sel" : ""}"><button data-act="cssub" data-v="${esc(sb)}">${esc(sb)}${mine ? ` <em>sizniki</em>` : ""}${kw ? ` <em>${kw} so'z</em>` : ""}</button><button class="k" data-act="cskwsel" data-v="${esc(sb)}" aria-label="Kalit so'zlar">${ic("tag", 14)}</button></span>`;
+    }).join("")}</div>
+    <div class="newsub" style="margin-top:12px"><input id="csNewSub" maxlength="40" placeholder="Yangi bo'lim, masalan: Issiq suv"><button data-act="csaddsub">Qo'shish</button></div></section>`;
+  if (CS.kw && subs.includes(CS.kw)) {
+    const kws = kwOf(k, c, CS.kw);
+    h += `<div class="sh">Kalit so'zlar: ${esc(CS.kw)}</div><section class="card"><p class="hint" style="margin:-2px 0 10px">Botga yoki tez yozish qatoriga shu so'z yozilsa, «${esc(CS.kw)}» tanlanadi. Bo'limning o'z nomi doim taniladi.</p>
+      <div class="chips" style="flex-wrap:wrap">${kws.map(w => `<button class="chip" data-act="cskwdel" data-v="${esc(w)}">${esc(w)} ✕</button>`).join("") || `<span class="hint" style="margin:0">Hali kalit so'z yo'q</span>`}</div>
+      <div class="newsub" style="margin-top:10px"><input id="csKw" maxlength="30" placeholder="Masalan: goryachaya"><button data-act="cskwadd">Qo'shish</button></div></section>`;
+  }
+  if (own) h += entriesIn(k, c) ? `<p class="hint">Bu kategoriyada yozuvlar bor, shuning uchun o'chirilmaydi: uni yashirishingiz mumkin.</p>` : `<button class="danger" data-act="csdelcat">Kategoriyani o'chirish</button>`;
+  $("#cats").innerHTML = h;
+}
+function catsAct(a, v) {
+  const k = CS.kind, c = CS.cat;
+  cfg.hide = cfg.hide || []; cfg.kw = cfg.kw || {}; cfg.addSub = cfg.addSub || {}; cfg.addCat = cfg.addCat || {};
+  const toggle = key => { const i = cfg.hide.indexOf(key); if (i >= 0) cfg.hide.splice(i, 1); else cfg.hide.push(key); };
+  if (a === "cskind") { CS.kind = v; CS.cat = null; CS.kw = null; }
+  else if (a === "csopen") { CS.cat = v; CS.kw = null; }
+  else if (a === "csback") { CS.cat = null; CS.kw = null; }
+  else if (a === "cshide") toggle(hideKey(k, c));
+  else if (a === "cssub") toggle(hideKey(k, c, v));
+  else if (a === "cskwsel") CS.kw = CS.kw === v ? null : v;
+  else if (a === "cshouse") { cfg.houseCats = cfg.houseCats || []; const i = cfg.houseCats.indexOf(c); if (i >= 0) cfg.houseCats.splice(i, 1); else cfg.houseCats.push(c); }
+  else if (a === "csic" || a === "cscol") { cfg.catMeta = cfg.catMeta || {}; const m = cfg.catMeta[c] = cfg.catMeta[c] || {}; m[a === "csic" ? "i" : "c"] = v; }
+  else if (a === "csaddsub") {
+    const name = ($("#csNewSub").value || "").trim().replace(/\s+/g, " "); if (!name) return toast("Nomini yozing");
+    const t = tree(k)[c], have = Array.isArray(t) ? t : Object.values(t).flat();
+    if (have.some(x => norm(x) === norm(name))) return toast("Bunday bo'lim bor");
+    (cfg.addSub[k] = cfg.addSub[k] || {}); (cfg.addSub[k][c] = cfg.addSub[k][c] || []).push(name);
+  }
+  else if (a === "cskwadd") {
+    const w = lat(($("#csKw").value || "").trim()); if (!w) return toast("So'zni yozing");
+    const key = hideKey(k, c, CS.kw), list = cfg.kw[key] = cfg.kw[key] || [];
+    if (!list.includes(w)) list.push(w);
+  }
+  else if (a === "cskwdel") { const key = hideKey(k, c, CS.kw); cfg.kw[key] = (cfg.kw[key] || []).filter(x => x !== v); if (!cfg.kw[key].length) delete cfg.kw[key]; }
+  else if (a === "csnewcat") {
+    const name = ($("#newCat").value || "").trim().replace(/\s+/g, " "); if (!name) return toast("Nomini yozing");
+    if (Object.keys(tree(k)).some(x => norm(catLabel(x)) === norm(name))) return toast("Bunday kategoriya bor");
+    (cfg.addCat[k] = cfg.addCat[k] || []).push({ name }); CS.cat = name;
+  }
+  else if (a === "csdelcat") {
+    if (entriesIn(k, c)) return;
+    cfg.addCat[k] = (cfg.addCat[k] || []).filter(x => x.name !== c); delete (cfg.addSub[k] || {})[c];
+    cfg.hide = cfg.hide.filter(h => !h.startsWith(hideKey(k, c))); CS.cat = null;
+  }
+  if (!["cskind", "csopen", "csback", "cskwsel"].includes(a)) { saveCfgStore().catch(() => {}); haptic("select"); }
+  renderCats();
+}
+
+// Eski sozlamalarni yangi imkoniyatlarga moslash (bir marta, ma'lumot o'zgarmaydi)
+function migrateCfg() {
+  let ch = false;
+  if (!Array.isArray(cfg.taxiCars)) {     // Yandex/taksi tushumi yozilgan mashinalar «taksi» deb belgilanadi
+    cfg.taxiCars = cfg.cars.filter(c => allEntries().some(e => e.k === "t" && e.c === CAT.CAR && e.b === c)); ch = true;
+  }
+  if (!Array.isArray(cfg.houses)) { cfg.houses = []; ch = true; }
+  if (ch) saveCfgStore().catch(() => {});
+}
+
+// Eng ko'p qilinadigan o'tkazmalar (oxirgi 90 kun, 3 ta)
+function quickPairs() {
+  const from = dayShift(todayStr(), -90), c = new Map();
+  for (const e of allEntries()) if (e.k === "o" && e.d >= from && accById(e.acc) && accById(e.to)) { const k = e.acc + "|" + e.to; c.set(k, (c.get(k) || 0) + 1); }
+  return [...c.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k.split("|"));
+}
+function splitInfo() {
+  const d = draft, el = $("#splitMain"); if (!el || !d.split) return;
+  const others = d.split.reduce((s_, x) => s_ + parseNum(x.amt), 0), main = amountVal() - others;
+  el.innerHTML = `<span>${esc(d.path.map(catLabel).join(" › "))}</span><b class="${main < 0 ? "neg" : ""}">${fmt(main)}</b>`;
+}
+// Tahrirlash oynasidagi «Yana shunday kiritish»: bugungi sana bilan nusxa
+function repeatEntry() {
+  const o = draft.orig; if (!o) return;
+  openAdd(o.k === "x" && o.rf ? "x" : o.k, true);
+  const d = draft;
+  if (o.k === "o") { d.from = o.acc; d.to = o.to; d.p = o.p || ""; d.cur = o.cur; if (o.a2 !== undefined) d.a2s = cleanNum(String(o.a2), true); }
+  else { d.path = o.b ? [o.c, o.b, o.s] : [o.c, o.s]; d.acc = accById(o.acc) ? o.acc : ""; d.cur = o.cur; if (o.h) d.house = o.h; if (o.item) { d.item = o.item; d.q = +o.q || 0; $("#qty").value = o.q ? String(o.q) : ""; } }
+  $("#amt").value = cleanNum(String(Math.abs(o.a)), true); d.amtTouched = true;
+  $("#note").value = o.n || ""; $("#date").value = todayStr();
+  view = { y: new Date().getFullYear(), m: new Date().getMonth() + 1 };
+  renderAdd(); toast("Nusxa olindi: tekshirib, Saqlash ni bosing");
+}
+
+/* ================= HISOB TARIXI VA QOLDIQNI TO'G'RILASH (1.7) ================= */
+let ACCT = null;
+function renderAcct() {
+  const a = accById(ACCT); if (!a) return show("accounts");
+  const bal = balances()[a.id] || 0, U = a.cur === "USD";
+  const L = allEntries().filter(e => e.acc === a.id || e.to === a.id).sort((x, y) => x.d < y.d ? 1 : x.d > y.d ? -1 : 0);
+  let inn = 0, out = 0;
+  const sgn = e => e.k === "o" ? (e.to === a.id ? +1 : -1) : e.k === "t" ? +1 : -1;
+  const amt = e => e.k === "o" && e.to === a.id && e.a2 !== undefined ? +e.a2 : e.a;
+  L.forEach(e => { const v = amt(e) * sgn(e); v > 0 ? inn += v : out -= v; });
+  const canFix = ["card", "cash", "invest"].includes(a.type);
+  let h = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>${esc(a.name)}</b><span class="ib ghost"></span></div>
+    <section class="balcard"><div class="bt"><span>Hozirgi qoldiq (ilova hisobi)</span></div><div class="bv"><b class="${bal < 0 ? "neg" : ""}">${bal < 0 ? "−" : ""}${money(bal, a.cur)}</b><span>${U ? "" : "so'm"}</span></div>
+      <div class="bsplit"><div><span>Kirgan</span><b>+${money(inn, a.cur)}</b></div><div><span>Chiqqan</span><b>−${money(out, a.cur)}</b></div></div></section>`;
+  if (canFix) h += `<section class="card"><h2>Qoldiqni to'g'rilash</h2><p class="hint" style="margin:-4px 0 10px">Kartangiz yoki hamyoningizdagi haqiqiy qoldiqni yozing. Farq «Qoldiq farqi» bo'lib yoziladi va oddiy xarajatlarga aralashmaydi.</p>
+    <div class="newsub"><input id="realBal" inputmode="decimal" placeholder="Haqiqiy qoldiq (${U ? "$" : "so'm"})"><button data-act="fixbal">To'g'rilash</button></div></section>`;
+  h += `<div class="sh">Barcha amallar · ${L.length} ta</div><section class="card list">`;
+  let last = "";
+  for (const e of L.slice(0, 200)) { const mk = e.d.slice(0, 7); if (mk !== last) { last = mk; h += `<h3><span>${MONTHS[+mk.slice(5) - 1]} ${mk.slice(0, 4)}</span></h3>`; } h += rowHtml(e, "data-sedit"); }
+  $("#acct").innerHTML = h + (L.length ? "" : `<p class="empty">Bu hisobda hali amal yo'q</p>`) + `</section>`;
+}
+async function fixBalance() {
+  const a = accById(ACCT); if (!a) return;
+  const real = parseNum($("#realBal").value); if ($("#realBal").value.trim() === "") return toast("Haqiqiy qoldiqni yozing");
+  const cur = balances()[a.id] || 0, diff = Math.round((real - cur) * 100) / 100;
+  if (Math.abs(diff) < 0.01) return toast("Qoldiq to'g'ri, farq yo'q");
+  if (!await ask(`${a.name}: ilovada ${money(cur, a.cur)}, haqiqatda ${money(real, a.cur)}. Farq ${diff > 0 ? "+" : "−"}${money(Math.abs(diff), a.cur)} «Qoldiq farqi» bo'lib yozilsinmi?`, "Yozish")) return;
+  const e = diff < 0 ? { id: uid(), d: todayStr(), k: "x", c: "📌 Boshqa", b: "", s: "Qoldiq farqi", a: -diff, cur: a.cur, acc: a.id, n: "Qoldiq to'g'rilandi", adj: 1 }
+                     : { id: uid(), d: todayStr(), k: "t", c: "💰 Boshqa tushumlar", b: "", s: "Qoldiq farqi", a: diff, cur: a.cur, acc: a.id, n: "Qoldiq to'g'rilandi", adj: 1 };
+  if (a.cur === "USD") e.r = +cfg.rate;
+  putEntry(DB, e); await enqueue(() => saveMonth()); haptic("success"); toast("To'g'rilandi");
+  renderAcct();
+}
+
+/* ================= O'XSHASH NOMLARNI BIRLASHTIRISH (1.5, faqat «Ha / Yo'q») ================= */
+const nkey = s => lat(String(s || "")).replace(/[\s\-_'`.,()\/]+/g, "");
+function findDupes() {
+  const no = new Set(cfg.noMerge || []), out = [];
+  const pairs = (list, type, scope, count) => {
+    const by = new Map();
+    for (const x of list) { if (!x) continue; const k = nkey(x); if (!k) continue; (by.get(k) || by.set(k, []).get(k)).push(x); }
+    for (const g of by.values()) if (g.length > 1) {
+      const sorted = [...new Set(g)].sort((a, b) => count(b) - count(a));
+      for (const b of sorted.slice(1)) { const key = [type, scope, sorted[0], b].join("|"); if (!no.has(key)) out.push({ type, scope, a: sorted[0], b, key, n: count(b) }); }
+    }
+  };
+  const E = allEntries();
+  pairs(cfg.family, "fam", "", n => E.filter(e => e.c === CAT.FAMILY && e.b === n).length);
+  pairs(cfg.cars, "car", "", n => E.filter(e => e.c === CAT.CAR && e.b === n).length);
+  for (const b of cfg.biz) pairs([...new Set(E.filter(e => e.c === CAT.BIZ && e.b === b && e.item).map(e => e.item))], "item", b, n => E.filter(e => e.b === b && e.item === n).length);
+  for (const kind of ["x", "t"]) { const t = tree(kind); for (const c of Object.keys(t)) if (Array.isArray(t[c])) pairs(t[c], "sub", kind + "|" + c, n => E.filter(e => e.k === kind && e.c === c && e.s === n).length); }
+  return out.slice(0, 5);
+}
+function dupesCard() {
+  const D = findDupes(); if (!D.length) return "";
+  const what = d => d.type === "fam" ? "oila a'zosi" : d.type === "car" ? "mashina" : d.type === "item" ? `${d.scope} mahsuloti` : `${catLabel(d.scope.split("|")[1])} bo'limi`;
+  return `<section class="card"><h2>O'xshash nomlar</h2><p class="hint" style="margin:-4px 0 8px">Bir xil narsa ikki xil yozilganga o'xshaydi. Bitta qilinsa, hisobotda birga chiqadi.</p>${D.map((d, i) => `<div class="dup"><span>«${esc(d.b)}» → «${esc(d.a)}»<small>${what(d)} · ${d.n} ta yozuv</small></span><button data-act="dupyes" data-i="${i}">Ha</button><button class="x" data-act="dupno" data-i="${i}">Yo'q</button></div>`).join("")}</section>`;
+}
+async function mergeDupe(i, yes) {
+  const d = findDupes()[i]; if (!d) return;
+  if (!yes) { cfg.noMerge = [...(cfg.noMerge || []), d.key]; saveCfgStore().catch(() => {}); return renderSettings(); }
+  if (d.type === "fam" || d.type === "car") {
+    const cat = d.type === "fam" ? CAT.FAMILY : CAT.CAR, key = d.type === "fam" ? "family" : "cars";
+    renameEverywhere(cat, d.b, d.a); cfg[key] = cfg[key].filter(x => x !== d.b);
+  } else if (d.type === "item") {
+    for (const e of allEntries()) if (e.b === d.scope && e.item === d.b) e.item = d.a;
+    const P = cfg.prices && cfg.prices[d.scope]; if (P && P[d.b] !== undefined) { if (P[d.a] === undefined) P[d.a] = P[d.b]; delete P[d.b]; }
+  } else {
+    const [kind, c] = d.scope.split("|");
+    for (const e of allEntries()) if (e.k === kind && e.c === c && e.s === d.b) e.s = d.a;
+    const add = (cfg.addSub || {})[kind]; if (add && add[c]) add[c] = add[c].filter(x => x !== d.b);
+  }
+  persist(); saveCfgStore().catch(() => {}); haptic("success"); toast("Birlashtirildi"); renderSettings();
+}
+
+/* ================= JAMG'ARMA MAQSADLARI (1.15) ================= */
+let goalForm = false;
+function goalsHtml() {
+  const G = (cfg.goals || []).filter(g => accById(g.acc)), b = balances();
+  let h = `<div class="sh">Jamg'arma maqsadlari</div>`;
+  h += G.map(g => {
+    const a = accById(g.acc), saved = Math.max(0, b[a.id] || 0), pct = g.target ? saved / g.target * 100 : 0, left = Math.max(0, g.target - saved);
+    const months = g.monthly > 0 ? Math.ceil(left / g.monthly) : 0;
+    const eta = left <= 0 ? "Maqsadga yetildi!" : months ? (() => { const d = new Date(); d.setMonth(d.getMonth() + months); return `Oyiga ${fmt(g.monthly)} qo'ysangiz, ~${months} oyda (${MONTHS[d.getMonth()]} ${d.getFullYear()}) yig'iladi`; })() : "Oyiga qancha qo'yishni yozsangiz, muddatini hisoblab beraman";
+    return `<section class="card goal"><div class="gt"><span class="ic2 s c-green">${ic("target", 17)}</span><span><b>${esc(g.name)}</b><small>${fmt(saved)} / ${fmt(g.target)} ${a.cur === "USD" ? "$" : "so'm"}</small></span><em>${Math.round(pct)}%</em></div>
+      <div class="track"><i class="inc" style="width:${Math.min(100, Math.max(2, pct))}%"></i></div><p class="hint" style="margin:8px 0 10px">${eta}</p>
+      <div class="gb"><button class="secondary" data-act="goaladd" data-id="${esc(g.id)}">Pul qo'shish</button><button class="x" data-act="goaldel" data-id="${esc(g.id)}" aria-label="O'chirish">${ic("trash", 17)}</button></div></section>`;
+  }).join("");
+  h += goalForm ? `<section class="card"><h2>Yangi maqsad</h2><div class="gform"><input id="gName" maxlength="40" placeholder="Nomi, masalan: Mashina uchun"><div class="two"><input id="gTarget" inputmode="numeric" placeholder="Kerakli summa"><input id="gMonthly" inputmode="numeric" placeholder="Oyiga qancha"></div></div>
+      <button class="primary" data-act="goalsave">Maqsad yaratish</button><button class="danger" data-act="goalcancel" style="color:var(--hint)">Bekor qilish</button></section>`
+    : `<button class="secondary" data-act="goalnew" style="margin-bottom:12px">+ Maqsad qo'shish</button>`;
+  return h;
+}
+function goalAct(a, id) {
+  if (a === "goalnew") { goalForm = true; return renderBudget(); }
+  if (a === "goalcancel") { goalForm = false; return renderBudget(); }
+  if (a === "goalsave") {
+    const name = ($("#gName").value || "").trim(), target = parseNum($("#gTarget").value), monthly = parseNum($("#gMonthly").value);
+    if (!name || !(target > 0)) return toast("Nomi va kerakli summani yozing");
+    const acc = { id: uid(), name: name, cur: "UZS", type: "save", open: 0 };
+    cfg.accounts.push(acc); (cfg.goals = cfg.goals || []).push({ id: uid(), name, target, monthly, acc: acc.id });
+    goalForm = false; saveCfgStore().catch(() => {}); haptic("success"); toast("Maqsad yaratildi: alohida «Jamg'arma» hisobi ochildi"); return renderBudget();
+  }
+  const g = (cfg.goals || []).find(x => x.id === id); if (!g) return;
+  if (a === "goaladd") { openAdd("o", true); draft.to = g.acc; renderAdd(); setTimeout(() => $("#amt").focus(), 100); return; }
+  if (a === "goaldel") return ask(`«${g.name}» maqsadi o'chirilsinmi? Jamg'arma hisobi va undagi pul joyida qoladi.`, "O'chirish", true).then(ok => { if (!ok) return; cfg.goals = cfg.goals.filter(x => x.id !== id); saveCfgStore().catch(() => {}); renderBudget(); });
+}
+
+// 1.16 Markaziy bank kursi: server har kuni oladi, ilova sozlamadagi kursni o'zi yangilaydi (qo'lda rejim bo'lmasa)
+function applyAutoRate(force) {
+  const R = PLAN && PLAN.rate;
+  if (!R || !(+R.usd > 0) || cfg.rateAuto === false) return;
+  if (!force && Math.abs(+cfg.rate - +R.usd) < 0.005 && cfg.rateDate === R.date) return;
+  cfg.rate = Math.round(+R.usd * 100) / 100; cfg.rateDate = R.date;
+  if ($("#rate")) $("#rate").value = cfg.rate;
+  saveCfgStore().catch(() => {});
+}
+
+/* ================= EKSPORT: Excel fayl botga (1.13) ================= */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {          // files: [[name, string]] → Uint8Array (siqilmagan ZIP)
+  const te = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for (const [name, text] of files) {
+    const nb = te.encode(name), db = te.encode(text), crc = crc32(db);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint32(14, crc, true); h.setUint32(18, db.length, true); h.setUint32(22, db.length, true); h.setUint16(26, nb.length, true);
+    parts.push(new Uint8Array(h.buffer), nb, db);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, db.length, true); c.setUint32(24, db.length, true); c.setUint16(28, nb.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), nb);
+    off += 30 + nb.length + db.length;
+  }
+  const cs = cen.reduce((s_, x) => s_ + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+  const all = [...parts, ...cen, new Uint8Array(e.buffer)], out = new Uint8Array(all.reduce((s_, x) => s_ + x.length, 0)); let p = 0;
+  for (const x of all) { out.set(x, p); p += x.length; }
+  return out;
+}
+function xlsx(sheets) {             // sheets: [{ name, rows: [[...]] }], birinchi qator sarlavha
+  const X = v => String(v ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  const col = i => { let s_ = ""; i++; while (i) { const m = (i - 1) % 26; s_ = String.fromCharCode(65 + m) + s_; i = Math.floor((i - 1) / 26); } return s_; };
+  const sheetXml = rows => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => { const ref = col(ci) + (ri + 1), st = ri === 0 ? ' s="1"' : ""; return typeof v === "number" && isFinite(v) ? `<c r="${ref}"${st}><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${X(v)}</t></is></c>`; }).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  const files = [
+    ["[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+    ["_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh, i) => `<sheet name="${X(sh.name).slice(0, 31)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...sheets.map((sh, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(sh.rows)])
+  ];
+  return zipStore(files);
+}
+function exportRows(from, to) {
+  const L = allEntries().filter(e => e.d >= from && e.d <= to).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  const rows = [["Sana", "Turi", "Kategoriya", "Bo'lim", "Subkategoriya", "Summa", "Valyuta", "So'mda", "Izoh", "Hisob", "Qayerga", "Uy", "Mahsulot", "Soni", "Kim"]];
+  L.forEach(e => rows.push([e.d, e.k === "o" ? "O'tkazma" : e.k === "t" ? "Tushum" : e.a < 0 ? "Qaytarildi" : "Xarajat", e.k === "o" ? "" : catLabel(e.c), e.b || "", e.s || "", Math.abs(+e.a), e.cur, Math.round(Math.abs(uzsOf(e))), e.n || "", e.acc ? accName(e.acc) : "", e.to ? accName(e.to) : "", e.h || "", e.item || "", e.q ? +e.q : "", e.p || ""]));
+  const sum = {}; L.forEach(e => { if (e.k === "o") return; const k = e.d.slice(0, 7) + "|" + (e.k === "t" ? "Tushum" : "Xarajat") + "|" + catLabel(e.c); sum[k] = (sum[k] || 0) + uzsOf(e); });
+  const srows = [["Oy", "Turi", "Kategoriya", "Jami (so'm)"]].concat(Object.entries(sum).sort().map(([k, v]) => { const [m, t, c] = k.split("|"); return [m, t, c, Math.round(v)]; }));
+  return { n: L.length, sheets: [{ name: "Yozuvlar", rows }, { name: "Jamlanma", rows: srows }] };
+}
+async function doExport() {
+  if (!isPremium()) return goPremium();
+  const per = $("#expPer").value, n = new Date(), y = n.getFullYear(), m = n.getMonth() + 1;
+  let from = "0000", to = "9999", label = "barcha";
+  if (per === "m0") { from = `${y}-${pad(m)}-01`; label = `${y}-${pad(m)}`; }
+  else if (per === "m1") { const d = new Date(y, m - 2, 1); from = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`; to = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-31`; label = from.slice(0, 7); }
+  else if (per === "y0") { from = `${y}-01-01`; label = String(y); }
+  else if (per === "own") { from = $("#expFrom").value || "0000"; to = $("#expTo").value || "9999"; label = `${from}_${to}`; }
+  const { n: cnt, sheets } = exportRows(from, to);
+  if (!cnt) return toast("Bu davrda yozuv yo'q");
+  const bytes = xlsx(sheets), name = `SubFinance_${label}.xlsx`;
+  if (!inTg) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([bytes])); a.download = name; a.click(); return; }
+  toast("Fayl tayyorlanmoqda...");
+  try {
+    const r = await fetch(API_BASE + "/api/export?name=" + encodeURIComponent(name), { method: "POST", headers: { Authorization: "tma " + tg.initData, "Content-Type": "application/octet-stream" }, body: bytes });
+    if (!r.ok) throw new Error(String(r.status));
+    haptic("success"); toast(`${cnt} ta yozuv Excel faylda botga yuborildi`);
+  } catch (e) { toast(e.message === "402" ? "Eksport Premium'da ishlaydi" : "Yuborib bo'lmadi. Internetni tekshiring."); }
 }
 /* ================= HODISALAR ================= */
 document.addEventListener("click", ev => {
@@ -2900,6 +3570,17 @@ document.addEventListener("click", ev => {
   }
   if (a && a.startsWith("add-")) return openAdd(a.slice(4));
   if (a === "goback") return goBack();
+  if (t.dataset.acct) { ACCT = t.dataset.acct; return show("acct"); }
+  if (t.dataset.scat) { Object.assign(SQ, { q: "", k: "", per: "all", acc: "", cat: t.dataset.scat, min: "", max: "", page: 1 }); if ($("#sq")) $("#sq").value = ""; return show("search"); }
+  if (a === "fixbal") return fixBalance();
+  if (a === "export") return doExport();
+  if (a === "rateauto") { cfg.rateAuto = cfg.rateAuto === false; t.classList.toggle("on", cfg.rateAuto); $("#rate").readOnly = cfg.rateAuto; if (cfg.rateAuto) applyAutoRate(true); saveCfgStore().catch(() => {}); return; }
+  if (a === "dupyes" || a === "dupno") return mergeDupe(+t.dataset.i, a === "dupyes");
+  if (a === "undo") { const el = $("#undo"); el.hidden = true; clearTimeout(undoT); if (el._fn) { const f = el._fn; el._fn = null; f(); } return; }
+  if (a === "repeat") return repeatEntry();
+  if (a === "opencats") { CS.cat = null; CS.kw = null; return leaveSettings().then(ok => ok && show("cats")); }
+  if (a && a.startsWith("cs")) return catsAct(a, t.dataset.v);
+  if (a === "taxi") { const v = t.dataset.v; cfg.taxiCars = isTaxi(v) ? cfg.taxiCars.filter(x => x !== v) : [...(cfg.taxiCars || []), v]; saveCfgStore().catch(() => {}); t.classList.toggle("on", isTaxi(v)); haptic("select"); return; }
   if (a === "opensettings") return show("settings");
   if (a === "opensearch") return show("search");
   if (a === "openinbox") { const ib = $("#inboxBox section"); if (ib) ib.scrollIntoView({ behavior: "smooth", block: "start" }); else toast("Botdan yangi yozuv yo'q. Botga «non 12000 naqd» kabi yozsangiz, shu yerda chiqadi."); return; }
@@ -2909,7 +3590,11 @@ document.addEventListener("click", ev => {
   if (a === "budedit") { budEdit = true; return renderBudget(); }
   if (a === "budcancel") { budEdit = false; return renderBudget(); }
   if (a === "budsave") return saveBudget();
-  if (a === "sk") { SQ.k = t.dataset.v; return searchResults(); }
+  if (a && a.startsWith("goal")) return goalAct(a, t.dataset.id);
+  if (a === "sk") { SQ.k = t.dataset.v; SQ.page = 1; return searchResults(); }
+  if (a === "sfil") { SQ.open = !SQ.open; return searchResults(); }
+  if (a === "smore") { SQ.page++; return searchResults(); }
+  if (a === "sxls") return searchTsv();
   if (t.dataset.sedit) { const e = allEntries().find(x => x.id === t.dataset.sedit); if (e) { view = { y: +e.d.slice(0, 4), m: +e.d.slice(5, 7) }; openEdit(e.id); } return; }
   if (screen === "add") {
     if (t.dataset.kind) {
@@ -2924,8 +3609,19 @@ document.addEventListener("click", ev => {
     if (t.dataset.item) { d.item = t.dataset.item; $("#itemNew").value = ""; haptic("select"); return renderAdd(); }
     if (t.dataset.person !== undefined) { d.p = t.dataset.person; haptic("select"); return renderAdd(); }
     if (t.dataset.to) { d.to = t.dataset.to; d.a2s = ""; haptic("select"); return renderAdd(); }
-    if (t.dataset.crumb !== undefined) { d.path = $("#grid")._base.slice(0, +t.dataset.crumb); return renderAdd(); }
-    if (t.classList.contains("cell")) { d.path = [...$("#grid")._base, $("#grid")._items[+t.dataset.i]]; haptic("select"); return renderAdd(); }
+    if (a === "rfback") { d.refund = false; d.rfOf = ""; return renderAdd(); }
+    if (t.dataset.crumb !== undefined) { d.path = $("#grid")._base.slice(0, +t.dataset.crumb); d.adding = false; return renderAdd(); }
+    if (a === "newsub") { d.adding = true; return renderAdd(); }
+    if (a === "newsubok") return addOwnItem();
+    if (t.dataset.freq !== undefined) { d.path = $("#freqBox")._paths[+t.dataset.freq].slice(); d.adding = false; haptic("select"); return renderAdd(); }
+    if (t.dataset.house !== undefined) { d.house = t.dataset.house; haptic("select"); return renderAdd(); }
+    if (t.dataset.pair) { const [f_, t_] = t.dataset.pair.split("|"); d.from = f_; d.to = t_; d.cur = accById(f_)?.cur || d.cur; haptic("select"); return renderAdd(); }
+    if (a === "refund") { d.refund = true; d.rfOf = ""; d.path = []; return renderAdd(); }
+    if (t.dataset.rf) { const o = allEntries().find(x => x.id === t.dataset.rf); if (o) { d.rfOf = o.id; d.acc = accById(o.acc) ? o.acc : d.acc; d.cur = o.cur; if (!amountVal()) $("#amt").value = cleanNum(String(o.a), true); } haptic("select"); return renderAdd(); }
+    if (a === "split") { d.split = d.split || []; d.split.push({ path: [], amt: "" }); return renderAdd(); }
+    if (a === "splitdel") { d.split.splice(+t.dataset.i, 1); return renderAdd(); }
+    if (a === "spliteq") { const n = d.split.length + 1, each = Math.floor(amountVal() / n); d.split.forEach(x => x.amt = cleanNum(String(each), true)); return renderAdd(); }
+    if (t.classList.contains("cell") && t.dataset.i !== undefined) { d.path = [...$("#grid")._base, $("#grid")._items[+t.dataset.i]]; d.adding = false; d.split = []; haptic("select"); return renderAdd(); }
     if (t.id === "save") return saveEntry();
     if (t.id === "delEntry") { askDelete(d.editId, d.editMk).then(ok => ok && show("home")); return; }
   }
@@ -2960,6 +3656,7 @@ document.addEventListener("click", ev => {
   if (a === "onbtransfer") { onb.showT = true; renderOnb(); setTimeout(() => $("#tIn") && $("#tIn").focus(), 50); return; }
   if (a === "remind") return sendRemind();
   if (t.dataset.onbp) { onb.preset = t.dataset.onbp; document.documentElement.dataset.preset = onb.preset; return renderOnb(); }
+  if (t.dataset.onbh) { onbReadInputs(); const k = t.dataset.onbh; onb.has[k] = !onb.has[k]; if (k === "car" && !onb.has.car) onb.has.taxi = false; haptic("select"); return renderOnb(); }
   if (t.dataset.onba) {
     onbReadInputs(); const n = t.dataset.onba;
     if (onb.sel[n]) delete onb.sel[n];
@@ -3028,6 +3725,9 @@ document.addEventListener("input", ev => {
   if (ev.target.id === "itemNew") { draft.item = ev.target.value.trim(); $$("#itemChips .chip").forEach(c => c.classList.toggle("on", c.dataset.item === draft.item)); renderItem(); updateSave(); }
   if (ev.target.id === "qty") { draft.q = parseNum(ev.target.value); renderItem(); updateSave(); }
   if (ev.target.id === "pname") { draft.p = ev.target.value; $$("[data-person]").forEach(c => c.classList.toggle("on", c.dataset.person === draft.p.trim())); updateSave(); }
+  if (ev.target.id === "due") { draft.due = ev.target.value; }
+  if (ev.target.id === "fee") { draft.fee = cleanNum(ev.target.value, true); ev.target.value = draft.fee; updateSave(); }
+  if (ev.target.classList && ev.target.classList.contains("spa")) { const i = +ev.target.dataset.i; draft.split[i].amt = cleanNum(ev.target.value, true); ev.target.value = draft.split[i].amt; splitInfo(); updateSave(); }
   if (ev.target.id === "amt2") {
     const t = accById(draft.to);
     draft.a2s = cleanNum(ev.target.value, true);
@@ -3035,6 +3735,10 @@ document.addEventListener("input", ev => {
   }
 });
 document.addEventListener("change", ev => {
+  if (ev.target.id === "expPer") { const own = ev.target.value === "own"; $("#expFrom").hidden = $("#expTo").hidden = !own; return; }
+  const sm = { sPer: "per", sAcc: "acc", sCat: "cat", sMin: "min", sMax: "max" }[ev.target.id];
+  if (sm) { SQ[sm] = ev.target.value; SQ.page = 1; return searchResults(); }
+  if (ev.target.classList && ev.target.classList.contains("sps")) { draft.split[+ev.target.dataset.i].path = ev.target.value.split("\u0001"); updateSave(); return; }
   if (ev.target.classList.contains("at")) {
     const row = ev.target.closest(".arow"), debt = ev.target.value === "debt";
     row.querySelector(".ext").hidden = !debt;
@@ -3048,6 +3752,7 @@ document.addEventListener("change", ev => {
   r.readAsText(ev.target.files[0]);
 });
 $("#amt").addEventListener("keydown", ev => { if (ev.key === "Enter") ev.target.blur(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.id === "newSub") { ev.preventDefault(); addOwnItem(); } });
 let swX = null;
 $("#onb").addEventListener("touchstart", ev => { swX = onb && onb.step === 1 ? ev.touches[0].clientX : null; }, { passive: true });
 $("#onb").addEventListener("touchend", ev => {
@@ -3060,7 +3765,7 @@ $("#onb").addEventListener("touchend", ev => {
 }, { passive: true });
 $("#quick").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); applyQuick(); } });
 if (ver("6.1")) tg.BackButton.onClick(() => goBack());
-try { if (ver("8.0")) tg.onEvent("activated", async () => { sync(); await Promise.all([loadPlan(), loadShared(), loadInbox()]); applyTheme(); if (!(screen === "settings" && settingsDirty) && screen !== "add") render(); }); } catch (e) {}
+try { if (ver("8.0")) tg.onEvent("activated", async () => { sync(); await Promise.all([loadPlan(), loadShared(), loadInbox()]); applyAutoRate(); applyTheme(); if (!(screen === "settings" && settingsDirty) && screen !== "add") render(); }); } catch (e) {}
 // Boshqa qurilmadagi o'zgarishlar: ilova ochiq turganda har 90 soniyada va qayta ko'ringanda tekshiriladi
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
 window.addEventListener("online", () => sync());
@@ -3072,6 +3777,8 @@ setInterval(() => { if (document.visibilityState === "visible") sync(); }, 90000
   try { await Promise.all([load(), loadPlan(), loadShared(), loadInbox()]); }
   catch (e) { $("#loading span").textContent = "Ma'lumotlarni yuklab bo'lmadi. Ilovani yopib, qayta oching."; return; }
   setLang(cfg.lang || defaultLang(), false);
+  migrateCfg();
+  applyAutoRate();
   $("#loading").remove();
   applyTheme();
   if (!cfg.onboarded) {
