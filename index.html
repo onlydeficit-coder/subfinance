@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>SubFinance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
@@ -14,6 +17,7 @@
   --accent: var(--tg-theme-button-color, #2d7fe0);
   --accent-text: var(--tg-theme-button-text-color, #ffffff);
   --line: rgba(128,128,128,.2);
+  --input: var(--bg2);
   --exp: #d4433b;
   --inc: #1c9a55;
   --tr: #6a6fd1;
@@ -45,7 +49,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 10px}
 .bal{font-size:34px;font-weight:700;letter-spacing:-.5px;margin:2px 0 12px}
 .bal.neg{color:var(--exp)}
 .split{display:flex;gap:10px}
-.split div{flex:1;background:var(--bg2);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--hint)}
+.split div{flex:1;background:var(--input);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--hint)}
 .split b{display:block;font-size:16px;color:var(--text)}
 .split .inc b{color:var(--inc)} .split .exp b{color:var(--exp)}
 
@@ -58,7 +62,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 10px}
 .list h3{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:500;color:var(--hint);margin:12px 16px 4px}
 .list h3 .dsum{font-variant-numeric:tabular-nums}
 .row{display:flex;width:100%;align-items:center;gap:10px;padding:9px 16px;text-align:left}
-.row:active{background:var(--bg2)}
+.row:active{background:var(--input)}
 .row .t{flex:1;min-width:0}
 .row .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .t small{display:block;color:var(--hint);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -107,7 +111,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 10px}
 .bar{margin:0 0 10px}
 .bl{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px}
 .bl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.track{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.track{height:6px;background:var(--input);border-radius:3px;overflow:hidden}
 .track i{display:block;height:100%;border-radius:3px}
 .track i.exp{background:var(--exp)} .track i.inc{background:var(--inc)}
 .tbl{overflow-x:auto}
@@ -132,8 +136,8 @@ td:first-child,th:first-child{text-align:left;padding-left:0;white-space:normal}
 .debtor .rp{margin-top:8px;height:34px;width:100%}
 .debtor.shut{opacity:.6}
 .inv{display:flex;gap:6px;margin-top:8px}
-.inv input{flex:1;min-width:0;border:0;border-radius:9px;background:var(--bg2);padding:8px 10px;outline:none}
-.inv button{padding:0 12px;border-radius:9px;background:var(--bg2);color:var(--accent);font-weight:600}
+.inv input{flex:1;min-width:0;border:0;border-radius:9px;background:var(--input);padding:8px 10px;outline:none}
+.inv button{padding:0 12px;border-radius:9px;background:var(--input);color:var(--accent);font-weight:600}
 
 /* sozlamalar */
 .irow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
@@ -145,7 +149,7 @@ td:first-child,th:first-child{text-align:left;padding-left:0;white-space:normal}
 .arow .af label{display:flex;flex-direction:column;gap:3px;min-width:0}
 .arow .af label.wide{grid-column:1/-1}
 .arow .af small{font-size:11.5px;color:var(--hint);padding-left:4px}
-.arow input,.arow select,.rate input,textarea{border:0;border-radius:9px;background:var(--bg2);padding:9px 10px;outline:none;min-width:0;width:100%}
+.arow input,.arow select,.rate input,textarea{border:0;border-radius:9px;background:var(--input);padding:9px 10px;outline:none;min-width:0;width:100%}
 .rate{display:flex;align-items:center;gap:10px}
 .rate span{white-space:nowrap}
 textarea{min-height:110px;resize:vertical;font-size:13px;margin-bottom:8px}
@@ -172,7 +176,7 @@ details.bar .bl b{display:flex;align-items:center;white-space:nowrap}
 details.bar summary::-webkit-details-marker{display:none}
 details.bar .bl .arr{display:inline-block;color:var(--hint);margin-left:6px;transition:transform .15s;overflow:visible}
 details.bar[open] .bl .arr{transform:rotate(90deg)}
-details.bar .det{margin:8px 0 4px;padding:8px 10px;background:var(--bg2);border-radius:10px}
+details.bar .det{margin:8px 0 4px;padding:8px 10px;background:var(--input);border-radius:10px}
 details.bar .det .kv.sub{font-size:13.5px;padding:2px 0}
 details.bar .det .kv.sub b{font-weight:600}
 .its{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
@@ -193,23 +197,23 @@ details.bar .det .kv.sub b{font-weight:600}
 .lhint{display:block;color:var(--hint);font-size:12px;margin-top:3px}
 .due.low{border-left-color:#e0a030}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
-.tile{background:var(--bg2);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--hint)}
+.tile{background:var(--input);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--hint)}
 .tile b{display:block;font-size:15px;color:var(--text);margin-top:2px}
-.limin{width:130px;text-align:right;border:0;border-radius:9px;background:var(--bg2);padding:8px 10px}
+.limin{width:130px;text-align:right;border:0;border-radius:9px;background:var(--input);padding:8px 10px}
 .gtitle{display:flex;justify-content:space-between;align-items:center}
 .gtitle h2{margin:0 0 8px}
 .gdel{color:var(--hint);width:32px;height:32px}
-.gnext{background:var(--bg2);border-radius:12px;padding:12px 14px;margin-bottom:10px;line-height:1.5}
+.gnext{background:var(--input);border-radius:12px;padding:12px 14px;margin-bottom:10px;line-height:1.5}
 .gnext.me{background:linear-gradient(135deg,rgba(214,90,142,.18),rgba(154,111,216,.14))}
 .gtl summary{cursor:pointer;color:var(--accent);font-weight:500;padding:4px 0}
 .grow{display:grid;grid-template-columns:1.1fr 1.4fr 28px;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 .grow.me{font-weight:600}
 .grow b{text-align:right}
-.gform input,.gform select,.gform textarea{width:100%;border:0;border-radius:9px;background:var(--bg2);padding:10px;margin-bottom:8px;outline:none}
+.gform input,.gform select,.gform textarea{width:100%;border:0;border-radius:9px;background:var(--input);padding:10px;margin-bottom:8px;outline:none}
 .gform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lock{text-align:center}
 .lock h2{margin-bottom:6px}
-.pstat{background:var(--bg2);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:600}
+.pstat{background:var(--input);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:600}
 .pstat small{display:block;font-weight:400;color:var(--hint);margin-top:2px}
 .onb{padding:8px 4px 20px}
 .onb .dots{display:flex;gap:6px;justify-content:center;margin:6px 0 18px}
@@ -225,7 +229,7 @@ details.bar .det .kv.sub b{font-weight:600}
 .onb .chips{flex-wrap:wrap;overflow:visible}
 .obal{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:8px}
 .obal span{flex:1}
-.obal input{width:140px;text-align:right;border:0;border-radius:9px;background:var(--bg2);padding:9px 10px;outline:none}
+.obal input{width:140px;text-align:right;border:0;border-radius:9px;background:var(--input);padding:9px 10px;outline:none}
 .oin{width:100%;border:0;border-radius:12px;background:var(--bg);padding:12px 14px;outline:none;margin-bottom:10px}
 .tip{display:flex;gap:12px;background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:8px;align-items:flex-start}
 .tip b{font-size:20px;line-height:1.2}
@@ -238,7 +242,7 @@ details.bar .det .kv.sub b{font-weight:600}
 .mk.pill{border-radius:22px;justify-content:flex-start}
 .mk.me{border:2px solid var(--accent)}
 .mk.warn{border-left:4px solid #e0a030}
-.mk .bar2{flex:1;height:7px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.mk .bar2{flex:1;height:7px;border-radius:4px;background:var(--input);overflow:hidden}
 .mk .bar2 i{display:block;height:100%;border-radius:4px}
 .arrow{text-align:center;color:var(--hint);font-size:18px;line-height:1}
 .bub{background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13.5px;max-width:88%;box-shadow:0 2px 10px rgba(0,0,0,.06)}
@@ -252,14 +256,14 @@ details.bar .det .kv.sub b{font-weight:600}
 .sdots i.on{background:var(--accent)}
 .trialbox{background:linear-gradient(135deg,rgba(245,182,66,.18),rgba(224,123,57,.14));border-radius:14px;padding:14px;margin:4px 0 12px;font-size:14px;line-height:1.5}
 .gm{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.gm .st{min-width:92px;text-align:center;border-radius:10px;padding:6px 8px;font-size:13px;font-weight:600;background:var(--bg2)}
+.gm .st{min-width:92px;text-align:center;border-radius:10px;padding:6px 8px;font-size:13px;font-weight:600;background:var(--input)}
 .gm .st.ok{background:rgba(28,154,85,.14);color:var(--inc)}
 .gm .st.wait{color:var(--hint)}
 .gm button.st{cursor:pointer}
 .gm small{color:var(--hint)}
 .gtools{display:flex;gap:8px;margin-top:10px}
 .gtools button{flex:1}
-.gbadge{font-size:11px;background:var(--bg2);color:var(--hint);padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:500}
+.gbadge{font-size:11px;background:var(--input);color:var(--hint);padding:2px 8px;border-radius:10px;margin-left:6px;font-weight:500}
 .ptop{text-align:center;padding:6px 0 4px}
 .plogo{width:64px;height:64px;border-radius:20px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg,#f5b642,#e07b39);box-shadow:0 6px 18px rgba(224,123,57,.35)}
 .ptop h1{font-size:21px;margin:0 0 4px}
@@ -284,7 +288,7 @@ details.bar .det .kv.sub b{font-weight:600}
 .mrow .rcard{flex-direction:column;align-items:flex-start;gap:6px;margin:0}
 .mrow .mtop{display:flex;gap:10px;align-items:center;width:100%}
 .cardpills{display:flex;gap:4px;flex-wrap:wrap}
-.cardpills span{font-size:10.5px;font-weight:700;letter-spacing:.3px;padding:2px 6px;border-radius:5px;background:var(--bg2);color:var(--hint)}
+.cardpills span{font-size:10.5px;font-weight:700;letter-spacing:.3px;padding:2px 6px;border-radius:5px;background:var(--input);color:var(--hint)}
 .ptotal{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:14px;padding:14px 16px;margin:12px 0 8px;font-size:15px}
 .ptotal b{font-size:19px}
 .psteps{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:var(--hint);margin-bottom:10px}
@@ -313,7 +317,7 @@ details.bar .det .kv.sub b{font-weight:600}
 .ibx b{font-weight:500;display:block}
 .ibx small{color:var(--hint);font-size:12px}
 .ibx button{padding:7px 12px;border-radius:10px;background:var(--accent);color:var(--accent-text);font-weight:600;font-size:13px}
-.ibx button.x{background:var(--bg2);color:var(--hint)}
+.ibx button.x{background:var(--input);color:var(--hint)}
 :root:not([data-preset="ayol"]){--accent:#16a870;--accent-text:#ffffff}
 .card{border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.04)}
 h2{font-size:16px;font-weight:700;letter-spacing:-.1px}
@@ -324,7 +328,7 @@ button:active{transform:scale(.98)}
 .row{gap:12px}
 .ic{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px}
 .acc .top span{display:flex;align-items:center;gap:10px}
-.acc .ic{width:34px;height:34px;border-radius:10px;font-size:17px;background:var(--bg2)}
+.acc .ic{width:34px;height:34px;border-radius:10px;font-size:17px;background:var(--input)}
 .brand{display:flex;flex-direction:column;align-items:center;gap:10px;padding:70px 20px;color:var(--hint)}
 .brand img{width:96px;height:96px;border-radius:50%;box-shadow:0 8px 28px rgba(22,168,112,.35);animation:pulse 1.6s ease-in-out infinite}
 .brand b{font-size:22px;color:var(--text);letter-spacing:-.3px}
@@ -336,9 +340,9 @@ button:active{transform:scale(.98)}
 .langs button.on{background:var(--accent);color:var(--accent-text)}
 .foot{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--hint);font-size:12.5px;margin:18px 0 6px}
 .foot img{width:22px;height:22px;border-radius:50%}
-.tcode{font-size:23px;font-weight:800;letter-spacing:2px;text-align:center;background:var(--bg2);border-radius:12px;padding:14px;margin:4px 0 8px;font-family:ui-monospace,Menlo,Consolas,monospace;user-select:all}
+.tcode{font-size:23px;font-weight:800;letter-spacing:2px;text-align:center;background:var(--input);border-radius:12px;padding:14px;margin:4px 0 8px;font-family:ui-monospace,Menlo,Consolas,monospace;user-select:all}
 .trow{display:flex;gap:8px;margin-top:8px}
-.trow input{flex:1;min-width:0;border:0;border-radius:10px;background:var(--bg2);padding:10px 12px;outline:none;text-transform:uppercase;letter-spacing:1px}
+.trow input{flex:1;min-width:0;border:0;border-radius:10px;background:var(--input);padding:10px 12px;outline:none;text-transform:uppercase;letter-spacing:1px}
 .trow button{width:auto;padding:0 16px;margin:0}
 /* tahrirlash, saqlash paneli, qo'shish ekrani */
 .edhead{font-weight:700;font-size:16px;margin:2px 4px 10px}
@@ -357,6 +361,188 @@ body.netoff{padding-top:30px}
 #net{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:rgba(20,20,24,.88);color:#fff;padding:5px 12px;border-radius:14px;font-size:12px;z-index:9;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #loading{text-align:center;color:var(--hint);padding:60px 20px}
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
+/* ================= DIZAYN TIZIMI: tun / kun ================= */
+:root[data-theme="tun"]{color-scheme:dark;--bg2:#0A0E0D;--bg:#121917;--input:#1A2320;--line:#202C28;--div:#1C2622;--text:#EDF5F1;--hint:#8FA19A;--accent:#2BD69B;--accent-text:#04140D;--inc:#4BE3A8;--exp:#FF9F5A;--over:#FF7A7A;--warn:#FFB45E;--tr:#A48BFF;--bal-bg:#0F2620;--bal-bd:#1E4436;--bal-in:#163328;--bal-tx:#9DB0A8;--track:#1F2A26;--seg-on:#2A3632;--inc-bg:#12302A;--exp-bg:#3A2618;--over-bg:#3A1C1E;--warn-bg:#33261A;--c-blue:#6EA0FF;--c-blue-bg:#16233D;--c-green:#4BE3A8;--c-green-bg:#12302A;--c-violet:#A48BFF;--c-violet-bg:#251F3F;--c-orange:#FFB45E;--c-orange-bg:#33261A;--c-pink:#FF7EB0;--c-pink-bg:#3A1C2A;--c-red:#FF7A7A;--c-red-bg:#3A1C1E;--c-cyan:#4FD1E6;--c-cyan-bg:#12303A;--c-gray:#9DAAA5;--c-gray-bg:#1F2825;--shadow:rgba(0,0,0,.35)}
+:root[data-theme="kun"]{color-scheme:light;--bg2:#F3F6F5;--bg:#FFFFFF;--input:#EDF2F0;--line:#DCE5E1;--div:#E8EEEB;--text:#0F1A17;--hint:#5B6B65;--accent:#2BD69B;--accent-text:#04140D;--inc:#0B7D56;--exp:#C2410C;--over:#C92A2A;--warn:#A15C00;--tr:#6A4FE0;--bal-bg:#E3F6EE;--bal-bd:#BFE6D4;--bal-in:#D2EFE2;--bal-tx:#4E6B60;--track:#E3EAE7;--seg-on:#FFFFFF;--inc-bg:#DDF5EC;--exp-bg:#FFEBDD;--over-bg:#FFE5E5;--warn-bg:#FFF0DC;--c-blue:#2F6FE0;--c-blue-bg:#E5EEFF;--c-green:#0B7D56;--c-green-bg:#DDF5EC;--c-violet:#6A4FE0;--c-violet-bg:#ECE8FF;--c-orange:#B35F00;--c-orange-bg:#FFF0DC;--c-pink:#C2337A;--c-pink-bg:#FFE6F0;--c-red:#C92A2A;--c-red-bg:#FFE5E5;--c-cyan:#0B8299;--c-cyan-bg:#DFF6FA;--c-gray:#5E6E68;--c-gray-bg:#EEF2F0;--shadow:rgba(15,26,23,.14)}
+:root[data-theme] body{font-family:'Manrope',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;letter-spacing:-.005em}
+:root[data-theme] .wrap{padding:16px 16px 112px}
+:root[data-theme] h2{font-size:15px;font-weight:800;letter-spacing:-.01em}
+:root[data-theme] .card{background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:none;padding:14px 16px;margin-bottom:12px}
+:root[data-theme] .hint,:root[data-theme] .lbl{color:var(--hint)}
+:root[data-theme] button:active{transform:scale(.97)}
+:root[data-theme] .primary{height:52px;border-radius:16px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:16px}
+:root[data-theme] .primary:disabled{opacity:1;background:var(--input);color:var(--hint)}
+:root[data-theme] .secondary{height:46px;border-radius:14px;background:var(--input);color:var(--text);font-weight:700}
+:root[data-theme] .danger{color:var(--over);font-weight:700}
+:root[data-theme] .link{color:var(--inc);font-weight:700}
+:root[data-theme] .exp{color:var(--exp)} :root[data-theme] .inc{color:var(--inc)} :root[data-theme] .tr{color:var(--tr)}
+:root[data-theme] .neg,:root[data-theme] .bal.neg{color:var(--over)}
+:root[data-theme] .chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+:root[data-theme] .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+:root[data-theme] .seg{background:var(--input);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}
+:root[data-theme] .seg button{height:38px;border-radius:11px;font-weight:700;font-size:14px;color:var(--hint)}
+:root[data-theme] .seg button.on{background:var(--seg-on);color:var(--text);box-shadow:0 1px 3px var(--shadow)}
+:root[data-theme] #add[data-kind] .seg button[data-kind]{background:none;color:var(--hint);box-shadow:none}
+:root[data-theme] #add[data-kind="x"] .seg button[data-kind="x"]{background:var(--seg-on);color:var(--exp);box-shadow:0 1px 3px var(--shadow)}
+:root[data-theme] #add[data-kind="t"] .seg button[data-kind="t"]{background:var(--seg-on);color:var(--inc);box-shadow:0 1px 3px var(--shadow)}
+:root[data-theme] #add[data-kind="o"] .seg button[data-kind="o"]{background:var(--seg-on);color:var(--tr);box-shadow:0 1px 3px var(--shadow)}
+:root[data-theme] #amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
+:root[data-theme] #amt::placeholder{color:var(--line)}
+:root[data-theme] #curBtn{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:12.5px;font-weight:700}
+:root[data-theme] .lab{font-size:13px;font-weight:700;color:var(--hint);margin:10px 2px 8px}
+:root[data-theme] .crumbs{font-weight:700}
+:root[data-theme] .crumbs button{color:var(--inc)}
+:root[data-theme] .grid{gap:8px}
+:root[data-theme] .cell{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:54px;padding:10px 12px;font-weight:700;font-size:14px;justify-content:flex-start}
+:root[data-theme] .cell>span:not(.ib){flex:1;min-width:0}
+:root[data-theme] .cell.on{border-color:var(--accent);background:var(--inc-bg);color:var(--text)}
+:root[data-theme] .fields{padding:2px 16px}
+:root[data-theme] .fields input{padding:14px 0}
+:root[data-theme] .fields input+input,:root[data-theme] .fields .chips+input{border-top:1px solid var(--div)}
+:root[data-theme] #add #save{box-shadow:0 8px 24px var(--shadow)}
+:root[data-theme] #add #save:disabled{background:var(--input);color:var(--hint)}
+:root[data-theme] .quick{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:5px 5px 5px 14px}
+:root[data-theme] .quick button{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-text);display:flex;align-items:center;justify-content:center}
+:root[data-theme] .due{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--tr);border-radius:16px}
+:root[data-theme] .due.late{border-left-color:var(--over)} :root[data-theme] .due.low{border-left-color:var(--warn)}
+:root[data-theme] .due button,:root[data-theme] .ibx button{background:var(--accent);color:var(--accent-text);border-radius:12px;font-weight:800}
+:root[data-theme] .ibx button.x{background:var(--input);color:var(--hint)}
+:root[data-theme] .track{height:6px;border-radius:99px;background:var(--track)}
+:root[data-theme] .track i{border-radius:99px}
+:root[data-theme] .track i.inc{background:var(--accent)} :root[data-theme] .track i.exp{background:var(--exp)}
+:root[data-theme] .track i.warn{background:var(--warn)} :root[data-theme] .track i.over{background:var(--over)}
+:root[data-theme] .kv span{color:var(--hint)}
+:root[data-theme] .kv.total{border-top-color:var(--div)}
+:root[data-theme] td,:root[data-theme] .acc,:root[data-theme] .debtor,:root[data-theme] .topx,:root[data-theme] .ibx,:root[data-theme] .gm,:root[data-theme] .grow,:root[data-theme] .its{border-color:var(--div)}
+:root[data-theme] .arow,:root[data-theme] .irow{border-color:var(--div)}
+:root[data-theme] .kpi{background:var(--bg);border:1px solid var(--line);border-radius:18px}
+:root[data-theme] .kpi b{font-weight:800}
+:root[data-theme] .summary{background:var(--bal-bg)!important;border:1px solid var(--bal-bd);border-radius:24px;padding:18px}
+:root[data-theme] .summary .lbl{color:var(--bal-tx)}
+:root[data-theme] .summary .bal{font-weight:800;letter-spacing:-.02em}
+:root[data-theme] .summary .split div{background:var(--bal-in);border-radius:16px;color:var(--bal-tx)}
+:root[data-theme] .pstat{background:var(--bal-in);border-radius:14px}
+:root[data-theme] .opt,:root[data-theme] .rcard{border:1.5px solid var(--line)}
+:root[data-theme] .opt.on,:root[data-theme] .rcard.on{border-color:var(--accent)}
+:root[data-theme] .langs button{background:var(--input);border-radius:99px;font-weight:700}
+:root[data-theme] .langs button.on{background:var(--accent);color:var(--accent-text)}
+:root[data-theme] .langs{justify-content:flex-start;margin:0}
+:root[data-theme] .savebar{background:var(--text);color:var(--bg);border-radius:16px}
+:root[data-theme] .savebar button{background:var(--accent);color:var(--accent-text)}
+:root[data-theme] select{color:var(--text)}
+:root[data-theme] .art{background:var(--bal-bg)}
+:root[data-theme] .gnext.me,:root[data-theme] .trialbox{background:var(--bal-bg)}
+:root[data-theme] .big{display:none}
+/* pastki menyu */
+:root[data-theme] .tabs{height:calc(84px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom,0px)}
+:root[data-theme] .tabs button{max-width:none;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--hint)}
+:root[data-theme] .tabs button::after{content:"";width:16px;height:3px;border-radius:2px;background:transparent}
+:root[data-theme] .tabs button.on{color:var(--text);font-weight:800}
+:root[data-theme] .tabs button.on::after{background:var(--accent)}
+:root[data-theme] .tabs .fab{justify-self:center;width:58px;height:58px;border-radius:20px;background:var(--accent);color:var(--accent-text);box-shadow:0 8px 22px rgba(43,214,155,.35)}
+:root[data-theme] .tabs .fab::after{display:none}
+/* umumiy qismlar */
+.ib{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;position:relative}
+.ib.ghost{border:0;background:none;visibility:hidden}
+.ib i.dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--exp);border:2px solid var(--bg)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.topbar>b{font-size:17px;font-weight:800;flex:1;text-align:center}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 14px}
+.ph h1{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0}
+.ph .pill{height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:12px;background:var(--accent);color:var(--accent-text);font-size:13px;font-weight:800}
+.ph .pill.ghost{background:var(--bg);border:1px solid var(--line);color:var(--text)}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.mbar b{font-size:15px;font-weight:800}
+.mbar .mnav{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center}
+.sh{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--hint);margin:16px 4px 8px;text-transform:uppercase}
+.ic2{width:40px;height:40px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ic2.s{width:34px;height:34px;border-radius:10px}
+.ic2.xs{width:28px;height:28px;border-radius:9px}
+.c-blue{background:var(--c-blue-bg);color:var(--c-blue)} .c-green{background:var(--c-green-bg);color:var(--c-green)} .c-violet{background:var(--c-violet-bg);color:var(--c-violet)}
+.c-orange{background:var(--c-orange-bg);color:var(--c-orange)} .c-pink{background:var(--c-pink-bg);color:var(--c-pink)} .c-red{background:var(--c-red-bg);color:var(--c-red)}
+.c-cyan{background:var(--c-cyan-bg);color:var(--c-cyan)} .c-gray{background:var(--c-gray-bg);color:var(--c-gray)} .c-exp{background:var(--exp-bg);color:var(--exp)}
+/* bosh sahifa */
+.hhead{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.hhead .avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none}
+.hhead .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.hhead .hname{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hhead .hname b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.hhead .hname small{font-size:13px;color:var(--hint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.balcard{background:var(--bal-bg);border:1px solid var(--bal-bd);border-radius:24px;padding:18px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px}
+.balcard .bt{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--bal-tx)}
+.balcard .eye{width:32px;height:32px;border-radius:10px;background:var(--bal-in);color:var(--bal-tx);display:flex;align-items:center;justify-content:center}
+.balcard .bv{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.balcard .bv b{font-size:34px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.balcard .bv span{font-size:16px;font-weight:600;color:var(--bal-tx)}
+.balcard>small{font-size:13px;color:var(--bal-tx);margin-top:-6px}
+.balcard>small b{color:var(--text)}
+.balcard>small b.neg{color:var(--over)}
+.bsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bsplit>div{background:var(--bal-in);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--bal-tx)}
+.bsplit>div>span{display:flex;align-items:center;gap:8px}
+.bsplit b{font-size:17px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bsplit .ic2.xs{width:24px;height:24px;border-radius:8px}
+body.hidebal .hb{filter:blur(9px);user-select:none}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text)}
+.qa button>span{width:52px;height:52px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.qa .q-inc{color:var(--inc)} .qa .q-exp{color:var(--exp)} .qa .q-tr{color:var(--c-blue)} .qa .q-debt{color:var(--c-violet)}
+.bud{display:flex;flex-direction:column;gap:10px}
+.bud .bh{display:flex;justify-content:space-between;align-items:center}
+.bud .bh b{font-size:15px;font-weight:800}
+.bud .bh button{font-size:13px;font-weight:800;color:var(--inc)}
+.bud .bn{display:flex;align-items:baseline;gap:6px}
+.bud .bn b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.bud .bn span{font-size:13px;color:var(--hint)}
+.bud .track{height:8px}
+.bud .bf{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--hint)}
+:root[data-theme] .list{padding:4px 14px}
+:root[data-theme] .list h3{margin:12px 0 2px;font-size:12.5px;font-weight:800;color:var(--hint)}
+:root[data-theme] .row{padding:10px 0;gap:12px;border-bottom:1px solid var(--div)}
+:root[data-theme] .row:last-child{border-bottom:0}
+:root[data-theme] .row:active{background:none;opacity:.7}
+:root[data-theme] .row .t b{font-weight:700;font-size:14px}
+:root[data-theme] .row .t small{font-size:12px}
+:root[data-theme] .row .sum{font-weight:800;font-size:14px}
+.row .sum.exp{color:var(--text)}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 4px}
+.lhead b{font-size:15px;font-weight:800}
+.lhead .mnav{width:36px;height:36px;border-radius:11px;background:var(--input);color:var(--text);display:flex;align-items:center;justify-content:center}
+/* byudjet */
+.ring{position:relative;width:88px;height:88px;flex:none}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
+.budtop{flex-direction:row;align-items:center;gap:16px}
+.budtop .bx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.budtop .bx>span{font-size:12px;color:var(--bal-tx)}
+.budtop .bx>div b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.budtop .bx>div span{font-size:13px;color:var(--bal-tx)}
+.blim{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--div)}
+.blim:last-child{border-bottom:0}
+.blim .bt{display:flex;align-items:center;gap:10px}
+.blim .bt>span:not(.ic2){flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.blim .bt>span b{font-size:14px;font-weight:700}
+.blim .bt>span small{font-size:12px;color:var(--hint);font-weight:600}
+.blim .bt>span small.over{color:var(--over);font-weight:800} .blim .bt>span small.warn{color:var(--warn);font-weight:800}
+.blim .bt>em{font-style:normal;display:flex;flex-direction:column;align-items:flex-end;font-size:14px;font-weight:700;white-space:nowrap}
+.blim .bt>em small{font-size:12px;color:var(--hint);font-weight:500}
+.bedit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--div)}
+.bedit>span:not(.ic2){flex:1;min-width:0;font-weight:700;font-size:14px}
+.bedit input{width:140px;text-align:right;border:0;border-radius:12px;background:var(--input);padding:11px 12px;outline:none;font-weight:700}
+/* qidiruv */
+.sbox{flex:1;display:flex;align-items:center;gap:8px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 12px;color:var(--hint)}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-weight:600;font-size:15px}
+.stot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.stot div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:12px;color:var(--hint);display:flex;flex-direction:column;gap:3px}
+.stot b{font-size:15px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+/* sozlamalar */
+.prof .pr{display:flex;align-items:center;gap:12px}
+.prof img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.prof b{display:block;font-size:17px;font-weight:800}
+.prof small{font-size:12px;color:var(--bal-tx)}
+.mrow2{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.mrow2 b{font-size:14px;font-weight:700}
+.mrow2 small{font-size:12px;color:var(--hint)}
+:root[data-theme] #settings .card h2{font-size:14px}
 </style>
 </head>
 <body>
@@ -370,16 +556,29 @@ body.netoff{padding-top:30px}
   </header>
 
   <main id="home" hidden>
-    <section class="card summary">
-      <div class="lbl">Oy natijasi: tushum − xarajat − qarz to'lovlari</div>
-      <div class="bal" id="bal">0</div>
-      <div class="split">
-        <div class="inc">Tushum<b id="sumInc">0</b></div>
-        <div class="exp">Xarajat<b id="sumExp">0</b></div>
+    <header class="hhead">
+      <button class="avatar" data-act="opensettings" aria-label="Profil va sozlamalar"><img id="hLogo" alt=""></button>
+      <div class="hname"><b>Sub Finance</b><small id="greet"></small></div>
+      <button class="ib" data-act="opensearch" aria-label="Qidirish"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="ib" data-act="openinbox" aria-label="Botdan kelgan yozuvlar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot" hidden></i></button>
+    </header>
+    <section class="balcard">
+      <div class="bt"><span id="balLbl">Umumiy balans</span><button class="eye" data-act="hidebal" aria-label="Summani yashirish"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="bv hb"><b id="totBal">0</b><span>so'm</span></div>
+      <small id="balSub" class="hb"></small>
+      <div class="bsplit">
+        <div><span><span class="ic2 xs c-green"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>Kirim · <span id="mInc"></span></span><b id="sumInc" class="hb">0</b></div>
+        <div><span><span class="ic2 xs c-exp"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>Chiqim · <span id="mExp"></span></span><b id="sumExp" class="hb">0</b></div>
       </div>
-      <div class="lbl" id="payNote" style="margin-top:8px"></div>
+      <small id="payNote" class="hb" style="margin-top:-2px"></small>
     </section>
-    <div class="quick"><input id="quick" autocomplete="off" enterkeyhint="send" placeholder="Nima uchun, qancha, qaysi hisobdan"><button data-act="quick" aria-label="Qo'shish">➤</button></div>
+    <div class="qa">
+      <button data-act="add-t"><span class="q-inc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>Kirim</button>
+      <button data-act="add-x"><span class="q-exp"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>Chiqim</button>
+      <button data-act="add-o"><span class="q-tr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h18"/><path d="m17 20 4-4-4-4"/><path d="M21 16H3"/></svg></span>O'tkazma</button>
+      <button data-act="qa4" id="qa4"><span class="q-debt"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><em style="font-style:normal">Qarzlar</em></button>
+    </div>
+    <div class="quick"><input id="quick" autocomplete="off" enterkeyhint="send" placeholder="Nima uchun, qancha, qaysi hisobdan"><button data-act="quick" aria-label="Qo'shish"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div>
     <p class="qhint" id="qhint">Bir gap bilan yozing yoki 🎤 bilan ayting: <b>nima uchun · qancha · qaysi hisobdan</b>. Ilova o'zi to'ldiradi, siz faqat tekshirib saqlaysiz.</p>
     <div id="inboxBox"></div>
     <div id="dueBox"></div>
@@ -401,9 +600,11 @@ body.netoff{padding-top:30px}
   <main id="prem" hidden></main>
   <main id="dash" hidden></main>
   <main id="settings" hidden></main>
+  <main id="budget" hidden></main>
+  <main id="search" hidden></main>
 
   <main id="add" hidden>
-    <div class="edhead" id="editHead" hidden>✏️ Yozuvni tahrirlash</div>
+    <div class="topbar"><button class="ib" data-act="goback" aria-label="Yopish"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><b id="addTitle">Yangi amal</b><span class="ib ghost"></span></div>
     <div class="seg">
       <button data-kind="x">Xarajat</button>
       <button data-kind="t">Tushum</button>
@@ -430,30 +631,29 @@ body.netoff{padding-top:30px}
       <input id="date" type="date" aria-label="Sana">
     </div>
     <button id="save" class="primary" disabled>Saqlash</button>
-    <button id="delEntry" class="danger" hidden>🗑 Yozuvni o'chirish</button>
+    <button id="delEntry" class="danger" hidden>Yozuvni o'chirish</button>
   </main>
 </div>
 
-<nav class="tabs" id="tabs" hidden>
-  <button data-tab="home"><i>🏠</i>Asosiy</button>
-  <button data-tab="dash"><i>📈</i>Tahlil</button>
-  <button data-tab="report"><i>📊</i>Hisobot</button>
-  <button data-tab="accounts"><i>💳</i>Hisoblar</button>
-  <button data-tab="gap" hidden><i>👭</i>Gap</button>
-  <button data-tab="settings"><i>⚙️</i>Sozlama</button>
+<nav class="tabs" id="tabs" aria-label="Asosiy menyu" hidden>
+  <button data-tab="home"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Asosiy</span></button>
+  <button data-tab="dash"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Statistika</span></button>
+  <button class="fab" data-act="add-x" aria-label="Amal qo'shish"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+  <button data-tab="budget"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Byudjet</span></button>
+  <button data-tab="accounts"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Hisoblar</span></button>
 </nav>
 <div id="toast" role="status"></div>
 <div id="net" role="status" hidden></div>
 
 <script>
 const LOGO = document.querySelector("#loading img").src;
+document.getElementById("hLogo").src = LOGO;
 const tg = window.Telegram && window.Telegram.WebApp;
 const inTg = !!(tg && tg.initData);
 const ver = v => inTg && tg.isVersionAtLeast && tg.isVersionAtLeast(v);
 if (inTg) {
   document.documentElement.dataset.tg = "1";
   tg.ready(); tg.expand();
-  try { if (ver("6.1")) { tg.setHeaderColor("secondary_bg_color"); tg.setBackgroundColor("secondary_bg_color"); } } catch (e) {}
   try { if (ver("7.7")) tg.disableVerticalSwipes(); } catch (e) {}
 }
 
@@ -468,6 +668,82 @@ const pad = n => String(n).padStart(2, "0");
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const parseNum = s => +(String(s ?? "").replace(/[\s\u00a0]/g, "").replace(",", ".").replace(/[^\d.]/g, "")) || 0;
+/* ================= IKONKALAR (Lucide uslubida, emoji o'rniga) ================= */
+const ICO = {
+  home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  stats: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  back: '<path d="m15 6-6 6 6 6"/>', chev: '<path d="m9 6 6 6-6 6"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff: '<path d="M10.7 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.2"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="m2 2 20 20"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  up: '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>', down: '<path d="M17 7 7 17"/><path d="M17 17H7V7"/>',
+  swap: '<path d="M7 4 3 8l4 4"/><path d="M3 8h18"/><path d="m17 20 4-4-4-4"/><path d="M21 16H3"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  users: '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/>',
+  cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  car: '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/><path d="M3 12h18"/>',
+  cup: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2"/><path d="M10 2v2"/><path d="M14 2v2"/>',
+  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  shirt: '<path d="M20.4 6.6 16 3a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.5 1.2l1.5 3.4a1 1 0 0 0 1.2.5L8 11v10h8V11l2.2.7a1 1 0 0 0 1.2-.5l1.5-3.4a1 1 0 0 0-.5-1.2z"/>',
+  heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+  book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  laptop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
+  package: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  tag: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
+  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  family: '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M19 8v6"/><path d="M22 11h-6"/>'
+};
+const ic = (n, s = 20, w = 2) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICO[n] || ICO.dots}</svg>`;
+// Kategoriya nomidagi emoji faqat ko'rinishdan olib tashlanadi (yozuvlardagi nom o'zgarmaydi)
+const catLabel = s => String(s || "").replace(/^[\p{Extended_Pictographic}‍️\s]+/u, "") || String(s || "");
+const CAT_IC = [
+  [/oziq|bozor|supermarket|non va|meva|dilorom/i, "cart", "blue"], [/kafe|restoran|tayyor ovqat|gap \(kafe\)/i, "cup", "violet"],
+  [/mashina|yoqilg|benzin|taksi|transport|yo'l|park|yandex/i, "car", "green"], [/kommunal|elektr|gaz|suv|chiqindi|isitish/i, "bolt", "orange"],
+  [/kiyim|poyabzal|kosmetika|salon|parvarish|o'zim/i, "shirt", "pink"], [/sog'liq|dori/i, "heart", "red"],
+  [/o'qish|kurs|maktab|bog'cha|o'quv/i, "book", "cyan"], [/aloqa|telefon|internet/i, "phone", "cyan"], [/texnika|kompyuter/i, "laptop", "violet"],
+  [/biznes|tovar|kargo|sotuv|ombor/i, "package", "orange"], [/sovg'a|marosim|to'y|bayram|tug'ilgan|hayit|mehmon/i, "gift", "pink"],
+  [/xayriya|sadaqa/i, "heart", "green"], [/doimiy|obuna|kredit|ijara/i, "repeat", "violet"], [/oila|bola|o'yinchoq/i, "family", "blue"],
+  [/(^|\s)uy|ro'zg'or|mebel|ta'mir|idish|maishiy/i, "home", "orange"]
+];
+function iconOf(e) {
+  if (e.k === "o") return ["swap", "violet"];
+  for (const str of [e.s, e.b, e.c]) { if (!str) continue; const t = catLabel(str); for (const [re, i, c] of CAT_IC) if (re.test(t)) return [i, c]; }
+  return e.k === "t" ? ["down", "green"] : ["dots", "gray"];
+}
+const icBox = (e, size = "") => { const [i, c] = iconOf(e); return `<span class="ic2 ${size} c-${c}">${ic(i, size === "s" ? 17 : size === "xs" ? 15 : 19)}</span>`; };
+
+/* ================= MAVZU: avto / kun / tun ================= */
+const THEME_BG = { tun: "#0A0E0D", kun: "#F3F6F5" };
+function themeMode(t) {
+  if (t === "kun" || t === "tun") return t;
+  let light = false;
+  if (inTg && tg.colorScheme) light = tg.colorScheme === "light";
+  else try { light = matchMedia("(prefers-color-scheme: light)").matches; } catch (e) {}
+  return light ? "kun" : "tun";
+}
+function applyMode(m) {
+  const root = document.documentElement;
+  try { localStorage.setItem("sf_theme", m); } catch (e) {}
+  if (root.dataset.theme === m) return;
+  root.dataset.theme = m;
+  try { if (ver("6.9")) { tg.setHeaderColor(THEME_BG[m]); tg.setBackgroundColor(THEME_BG[m]); } else if (ver("6.1")) { tg.setHeaderColor("secondary_bg_color"); tg.setBackgroundColor("secondary_bg_color"); } } catch (e) {}
+  try { if (ver("7.10") && tg.setBottomBarColor) tg.setBottomBarColor(THEME_BG[m]); } catch (e) {}
+}
+// sozlama yuklanguncha: oxirgi tanlangan mavzu yoki Telegram mavzusi (ekran oqarib-qorayib ketmasligi uchun)
+applyMode((() => { try { const t = localStorage.getItem("sf_theme"); if (t === "kun" || t === "tun") return t; } catch (e) {} return themeMode(); })());
+try { if (inTg) tg.onEvent("themeChanged", () => applyMode(themeMode(cfg.theme))); else matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => applyMode(themeMode(cfg.theme))); } catch (e) {}
 const MONTHS = ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentyabr","Oktyabr","Noyabr","Dekabr"];
 
 function haptic(type) {
@@ -790,6 +1066,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 window.addEventListener("pagehide", () => { if (pingT) pingNow(); });
 
 const applyTheme = () => {
+  applyMode(themeMode(cfg.theme));
   document.documentElement.dataset.preset = cfg.preset || "asosiy";
   const gt = document.querySelector('#tabs [data-tab="gap"]'); if (gt) gt.hidden = !(cfg.preset === "ayol" || (cfg.gaps || []).length || (typeof SHARED !== "undefined" && SHARED.length));
 };
@@ -975,19 +1252,46 @@ function openRepay(name) {
 let view, screen = "home", draft = null;
 const monthEntries = () => DB[mkOf(view.y, view.m)] || [];
 
+const NAV = ["home", "dash", "report", "budget", "accounts"];
+let backTo = "home";
 function show(name) {
+  if (NAV.includes(screen) && !NAV.includes(name)) backTo = screen;
   screen = name;
-  ["home", "dash", "report", "accounts", "gap", "settings", "add", "onb", "prem"].forEach(id => $("#" + id).hidden = id !== name);
-  $("#monthBar").hidden = !(name === "home" || name === "report" || name === "dash");
-  $("#tabs").hidden = name === "add" || name === "onb" || name === "prem";
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
-  if (ver("6.1")) (name === "add" || name === "prem") ? tg.BackButton.show() : tg.BackButton.hide();
+  ["home", "dash", "report", "accounts", "gap", "settings", "add", "onb", "prem", "budget", "search"].forEach(id => $("#" + id).hidden = id !== name);
+  $("#monthBar").hidden = true;
+  $("#tabs").hidden = !NAV.includes(name);
+  const tab = name === "report" ? "dash" : name;
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  if (ver("6.1")) NAV.includes(name) || name === "onb" ? tg.BackButton.hide() : tg.BackButton.show();
   render(); window.scrollTo(0, 0);
 }
+// Ekrandan chiqish: sozlamalardan saqlanmagan o'zgarish so'raladi, to'lov oynasidan sozlamalarga qaytiladi
+function goBack() {
+  if (screen === "prem") return show("settings");
+  if (screen === "settings") return leaveSettings().then(ok => ok && show(backTo));
+  show(NAV.includes(backTo) ? backTo : "home");
+}
+const monthNav = () => `<div class="mbar"><button class="mnav" data-act="prev" aria-label="Oldingi oy">${ic("back", 18)}</button><b>${MONTHS[view.m - 1]} ${view.y}</b><button class="mnav" data-act="next" aria-label="Keyingi oy">${ic("chev", 18)}</button></div>`;
+const statSeg = () => `<div class="seg"><button data-tab="dash" class="${screen === "dash" ? "on" : ""}">Tahlil</button><button data-tab="report" class="${screen === "report" ? "on" : ""}">Hisobot</button></div>`;
 function render() {
   $("#monthTitle").textContent = `${MONTHS[view.m - 1]} ${view.y}`;
   applyTheme();
-  ({ home: renderHome, report: renderReport, accounts: renderAccounts, gap: renderGap, settings: renderSettings, add: renderAdd, onb: renderOnb, prem: renderPrem, dash: renderDash })[screen]();
+  ({ home: renderHome, report: renderReport, accounts: renderAccounts, gap: renderGap, settings: renderSettings, add: renderAdd, onb: renderOnb, prem: renderPrem, dash: renderDash, budget: renderBudget, search: renderSearch })[screen]();
+  if (screen === "dash" || screen === "report") $("#" + screen).insertAdjacentHTML("afterbegin", `<div class="ph"><h1>Statistika</h1></div>${statSeg()}${monthNav()}`);
+  if (screen === "accounts") $("#accounts").insertAdjacentHTML("afterbegin", `<div class="ph"><h1>Hisoblar</h1></div>`);
+  if (screen === "gap") $("#gap").insertAdjacentHTML("afterbegin", `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Gap</b><span class="ib ghost"></span></div>`);
+}
+const gapOn = () => cfg.preset === "ayol" || (cfg.gaps || []).length > 0 || (typeof SHARED !== "undefined" && SHARED.length > 0);
+function greeting() {
+  const h = new Date().getHours();
+  return h >= 5 && h < 11 ? "Xayrli tong" : h >= 11 && h < 17 ? "Xayrli kun" : h >= 17 && h < 22 ? "Xayrli kech" : "Xayrli tun";
+}
+// Bitta yozuv qatori (bosh sahifa va qidiruvda bir xil)
+function rowHtml(e, attr = "data-edit") {
+  const cls = e.k === "t" ? "inc" : e.k === "x" ? "exp" : "tr";
+  const sign = e.k === "t" ? "+" : e.k === "x" ? "−" : "";
+  const sub = e.k === "o" ? "O'tkazma" : catLabel(e.c) + (e.item ? ", " + e.b : "") + (e.acc ? " · " + accName(e.acc) : "");
+  return `<button class="row" ${attr}="${e.id}">${icBox(e)}<span class="t"><b>${esc(entryTitle(e))}</b><small>${esc(sub)}${e.n ? ` — <span class="nt">${esc(e.n)}</span>` : ""}</small></span><span class="sum ${cls}">${sign}${money(e.a, e.cur)}</span></button>`;
 }
 
 function entryTitle(e) {
@@ -998,50 +1302,71 @@ function entryTitle(e) {
 function renderHome() {
   const E = [...monthEntries()].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : (a.id < b.id ? 1 : -1));
   const { inc, exp } = totals(E), pay = debtPayUzs(E), res = inc - exp - pay;
-  $("#bal").textContent = sfmt(res);
-  $("#bal").className = "bal" + (res < 0 ? " neg" : "");
-  $("#sumInc").textContent = fmt(inc); $("#sumExp").textContent = fmt(exp);
-  $("#qhint").hidden = allEntries().length >= 15;
+  const u = inTg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  $("#greet").textContent = greeting() + (u && u.first_name ? ", " + u.first_name : "");
+  $("#bellDot").hidden = !INBOX.length;
+  const b = balances(), money_ = cfg.accounts.filter(a => a.type === "card" || a.type === "cash");
+  const tot = money_.reduce((s_, a) => s_ + toUzs(b[a.id] || 0, a.cur), 0);
+  $("#balLbl").textContent = `Umumiy balans · ${money_.length} ta hisob`;
+  $("#totBal").textContent = sfmt(tot);
+  $("#balSub").innerHTML = `${+cfg.rate ? `≈ $${fmt(tot / cfg.rate)} · ` : ""}Oy natijasi: <b id="bal" class="${res < 0 ? "neg" : ""}">${res > 0 ? "+" : ""}${sfmt(res)}</b>`;
+  document.body.classList.toggle("hidebal", !!cfg.hideBal);
+  const mon = MONTHS[view.m - 1].toLowerCase();
+  $("#mInc").textContent = mon; $("#mExp").textContent = mon;
+  $("#sumInc").textContent = (inc ? "+" : "") + fmt(inc); $("#sumExp").textContent = (exp ? "−" : "") + fmt(exp);
   $("#payNote").textContent = pay ? `Qarz/nasiya to'lovlari: ${fmt(pay)} so'm` : "";
+  $("#payNote").hidden = !pay;
+  const q4 = $("#qa4"); q4.dataset.v = gapOn() ? "gap" : "debt"; q4.querySelector("em").textContent = gapOn() ? "Gap" : "Qarzlar";
+  $("#qhint").hidden = allEntries().length >= 15;
   const low = [];
   const mute = cfg.muteStock || {};
   for (const b of cfg.biz) for (const [n, p] of Object.entries(stock(b)))
     if (p.inQ > 0 && p.left <= (cfg.lowStock ?? 3) && !(mute[b + "|" + n] >= p.inQ)) low.push([b, n, p.left, p.inQ]);
   if (!isPremium()) low.length = 0;
-  $("#lowBox").innerHTML = low.map(([b, n, l, iq]) => `<div class="due low"><span><b><span class="nt">${esc(n)}</span>: ${l <= 0 ? "tugadi" : fmtN(l) + " ta qoldi"}</b><small><span class="nt">${esc(b)}</span>: yangi buyurtma berish vaqti</small></span><button data-act="mute" data-key="${esc(b + "|" + n)}" data-in="${iq}" style="background:var(--bg2);color:var(--hint)">✕</button></div>`).join("");
+  $("#lowBox").innerHTML = low.map(([b, n, l, iq]) => `<div class="due low"><span><b><span class="nt">${esc(n)}</span>: ${l <= 0 ? "tugadi" : fmtN(l) + " ta qoldi"}</b><small><span class="nt">${esc(b)}</span>: yangi buyurtma berish vaqti</small></span><button data-act="mute" data-key="${esc(b + "|" + n)}" data-in="${iq}" style="background:var(--input);color:var(--hint)">✕</button></div>`).join("");
   const spent = {}, fam = {}; let me = 0;
   E.forEach(e => { if (e.k !== "x") return; const v = uzsOf(e); spent[e.c] = (spent[e.c] || 0) + v;
     if (e.c === CAT.FAMILY) fam[e.b || "Umumiy oila"] = (fam[e.b || "Umumiy oila"] || 0) + v;
     if (e.c === "💄 O'zim") me += v; });
   $("#famBox").innerHTML = cfg.preset === "ayol" && cfg.family.length
     ? `<section class="card"><h2>Bu oy kimga qancha</h2><div class="tiles">${cfg.family.map(n => `<div class="tile">${esc(n)}<b>${fmt(fam[n] || 0)}</b></div>`).join("")}<div class="tile">O'zimga<b>${fmt(me)}</b></div></div></section>` : "";
-  const lims = isPremium() ? Object.entries(cfg.limits || {}).filter(([, v]) => v > 0) : [];
-  $("#limBox").innerHTML = lims.length ? `<section class="card"><h2>Oylik limitlar</h2>${lims.map(([c, v]) => {
-    const sp = spent[c] || 0, pct = sp / v * 100, cls = pct >= 100 ? "exp" : pct >= 80 ? "warn" : "inc";
-    return `<div class="lim"><div class="bl"><span>${esc(c)}</span><b>${fmt(sp)} <small>/ ${fmt(v)}</small></b></div><div class="track"><i class="${cls}" style="width:${Math.min(100, Math.max(2, pct))}%"></i></div><span class="lhint">${pct >= 100 ? `Limitdan ${fmt(sp - v)} oshdi` : `Qoldi: ${fmt(v - sp)} (${Math.round(pct)}% sarflandi)`}</span></div>`;
-  }).join("")}</section>` : "";
+  $("#limBox").innerHTML = budgetCard(E);
   $("#inboxBox").innerHTML = inboxHtml();
   $("#dueBox").innerHTML = (isPremium() ? dueList() : []).map(d => `<div class="due${d.late ? " late" : ""}"><span><b>${esc(d.a.name)}: ${money(d.left, d.a.cur)}</b><small>${d.late ? "Muddati o'tgan" : "To'lov sanasi"}: ${d.date}</small></span><button data-act="pay" data-id="${esc(d.a.id)}">To'lash</button></div>`).join("");
-  if (!E.length) { $("#list").innerHTML = `<p class="empty">Bu oyda hali yozuv yo'q. Yuqoridagi tugmalar bilan birinchisini qo'shing.</p>`; return; }
+  const head = `<div class="lhead"><button class="mnav" data-act="prev" aria-label="Oldingi oy">${ic("back", 17)}</button><b>${MONTHS[view.m - 1]} ${view.y}</b><button class="mnav" data-act="next" aria-label="Keyingi oy">${ic("chev", 17)}</button></div>`;
+  if (!E.length) { $("#list").innerHTML = head + `<p class="empty">Bu oyda hali yozuv yo'q. Yuqoridagi tugmalar bilan birinchisini qo'shing.</p>`; return; }
   let h = "", last = "";
   const dayExp = {};
   E.forEach(e => { if (e.k === "x" && e.c !== CAT.BIZ) dayExp[e.d] = (dayExp[e.d] || 0) + uzsOf(e); });
   for (const e of E) {
     if (e.d !== last) { last = e.d; h += `<h3><span>${+e.d.slice(8)}-${MONTHS[+e.d.slice(5, 7) - 1].toLowerCase()}</span>${dayExp[e.d] ? `<span class="dsum">−${fmt(dayExp[e.d])}</span>` : ""}</h3>`; }
-    const cls = e.k === "t" ? "inc" : e.k === "x" ? "exp" : "tr";
-    const sign = e.k === "t" ? "+" : e.k === "x" ? "−" : "";
-    const sub = e.k === "o" ? "O'tkazma" : e.c + (e.item ? ", " + e.b : "") + (e.acc ? ", " + accName(e.acc) : "");
-    const emo = e.k === "o" ? "⇄" : ((e.c || "").match(/^\p{Extended_Pictographic}(?:\u200d\p{Extended_Pictographic}|\ufe0f)*/u) || ["•"])[0];
-    h += `<button class="row" data-edit="${e.id}"><span class="ic" style="background:${e.k === "t" ? "rgba(28,154,85,.13)" : e.k === "o" ? "rgba(106,111,209,.14)" : "rgba(212,67,59,.10)"}">${emo}</span><span class="t"><b>${esc(entryTitle(e))}</b><small>${esc(sub)}${e.n ? ` — <span class="nt">${esc(e.n)}</span>` : ""}</small></span><span class="sum ${cls}">${sign}${money(e.a, e.cur)}</span></button>`;
+    h += rowHtml(e);
   }
-  if (!cfg.editTip) h = `<p class="hint" style="margin:8px 16px 0">💡 Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.</p>` + h;
-  $("#list").innerHTML = h;
+  if (!cfg.editTip) h = `<p class="hint" style="margin:8px 0 0">Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.</p>` + h;
+  $("#list").innerHTML = head + h;
 }
-
+// Byudjet: umumiy oylik limit (bo'lmasa kategoriya limitlari yig'indisi) va shu oydagi xarajat
+const limTotalOf = () => +cfg.limitTotal > 0 ? +cfg.limitTotal : Object.entries(cfg.limits || {}).reduce((s_, [, v]) => s_ + (+v > 0 ? +v : 0), 0);
+const spentOf = E => E.reduce((s_, e) => s_ + (e.k === "x" && e.c !== CAT.BIZ ? uzsOf(e) : 0), 0);
+function monthLeftDays() {
+  const now = new Date();
+  if (now.getFullYear() !== view.y || now.getMonth() + 1 !== view.m) return 0;
+  return new Date(view.y, view.m, 0).getDate() - now.getDate() + 1;
+}
+function budgetCard(E) {
+  if (!isPremium()) return "";
+  const lim = limTotalOf(); if (!lim) return "";
+  const sp = spentOf(E), pct = sp / lim * 100, left = lim - sp, days = monthLeftDays();
+  const cls = pct >= 100 ? "over" : pct >= 80 ? "warn" : "inc";
+  return `<section class="card bud"><div class="bh"><b>${MONTHS[view.m - 1]} byudjeti</b><button data-tab="budget">Batafsil</button></div>
+    <div class="bn"><b>${fmt(sp)}</b><span>/ ${fmt(lim)} so'm</span></div>
+    <div class="track"><i class="${cls}" style="width:${Math.min(100, Math.max(2, pct))}%"></i></div>
+    <div class="bf"><span>${Math.round(pct)}% sarflandi</span><span>${left < 0 ? `Limitdan ${fmt(-left)} oshdi` : days ? `${days} kun qoldi · kuniga ~${fmt(left / days)}` : `Qoldi: ${fmt(left)}`}</span></div></section>`;
+}
 function bars(map, cls) {
   const arr = Object.entries(map).sort((a, b) => b[1] - a[1]);
   const max = arr.length ? arr[0][1] : 1;
-  return arr.map(([k, v]) => `<div class="bar"><div class="bl"><span>${esc(k)}</span><b>${fmt(v)}</b></div><div class="track"><i class="${cls}" style="width:${Math.max(2, v / max * 100)}%"></i></div></div>`).join("");
+  return arr.map(([k, v]) => `<div class="bar"><div class="bl"><span>${esc(catLabel(k))}</span><b>${fmt(v)}</b></div><div class="track"><i class="${cls}" style="width:${Math.max(2, v / max * 100)}%"></i></div></div>`).join("");
 }
 function dbars(groups, cls, subOf) {
   const arr = Object.entries(groups).map(([k, L]) => [k, L, L.reduce((s, e) => s + uzsOf(e), 0)]).sort((a, b) => b[2] - a[2]);
@@ -1051,7 +1376,7 @@ function dbars(groups, cls, subOf) {
     const subHtml = Object.entries(subs).sort((a, b) => b[1] - a[1]).map(([sk, sv]) => `<div class="kv sub"><span>${esc(sk)}</span><b>${fmt(sv)}</b></div>`).join("");
     const items = [...L].sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0).map(e =>
       `<div class="it"><span>${e.d.slice(8)}.${e.d.slice(5, 7)} ${esc(entryTitle(e))}${e.n ? ` — <i>${esc(e.n)}</i>` : ""}</span><b>${money(e.a, e.cur)}</b></div>`).join("");
-    return `<details class="bar"><summary><div class="bl"><span>${esc(k)}</span><b>${fmt(v)}<span class="arr">›</span></b></div><div class="track"><i class="${cls}" style="width:${Math.max(2, v / max * 100)}%"></i></div></summary><div class="det">${subHtml}<div class="its">${items}</div></div></details>`;
+    return `<details class="bar"><summary><div class="bl"><span>${esc(catLabel(k))}</span><b>${fmt(v)}<span class="arr">›</span></b></div><div class="track"><i class="${cls}" style="width:${Math.max(2, v / max * 100)}%"></i></div></summary><div class="det">${subHtml}<div class="its">${items}</div></div></details>`;
   }).join("");
 }
 function renderReport() {
@@ -1157,6 +1482,8 @@ function bizPL(E, biz) {
     <p class="hint" style="margin:8px 0 0">Tovar xaridi xarajat emas, omborga tushgan aktiv. Tannarx sotilganda hisobdan chiqadi (o'rtacha narx bo'yicha, kargo va tamojnya bilan).</p></section>`;
 }
 const ACC_ICON = { card: "💳", cash: "💵", invest: "📈", asset: "🏷️", debt: "🧾", recv: "🤝", gap: "👭" };
+const ACC_IC = { card: ["card", "blue"], cash: ["cash", "green"], invest: ["up", "violet"], asset: ["tag", "orange"], debt: ["receipt", "red"], recv: ["users", "cyan"], gap: ["family", "pink"] };
+const accIc = t => { const [i, c] = ACC_IC[t] || ACC_IC.card; return `<span class="ic2 s c-${c}">${ic(i, 17)}</span>`; };
 function renderAccounts() {
   const b = balances();
   const groups = [["Pul", a => a.type === "card" || a.type === "cash"], ["Investitsiyalar", a => a.type === "invest"], ["Mulk", a => a.type === "asset"], ["Menga qarzdorlar", a => a.type === "recv"], ["Gap guruhlari", a => a.type === "gap"], ["Qarzlar va nasiya", a => a.type === "debt"]];
@@ -1164,7 +1491,7 @@ function renderAccounts() {
   const bizStock = isPremium() ? cfg.biz.map(b => [b, stockValue(b)]).filter(([, v]) => v > 0) : [];
   if (bizStock.length) {
     html += `<section class="card" style="padding:4px 0 6px"><div class="sec">Ombordagi tovar</div>` +
-      bizStock.map(([b, v]) => { assets += v; return `<div class="acc"><div class="top"><span>📦 ${esc(b)}</span><b>${fmt(v)}</b></div><small>Tannarx bo'yicha. Batafsil Hisobot bo'limida.</small></div>`; }).join("") + `</section>`;
+      bizStock.map(([b, v]) => { assets += v; return `<div class="acc"><div class="top"><span><span class="ic2 s c-orange">${ic("package", 17)}</span>${esc(b)}</span><b>${fmt(v)}</b></div><small>Tannarx bo'yicha. Batafsil Hisobot bo'limida.</small></div>`; }).join("") + `</section>`;
   }
   for (const [title, fn] of groups) {
     const list = cfg.accounts.filter(fn); if (!list.length) continue;
@@ -1174,7 +1501,7 @@ function renderAccounts() {
       if (a.type === "debt") {
         const owe = Math.max(0, -bal); debts += toUzs(owe, a.cur);
         const left = a.monthly ? Math.ceil(owe / a.monthly - 1e-9) : 0;
-        html += `<div class="acc"><div class="top"><span><i class="ic" style="font-style:normal">🧾</i>${esc(a.name)}</span><b class="neg">${money(owe, a.cur)}</b></div>
+        html += `<div class="acc"><div class="top"><span>${accIc("debt")}${esc(a.name)}</span><b class="neg">${money(owe, a.cur)}</b></div>
           <small>${a.monthly ? `Oylik to'lov ${money(a.monthly, a.cur)}${a.day ? `, har oy ${a.day}-sanada` : ""}. Qolgan to'lovlar: ${left} ta.` : "Qolgan qarz."}</small>
           ${owe > 0.001 && isPremium() ? `<div class="inv"><button data-act="pay" data-id="${esc(a.id)}" style="flex:1;height:36px">To'lov kiritish</button></div>` : `<small class="inc">Qarz to'liq yopilgan</small>`}</div>`;
         continue;
@@ -1182,7 +1509,7 @@ function renderAccounts() {
       const valued = (a.type === "invest" || a.type === "asset") && a.val !== undefined && a.val !== null && a.val !== "";
       const cur = valued ? +a.val : bal;
       if (a.type === "gap" && cur < 0) debts += toUzs(-cur, a.cur); else assets += toUzs(cur, a.cur);
-      html += `<div class="acc"><div class="top"><span><i class="ic" style="font-style:normal">${ACC_ICON[a.type] || "💳"}</i>${esc(a.name)}</span><b class="${cur < 0 ? "neg" : ""}">${cur < 0 ? "−" : ""}${money(cur, a.cur)}</b></div>`;
+      html += `<div class="acc"><div class="top"><span>${accIc(a.type)}${esc(a.name)}</span><b class="${cur < 0 ? "neg" : ""}">${cur < 0 ? "−" : ""}${money(cur, a.cur)}</b></div>`;
       if (a.type === "invest" || a.type === "asset") {
         const diff = valued ? +a.val - bal : 0;
         html += `<small>${a.type === "asset" ? "Xarid qiymati" : "Kiritilgan (sof)"}: ${money(bal, a.cur)}${valued ? `. <span class="${diff < 0 ? "exp" : "inc"}">${diff < 0 ? "Zarar" : "Foyda"}: ${money(diff, a.cur)}</span>` : ""}</small>
@@ -1222,24 +1549,33 @@ const accRow = a => {
     ${links.length ? `<label class="wide"><small>Mashina yoki biznesga bog'lash (ixtiyoriy)</small><select class="acar"><option value="">Bog'lanmagan</option>${links.map(([v, l, on]) => `<option value="${esc(v)}"${on ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>` : `<input class="acar" type="hidden" value="">`}
   </div></div>`;
 };
+function settingsHead() {
+  const u = inTg && tg.initDataUnsafe && tg.initDataUnsafe.user, t = cfg.theme === "kun" || cfg.theme === "tun" ? cfg.theme : "avto";
+  return `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Profil va sozlamalar</b><span class="ib ghost"></span></div>
+    <section class="balcard prof"><div class="pr"><img src="${LOGO}" alt=""><div><b class="nt">${esc(u && u.first_name ? u.first_name : "SubFinance")}</b><small>${inTg ? "Telegram orqali kirilgan · bot ulangan" : "Sinov rejimi: ma'lumotlar faqat shu brauzerda"}</small></div></div></section>
+    <div class="sh">Ko'rinish</div>
+    <section class="card"><div class="mrow2"><b>Mavzu</b><small>${t === "avto" ? "Telegram mavzusiga moslashadi" : t === "kun" ? "Doim yorug'" : "Doim qorong'i"}</small></div>
+      <div class="seg" role="radiogroup" aria-label="Mavzu">${[["avto", "Avto"], ["kun", "Kun"], ["tun", "Tun"]].map(([k, l]) => `<button role="radio" aria-checked="${k === t}" data-act="theme" data-v="${k}" class="${k === t ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="mrow2" style="margin-top:4px"><b>Til</b></div>${langButtons()}</section>
+    <div class="sh">Sozlamalar</div>`;
+}
 function renderSettings() {
   const P = isPremium();
-  $("#settings").innerHTML = `
-    <section class="card"><h2>🌐 Til</h2>${langButtons()}</section>
+  $("#settings").innerHTML = `${settingsHead()}
     ${premiumCard()}
     <section class="card"><h2>❓ Yordam</h2>
       <p class="hint" style="margin:-4px 0 10px">Qo'llanma va savollar botda. Savolingizni oddiy tilda yozsangiz, yordamchi javob beradi.</p>
-      <button class="secondary" data-act="helpbot" style="background:var(--bg2)">📖 Qo'llanma va savol berish</button>
+      <button class="secondary" data-act="helpbot" style="background:var(--input)">📖 Qo'llanma va savol berish</button>
       <button class="link" data-act="onbstart" style="width:100%;text-align:center">Boshlang'ich sozlashni qayta o'tish</button></section>
     ${!P ? lockCard("Eslatmalar", "Kunlik eslatma, qarz/nasiya va gap kunlaridagi eslatmalar Premium'da ishlaydi.") : `<section class="card"><h2>🔔 Eslatmalar</h2>
-      <div class="kv" style="align-items:center"><span>Kunlik eslatma</span><select id="remHour" style="border:0;border-radius:9px;background:var(--bg2);padding:8px 10px">
+      <div class="kv" style="align-items:center"><span>Kunlik eslatma</span><select id="remHour" style="border:0;border-radius:9px;background:var(--input);padding:8px 10px">
         <option value="0"${(PLAN.remind?.hour ?? cfg.remind?.hour ?? 21) === 0 ? " selected" : ""}>O'chirilgan</option>
         ${Array.from({ length: 18 }, (_, i) => i + 6).map(h => `<option value="${h}"${(PLAN.remind?.hour ?? cfg.remind?.hour ?? 21) === h ? " selected" : ""}>${pad(h)}:00</option>`).join("")}
       </select></div>
       <label class="kv" style="align-items:center"><span>Qarz/nasiya to'lovi va gap kunlarida eslatish</span><input type="checkbox" id="remPay"${cfg.remind?.pay === false ? "" : " checked"} style="width:20px;height:20px"></label>
-      <button class="secondary" data-act="remind" style="margin-top:8px;background:var(--bg2)">Eslatmani saqlash</button>
+      <button class="secondary" data-act="remind" style="margin-top:8px;background:var(--input)">Eslatmani saqlash</button>
       <p class="hint" style="margin:6px 0 0">Saqlaganingizdan keyin bot tasdiq xabarini yuboradi.</p></section>`}
-    <section class="card"><h2>Kategoriyalar shabloni</h2><select id="preset" style="width:100%;border:0;border-radius:9px;background:var(--bg2);padding:9px 10px">${Object.entries(PRESETS).map(([k, l]) => `<option value="${k}"${(cfg.preset || "asosiy") === k ? " selected" : ""}>${l}</option>`).join("")}</select></section>
+    <section class="card"><h2>Kategoriyalar shabloni</h2><select id="preset" style="width:100%;border:0;border-radius:9px;background:var(--input);padding:9px 10px">${Object.entries(PRESETS).map(([k, l]) => `<option value="${k}"${(cfg.preset || "asosiy") === k ? " selected" : ""}>${l}</option>`).join("")}</select></section>
     <section class="card"><h2>Dollar kursi</h2><div class="rate"><span>1$ =</span><input id="rate" inputmode="decimal" value="${cfg.rate}"><span>so'm</span></div></section>
     <section class="card"><h2>Hisoblar</h2><div id="accList">${cfg.accounts.map(accRow).join("")}</div>
       <button class="link" data-act="addacc">+ Hisob qo'shish</button>
@@ -1251,8 +1587,7 @@ function renderSettings() {
     ${!P ? "" : `<section class="card"><h2>Bizneslar</h2><div id="bizList">${cfg.biz.map(rowInput).join("")}</div>
       <button class="link" data-act="addrow" data-to="bizList">+ Biznes qo'shish</button>
       <div class="kv" style="align-items:center;margin-top:8px"><span>Tovar kam qolganda ogohlantirish (dona)</span><input id="lowStock" class="limin" style="width:70px" inputmode="numeric" value="${cfg.lowStock ?? 3}"></div></section>`}
-    ${!P ? lockCard("Biznes, ombor va oylik limitlar", "Biznesingiz tovarlari, sotuvlar va foyda, hamda har bir kategoriya uchun oylik limitlar Premium'da.") : `<section class="card"><h2>Oylik limitlar</h2><p class="hint" style="margin:-4px 0 8px">Har bir kategoriya uchun oyiga qancha sarflashni rejalashtirsangiz, shuni yozing. Bo'sh qolsa, limit yo'q.</p>
-      ${Object.keys(tree("x")).filter(c => c !== CAT.BIZ).map(c => `<div class="kv" style="align-items:center"><span>${esc(c)}</span><input class="limin" data-cat="${esc(c)}" inputmode="numeric" value="${cfg.limits?.[c] ? fmt(cfg.limits[c]) : ""}" placeholder="—"></div>`).join("")}</section>`}
+    ${!P ? lockCard("Biznes, ombor va oylik limitlar", "Biznesingiz tovarlari, sotuvlar va foyda, hamda har bir kategoriya uchun oylik limitlar Premium'da.") : `<section class="card"><h2>Oylik limitlar</h2><p class="hint" style="margin:-4px 0 10px">Umumiy va kategoriyalar bo'yicha limitlar «Byudjet» bo'limida sozlanadi.</p><button class="secondary" data-tab="budget">Byudjetni ochish</button></section>`}
     <button class="primary" data-act="savecfg">Saqlash</button>
     <p class="hint">Nomni o'zgartirsangiz, eski yozuvlar eski nomi bilan qoladi.</p>
     <div class="savebar" id="saveBar" hidden><span>O'zgarishlar saqlanmagan</span><button data-act="savecfg">Saqlash</button></div>
@@ -1310,6 +1645,8 @@ async function saveVal(id) {
 const RU = {"Kimga qarz berdingiz?": "Кому вы дали в долг?", "Kim qaytardi?": "Кто вернул?", "Yangi ism": "Новое имя", "Ismni kiriting": "Введите имя", "Qarz berildi": "Дано в долг", "Qaytarildi": "Возвращено", "Ko'rsatilmagan": "Не указано", "yopilgan": "закрыт", "Qaytardi": "Вернул", "Kim qancha qarzdor": "Кто сколько должен", "Tahlil": "Анализ", "Hisobot": "Отчёт", "Hisoblar": "Счета", "Gap": "Гап", "Sozlama": "Настройки", "Sozlamalar": "Настройки", "Yuklanmoqda…": "Загрузка…", "Saqlash": "Сохранить", "Saqlandi": "Сохранено", "Bekor qilish": "Отмена", "O'chirish": "Удалить", "O'chirildi": "Удалено", "Orqaga": "Назад", "Davom etish": "Продолжить", "Keyingi": "Далее", "O'tkazib yuborish": "Пропустить", "Yangilash": "Обновить", "Yangilandi": "Обновлено", "Nusxalandi": "Скопировано", "Nusxalab bo'lmadi": "Не удалось скопировать", "Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Не удалось сохранить. Проверьте интернет и попробуйте снова.", "Saqlab bo'lmadi. Internetni tekshiring.": "Не удалось сохранить. Проверьте интернет.", "Saqlab bo'lmadi": "Не удалось сохранить", "O'chirib bo'lmadi. Qayta urinib ko'ring.": "Не удалось удалить. Попробуйте снова.", "O'chirib bo'lmadi": "Не удалось удалить", "Faqat Telegram ichida ishlaydi": "Работает только в Telegram", "Faqat Telegram ichida": "Только в Telegram", "Ma'lumotlarni yuklab bo'lmadi. Ilovani yopib, qayta oching.": "Не удалось загрузить данные. Закройте и снова откройте приложение.", "so'm": "сум", "dona": "шт", "kun": "дн.", "Izoh (ixtiyoriy)": "Комментарий (необязательно)", "Sana": "Дата", "Summa": "Сумма", "Yanvar": "Январь", "Fevral": "Февраль", "Mart": "Март", "Aprel": "Апрель", "May": "Май", "Iyun": "Июнь", "Iyul": "Июль", "Avgust": "Август", "Sentyabr": "Сентябрь", "Oktyabr": "Октябрь", "Noyabr": "Ноябрь", "Dekabr": "Декабрь", "yanvar": "января", "fevral": "февраля", "mart": "марта", "aprel": "апреля", "may": "мая", "iyun": "июня", "iyul": "июля", "avgust": "августа", "sentyabr": "сентября", "oktyabr": "октября", "noyabr": "ноября", "dekabr": "декабря", "Yan": "Янв", "Fev": "Фев", "Apr": "Апр", "Avg": "Авг", "Sen": "Сен", "Okt": "Окт", "Noy": "Ноя", "Dek": "Дек", "Oy natijasi: tushum − xarajat − qarz to'lovlari": "Итог месяца: доходы − расходы − платежи по долгам", "Oy natijasi": "Итог месяца", "Tushum": "Доход", "Xarajat": "Расход", "− Xarajat": "− Расход", "+ Tushum": "+ Доход", "O'tkazma": "Перевод", "Nima uchun, qancha, qaysi hisobdan": "На что, сколько, с какого счёта", "Masalan:": "Например:", "Bir gap bilan yozing yoki 🎤 bilan ayting:": "Напишите одной фразой или скажите через 🎤:", "nima uchun · qancha · qaysi hisobdan": "на что · сколько · с какого счёта", ". Ilova o'zi to'ldiradi, siz faqat tekshirib saqlaysiz.": ". Приложение само заполнит, вам останется проверить и сохранить.", "Bu oyda hali yozuv yo'q. Yuqoridagi tugmalar bilan birinchisini qo'shing.": "В этом месяце пока нет записей. Добавьте первую кнопками выше.", "Bu oyda hali yozuv yo'q.": "В этом месяце пока нет записей.", "Qarz/nasiya to'lovlari:": "Платежи по долгам/рассрочке:", "Muddati o'tgan": "Просрочено", "To'lov sanasi": "Дата платежа", "To'lash": "Оплатить", "yangi buyurtma berish vaqti": "пора сделать новый заказ", "tugadi": "закончился", "ta qoldi": "шт. осталось", "Bu oy kimga qancha": "Кому сколько в этом месяце", "O'zimga": "На себя", "Oylik limitlar": "Месячные лимиты", "Qoldi:": "Осталось:", "sarflandi": "потрачено", "Limitdan": "Лимит превышен на", "oshdi": "", "O'chirilsinmi?": "Удалить?", "Summani kiriting": "Введите сумму", "Kategoriyani tanlang": "Выберите категорию", "Tekshiring va Saqlash ni bosing": "Проверьте и нажмите «Сохранить»", "Kategoriya": "Категория", "Qaysi hisobdan": "С какого счёта", "Qaysi hisobga": "На какой счёт", "Belgilanmagan": "Не указан", "Qayerdan": "Откуда", "Qayerga": "Куда", "Tushgan summa": "Полученная сумма", "Qayerdan tanlang": "Выберите «Откуда»", "Qayerga tanlang": "Выберите «Куда»", "Boshqa hisobni tanlang": "Выберите другой счёт", "Tushgan summani kiriting": "Введите полученную сумму", "$ dollar": "$ доллар", "Mahsulot": "Товар", "Yangi mahsulot nomi": "Название нового товара", "Soni (dona)": "Количество (шт)", "Mahsulotni tanlang": "Выберите товар", "Sonini kiriting": "Введите количество", "Hali nom qo'shilmagan. Sozlamalar bo'limida qo'shing.": "Пока нет названий. Добавьте в «Настройках».", "Bu oy ma'lumotlari o'qilmadi. Ilovani qayta oching.": "Данные этого месяца не прочитаны. Перезапустите приложение.", "Omborda:": "На складе:", "tannarx": "себестоимость", "Sotuv narxi:": "Цена продажи:", "Diqqat: omborda buncha tovar yo'q.": "Внимание: на складе нет столько товара.", "Summa tannarx bo'yicha o'zi hisoblanadi.": "Сумма считается по себестоимости автоматически.", "Bu summa tanlangan mahsulot tannarxiga qo'shiladi.": "Эта сумма добавится к себестоимости выбранного товара.", "🛒 Oziq-ovqat": "🛒 Продукты", "🏠 Uy": "🏠 Дом", "👨‍👩‍👧 Oila": "👨‍👩‍👧 Семья", "💡 Kommunal": "💡 Коммунальные", "👤 O'zim": "👤 Личное", "💼 Ish": "💼 Работа", "📱 Aloqa": "📱 Связь", "💻 Texnika": "💻 Техника", "🚗 Mashina": "🚗 Машина", "📅 Doimiy (oylik)": "📅 Постоянные (ежемесячные)", "📌 Boshqa": "📌 Другое", "📦 Biznes": "📦 Бизнес", "💰 Boshqa tushumlar": "💰 Прочие доходы", "🏠 Uy-ro'zg'or": "🏠 Хозяйство", "💄 O'zim": "💄 Для себя", "🎁 Sovg'a va marosim": "🎁 Подарки и торжества", "🚕 Transport": "🚕 Транспорт", "💝 Xayriya": "💝 Благотворительность", "Oziq-ovqat": "Продукты", "Oila": "Семья", "Kommunal": "Коммунальные", "Aloqa": "Связь", "Texnika": "Техника", "Mashina": "Машина", "Biznes": "Бизнес", "Uy-ro'zg'or": "Хозяйство", "Bozor": "Базар", "Supermarket": "Супермаркет", "Dilorom": "Дилором", "Non va sut": "Хлеб и молоко", "Tayyor ovqat": "Готовая еда", "Kafe/restoran": "Кафе/ресторан", "Boshqa": "Другое", "Uy jihozlari": "Для дома", "Ta'mirlash": "Ремонт", "Xo'jalik mollari": "Хозтовары", "Mebel": "Мебель", "Elektr": "Электричество", "Gaz": "Газ", "Suv": "Вода", "Chiqindi": "Вывоз мусора", "Isitish": "Отопление", "Shaxsiy": "Личное", "Kiyim": "Одежда", "Sog'liq": "Здоровье", "Yo'l": "Дорога", "Ish jihozlari": "Рабочие вещи", "Telefon": "Телефон", "Internet": "Интернет", "Telefon/kompyuter": "Телефон/компьютер", "Aksessuar": "Аксессуары", "Kredit": "Кредит", "Ijara": "Аренда", "Obunalar": "Подписки", "Bog'cha/maktab": "Садик/школа", "Transport/taksi": "Транспорт/такси", "Xayriya": "Благотворительность", "Sovg'a": "Подарок", "Kutilmagan": "Непредвиденное", "Do'stlar uchun": "Для друзей", "O'qish/kurs": "Учёба/курсы", "Dori-darmon": "Лекарства", "Cho'ntak puli": "Карманные деньги", "Ovqat/shirinlik": "Еда/сладости", "Umumiy oila": "Вся семья", "To'y-marosim": "Свадьбы/торжества", "Sayohat": "Путешествия", "Bayram": "Праздники", "Yoqilg'i": "Топливо", "Ta'mir va ehtiyot qism": "Ремонт и запчасти", "Texnik xizmat": "Техобслуживание", "Yuvish": "Мойка", "Jarima": "Штрафы", "Park komissiyasi": "Комиссия парка", "Litsenziya va ruxsatnoma": "Лицензии и разрешения", "Sug'urta": "Страховка", "Texosmotr": "Техосмотр", "Hujjatlar": "Документы", "Yandex Pro": "Yandex Pro", "Shaxsiy yo'lovchi (naqd)": "Частный пассажир (нал.)", "Boshqa dostavka": "Другая доставка", "Bonus": "Бонус", "Tovar xaridi": "Закупка товара", "Kargo/tamojnya": "Карго/таможня", "Reklama": "Реклама", "Yetkazish": "Доставка", "Xizmat haqi": "Оплата услуг", "Komissiya": "Комиссия", "Shaxsiy foydalanish": "Для личного пользования", "Boshlang'ich qoldiq": "Начальный остаток", "Sotuv": "Продажа", "Ish haqi": "Зарплата", "Qo'shimcha ish": "Подработка", "Qarz qaytarildi": "Вернули долг", "Turmush o'rtog'imdan": "От супруга", "Oylik": "Зарплата", "Meva-sabzavot": "Фрукты-овощи", "Shirinliklar": "Сладости", "Tozalash vositalari": "Моющие средства", "Idish-tovoq": "Посуда", "Uy bezaklari": "Декор", "Maishiy texnika": "Бытовая техника", "Kiyim-kechak": "Одежда", "Poyabzal": "Обувь", "Maktab/bog'cha": "Школа/садик", "O'quv qurollari": "Канцтовары", "To'garak/kurs": "Кружки/курсы", "O'yinchoq": "Игрушки", "Shirinlik/ovqat": "Сладости/еда", "Oilaviy sayr": "Семейные прогулки", "Kosmetika": "Косметика", "Parvarish (soch, tirnoq)": "Уход (волосы, ногти)", "Salon": "Салон", "Sog'liq/dori": "Здоровье/лекарства", "Sport/fitnes": "Спорт/фитнес", "Kurs/o'qish": "Курсы/учёба", "Gap (kafe)": "Гап (кафе)", "To'y": "Свадьба", "Tug'ilgan kun": "День рождения", "Mehmondorchilik": "Гости", "Hayit/bayram": "Хаит/праздники", "Taksi": "Такси", "Jamoat transporti": "Общественный транспорт", "Sadaqa": "Садака", "Qoldiq": "Остаток", "Xarajatlar": "Расходы", "Tushumlar": "Доходы", "Oila a'zolari bo'yicha": "По членам семьи", "Tafsilotlarni ko'rish uchun kategoriyani bosing.": "Нажмите на категорию, чтобы увидеть детали.", "Excel uchun nusxa olish": "Скопировать для Excel", "Oyning barcha yozuvlari jadval ko'rinishida nusxalanadi. Excel'da bitta katakni tanlab, joylashtiring (Ctrl+V).": "Все записи месяца копируются таблицей. В Excel выберите ячейку и вставьте (Ctrl+V).", "Dollardagi yozuvlar kiritilgan kundagi kurs bo'yicha hisoblangan.": "Долларовые записи посчитаны по курсу дня внесения.", "Qarz/nasiya to'lovlari": "Платежи по долгам/рассрочке", "foyda va zarar": "прибыль и убытки", "Ish xarajatlari": "Рабочие расходы", "Operatsion foyda": "Операционная прибыль", "Bir martalik / davriy xarajatlar": "Разовые / периодические расходы", "Nasiya to'lovi": "Платёж по рассрочке", "Nasiya qoldig'i": "Остаток рассрочки", "Qo'lga qolgan pul": "Остаётся на руках", "Sotuv tushumi": "Выручка", "Sotilgan tovar tannarxi": "Себестоимость проданного", "Yalpi foyda": "Валовая прибыль", "Biznes xarajatlari": "Расходы бизнеса", "Sof foyda": "Чистая прибыль", "Omborga tovar olindi (xarajat emas)": "Закуплено на склад (не расход)", "Shaxsiy foydalanishga olindi": "Взято для личного пользования", "Boshlang'ich ombor qoldig'i kiritildi": "Внесён начальный остаток склада", "Ombor qoldig'i (hozir)": "Остаток на складе (сейчас)", "Soni": "Кол-во", "Tannarx": "Себестоимость", "Qiymat": "Стоимость", "Jami": "Итого", "Foyda": "Прибыль", "Invest": "Инвест", "Farq": "Разница", "O'tgan oylar hisoboti": "Отчёт за прошлые месяцы", "Bepul tarifda faqat joriy oy hisoboti ko'rinadi. Barcha oylar tarixi va Excel'ga eksport Premium'da.": "В бесплатном тарифе виден только отчёт за текущий месяц. История всех месяцев и экспорт в Excel — в Premium.", "Sof boylik = aktivlar − qarzlar": "Чистые активы = активы − долги", "Aktivlar": "Активы", "Qarzlar": "Долги", "Pul": "Деньги", "Investitsiyalar": "Инвестиции", "Mulk": "Имущество", "Menga qarzdorlar": "Мне должны", "Gap guruhlari": "Гап-группы", "Qarzlar va nasiya": "Долги и рассрочка", "Ombordagi tovar": "Товар на складе", "Tannarx bo'yicha. Batafsil Hisobot bo'limida.": "По себестоимости. Подробнее в «Отчёте».", "Kiritilgan (sof)": "Вложено (нетто)", "Xarid qiymati": "Цена покупки", "Joriy qiymat": "Текущая стоимость", "Zarar": "Убыток", "To'lov kiritish": "Внести платёж", "Qarz to'liq yopilgan": "Долг полностью погашен", "Oylik to'lov": "Ежемесячный платёж", "Qolgan to'lovlar:": "Осталось платежей:", "Qolgan qarz.": "Остаток долга.", "Qoldiq = boshlang'ich qoldiq + tushumlar − xarajatlar ± o'tkazmalar.": "Остаток = начальный остаток + доходы − расходы ± переводы.", "Invest va mulk joriy qiymati bilan hisoblangan.": "Инвестиции и имущество — по текущей стоимости.", "Premium": "Premium", "Tariflar va to'lov": "Тарифы и оплата", "💎 Tariflar va to'lov": "💎 Тарифы и оплата", "Obunani uzaytirish": "Продлить подписку", "❓ Yordam": "❓ Помощь", "📖 Qo'llanma va savol berish": "📖 Инструкция и вопросы", "Boshlang'ich sozlashni qayta o'tish": "Пройти начальную настройку заново", "Qo'llanma va savollar botda. Savolingizni oddiy tilda yozsangiz, yordamchi javob beradi.": "Инструкция и вопросы — в боте. Напишите вопрос простыми словами, помощник ответит.", "🔔 Eslatmalar": "🔔 Напоминания", "Kunlik eslatma": "Ежедневное напоминание", "O'chirilgan": "Выключено", "Qarz/nasiya to'lovi va gap kunlarida eslatish": "Напоминать в дни платежей и гапа", "Eslatmani saqlash": "Сохранить напоминание", "Saqlaganingizdan keyin bot tasdiq xabarini yuboradi.": "После сохранения бот пришлёт подтверждение.", "Saqlandi. Bot tasdiq xabarini yubordi.": "Сохранено. Бот отправил подтверждение.", "Eslatmalar Premium'da ishlaydi": "Напоминания доступны в Premium", "Kategoriyalar shabloni": "Шаблон категорий", "Ayollar uchun": "Для женщин", "Dollar kursi": "Курс доллара", "Til": "Язык", "Hisob qo'shish": "Добавить счёт", "+ Hisob qo'shish": "+ Добавить счёт", "Hisob nomi": "Название счёта", "Karta": "Карта", "Naqd": "Наличные", "Qarz/nasiya": "Долг/рассрочка", "Menga qarzdor": "Мне должен", "Boshl. qoldiq": "Нач. остаток", "Qarz qoldig'i": "Остаток долга", "Kuni": "День", "Mashinaga bog'lash": "Привязать к машине", "Oila a'zolari": "Члены семьи", "+ Ism qo'shish": "+ Добавить имя", "Mashinalar": "Машины", "+ Mashina qo'shish": "+ Добавить машину", "Bizneslar": "Бизнесы", "+ Biznes qo'shish": "+ Добавить бизнес", "Nomi": "Название", "Tovar kam qolganda ogohlantirish (dona)": "Предупреждать при остатке (шт)", "Har bir kategoriya uchun oyiga qancha sarflashni rejalashtirsangiz, shuni yozing. Bo'sh qolsa, limit yo'q.": "Укажите, сколько планируете тратить в месяц по каждой категории. Пусто — без лимита.", "Nomni o'zgartirsangiz, eski yozuvlar eski nomi bilan qoladi.": "Если переименуете, старые записи останутся со старым названием.", "Import": "Импорт", "Fayldan tanlash": "Выбрать файл", "Import qilish": "Импортировать", "Barcha ma'lumotlarni o'chirish": "Удалить все данные", "Ma'lumotlar Telegram bulutida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi.": "Данные хранятся в облаке Telegram и привязаны к вашему аккаунту: одинаково на телефоне и компьютере.", "SubFinance Premium": "SubFinance Premium", "Umumiy gap": "Общий гап", "Biznes va ombor": "Бизнес и склад", "Eslatmalar": "Напоминания", "Qarz jadvali": "График долгов", "Barcha hisobotlar": "Все отчёты", "Obuna turini tanlang": "Выберите тип подписки", "Yillik": "Годовая", "3 oylik": "3 месяца", "To'lov usuli": "Способ оплаты", "💳 Karta orqali": "💳 Картой", "⭐ Stars": "⭐ Stars", "To'lov": "К оплате", "kuniga": "в день", "oyiga": "в месяц", "har oy": "каждый месяц", "tejaysiz": "экономия", "Eng foydali": "Выгоднее всего", "Premiumni faollashtirish": "Активировать Premium", "🔒 Xavfsiz": "🔒 Безопасно", "✅ Qo'lda tekshiriladi": "✅ Проверяется вручную", "💬 Savol bo'lsa, botga yozing": "💬 Вопросы — пишите боту", "oy, avtomatik": "мес, автоматически", "Bot to'lov rekvizitlarini yuboradi": "Бот пришлёт реквизиты для оплаты", "To'lab, chek rasmini botga jo'natasiz": "Оплатите и отправьте фото чека боту", "Tekshirilgach Premium ulanadi va xabar keladi": "После проверки Premium подключится, придёт уведомление", "Telegram Stars orqali oylik obuna. Har oy avtomatik uzaytiriladi, istalgan vaqtda Telegram sozlamalarida bekor qilasiz.": "Ежемесячная подписка через Telegram Stars. Продлевается автоматически, отменить можно в настройках Telegram.", "Abadiy Premium": "Бессрочный Premium", "💎 Abadiy Premium": "💎 Бессрочный Premium", "Barcha imkoniyatlar doim ochiq": "Все возможности открыты навсегда", "💎 Premium faol": "💎 Premium активен", "Bepul sinov:": "Бесплатный период:", "kun qoldi": "дн. осталось", "gacha barcha imkoniyatlar ochiq": "— все возможности открыты", "gacha": "до", "Bepul tarif": "Бесплатный тариф", "Kirim-chiqim, hisoblar va joriy oy hisoboti": "Доходы-расходы, счета и отчёт за текущий месяц", "Holatni tekshirib bo'lmadi": "Не удалось проверить статус", "Internetni tekshiring": "Проверьте интернет", "💎 Premium olish": "💎 Получить Premium", "To'lov oynasini ochib bo'lmadi. Keyinroq urinib ko'ring.": "Не удалось открыть окно оплаты. Попробуйте позже.", "Rahmat! Premium faollashmoqda...": "Спасибо! Premium активируется...", "Gap yaratish": "Создание гапа", "Biznes, ombor va oylik limitlar": "Бизнес, склад и месячные лимиты", "Kunlik eslatma, qarz/nasiya va gap kunlaridagi eslatmalar Premium'da ishlaydi.": "Ежедневные напоминания и напоминания о платежах и гапе — в Premium.", "Biznesingiz tovarlari, sotuvlar va foyda, hamda har bir kategoriya uchun oylik limitlar Premium'da.": "Товары бизнеса, продажи и прибыль, а также месячные лимиты — в Premium.", "Taklif qilingan gapga qo'shilish bepul. O'zingiz gap yaratib, dugonalarni taklif qilish Premium'da.": "Присоединиться к гапу по приглашению — бесплатно. Создать свой гап и пригласить подруг — в Premium.", "umumiy": "общий", "dan, har oy": "с каждого, каждый месяц", "-sanada": "-го числа", "kishi": "чел.", "Sizning navbatingiz:": "Ваша очередь:", "sizning navbatingiz!": "ваша очередь!", "Olasiz:": "Получите:", "to'laganlar:": "оплатили:", "To'laganlar:": "Оплатили:", "Navbat:": "Очередь:", "Har kim beradi:": "Каждый даёт:", "Siz berasiz:": "Вы даёте:", "(hali boshlanmagan)": "(ещё не начался)", "Gap aylanmasi yakunlandi": "Круг гапа завершён", "Pulni oldim": "Деньги получила", "Pulni berdim": "Деньги отдала", "Pulni olganingiz belgilangan": "Получение денег отмечено", "pulni berdingiz": "вы отдали деньги", "kim berdi": "кто отдал", "Navbatlar jadvali": "График очереди", "✅ berdi": "✅ отдала", "⏳ kutilmoqda": "⏳ ожидается", "ilovada emas": "не в приложении", "(siz)": "(вы)", "📨 Dugonalarni taklif qilish": "📨 Пригласить подруг", "+ Yangi gap yaratish": "+ Создать новый гап", "Yangi gap": "Новый гап", "Nomi: masalan, Dugonalar": "Название: например, Подруги", "Har kim beradi": "Каждый даёт", "Har oy nechanchi sana": "Какого числа каждый месяц", "Yaratish va taklif havolasini olish": "Создать и получить ссылку-приглашение", "Shaxsiy gaplar (faqat sizda ko'rinadi)": "Личные гапы (видны только вам)", "Gapga bergan pulingiz xarajat emas: navbatingizda o'zingizga qaytadi.": "Деньги в гап — не расход: вернутся к вам в вашу очередь.", "Kafedagi ovqatni alohida yozing:": "Еду в кафе записывайте отдельно:", "Umumiy gap faqat Telegram ichida ishlaydi.": "Общий гап работает только в Telegram.", "Gap yaratildi! Endi dugonalaringizni taklif qiling": "Гап создан! Теперь пригласите подруг", "Gap nomini yozing": "Введите название гапа", "Har kim qancha berishini yozing": "Укажите, сколько даёт каждый", "Yig'ilish sanasini yozing (1–31)": "Укажите число встречи (1–31)", "Birinchi yig'ilish oyini tanlang": "Выберите месяц первой встречи", "Kamida 2 kishi bo'lishi kerak": "Нужно минимум 2 человека", "Ro'yxatda o'zingizni bir marta «Men» deb yozing": "Впишите себя в список один раз как «Men»", "Buni belgilashga ruxsatingiz yo'q": "У вас нет прав отметить это", "Hisob teng.": "Баланс равен.", "Guruh sizga qarzdor:": "Группа должна вам:", "Siz guruhga qarzdorsiz:": "Вы должны группе:", "Tejaldi": "Сэкономлено", "Tejash darajasi": "Норма сбережений", "tushumdan qancha qoldi": "сколько осталось от дохода", "o'tgan oyga nisbatan": "к прошлому месяцу", "Pul qayerga ketdi": "Куда ушли деньги", "Boshqalar": "Прочее", "Kunlik xarajat": "Расходы по дням", "O'rtacha kuniga": "В среднем в день", "Oy oxirigacha prognoz": "Прогноз до конца месяца", "6 oylik dinamika": "Динамика за 6 месяцев", "tushum": "доход", "xarajat": "расход", "o'rtacha oylik xarajat:": "средний расход в месяц:", "Eng katta xarajatlar": "Самые крупные расходы", "Oylar bo'yicha tushum va xarajat grafigi hamda oy oxirigacha prognoz Premium'da.": "График доходов и расходов по месяцам и прогноз до конца месяца — в Premium.", "Bu oyda hali yozuv yo'q. Xarajat va tushumlarni kiritganingizda bu yerda grafiklar paydo bo'ladi.": "В этом месяце пока нет записей. Графики появятся, когда вы внесёте доходы и расходы.", "Botdan kelgan yozuvlar": "Записи из бота", "aniqlangan": "распознано", "tekshirish kerak": "нужно проверить", "Botga yozish uchun shunchaki xabar yuboring:": "Чтобы записать через бота, просто отправьте сообщение:", "Tekshirish": "Проверить", "Aniqlanganlarni saqlash": "Сохранить распознанные", "Hammasini o'chirish": "Удалить все", "summa?": "сумма?", "kategoriya?": "категория?", "o'tkazma": "перевод", "ta yozuv saqlandi": "записей сохранено", "tasini tekshiring": "проверьте остальные", "Avtomatik saqlab bo'ladigan yozuv yo'q": "Нет записей для автоматического сохранения", "Botdan kelgan barcha yozuvlarni o'chiraymi?": "Удалить все записи из бота?", "Xush kelibsiz!": "Добро пожаловать!", "SubFinance pulingiz qayerga ketayotganini ko'rsatadi: oila byudjeti, biznes, gap va qarzlar bir joyda.": "SubFinance показывает, куда уходят ваши деньги: семейный бюджет, бизнес, гап и долги — в одном месте.", "Ilovani kim uchun sozlaymiz?": "Для кого настраиваем приложение?", "👨‍👩‍👧 Umumiy": "👨‍👩‍👧 Общий", "👩 Ayollar uchun": "👩 Для женщин", "Oila, uy, mashina, ish va biznes xarajatlari": "Семья, дом, машина, работа и бизнес", "Uy-ro'zg'or, bolalar, o'zim, gap va sovg'alar": "Хозяйство, дети, я, гап и подарки", "Bir gap bilan yozing": "Пишите одной фразой", "Xarajatni kiritish 3 soniya: gapiring yoki qisqa yozing, ilova summani, kategoriyani va kartani o'zi aniqlaydi.": "Внести расход — 3 секунды: скажите или коротко напишите, приложение само определит сумму, категорию и карту.", "O'zbek va rus tilida tushunadi": "Понимает узбекский и русский", "«150 ming», «bir yarim million» kabi so'zlarni ham": "И слова вроде «150 тысяч», «полтора миллиона»", "Biznesingiz foydasi aniq": "Прибыль вашего бизнеса как на ладони", "Sotayotgan tovarlaringiz: omborda nechta qoldi, har biri necha pulga tushdi, qancha foyda qilyapsiz.": "Ваши товары: сколько осталось, во сколько обошлась каждая единица, сколько прибыли.", "Sotuvda narx o'zi qo'yiladi": "Цена при продаже подставляется сама", "Kargo va tamojnya tannarxga qo'shiladi": "Карго и таможня входят в себестоимость", "Kam qolgan tovar haqida ogohlantirish": "Предупреждение, когда товар заканчивается", "Gap: dugonalar bilan birga": "Гап: вместе с подругами", "Gap yarating va dugonalaringizga havola yuboring: ular bir bosishda qo'shiladi, hamma bitta jadvalni ko'radi, gap kuni bot hammaga eslatadi.": "Создайте гап и отправьте подругам ссылку: они присоединятся в одно нажатие, все видят один график, в день гапа бот всем напомнит.", "Tashkilotchi havola yuboradi, dugonalar bir bosishda qo'shiladi": "Организатор отправляет ссылку, подруги присоединяются в одно нажатие", "Kim berdi ✅, kim kutilmoqda ⏳: hammaga ko'rinadi": "Кто отдал ✅, кого ждём ⏳ — видно всем", "Gap kuni bot har bir ishtirokchiga eslatadi": "В день гапа бот напомнит каждому участнику", "Qo'shilish bepul, yaratish Premium'da": "Присоединиться — бесплатно, создать — в Premium", "Taklif havolasi": "Ссылка-приглашение", "→ Dugonalar guruhi": "→ Группа подруг", "Qarz va nasiya nazoratda": "Долги и рассрочка под контролем", "Nasiyaga olingan mashina, telefon yoki kredit: qancha qoldi, keyingi to'lov qachon, ilova vaqtida eslatadi.": "Машина, телефон в рассрочку или кредит: сколько осталось, когда следующий платёж — приложение вовремя напомнит.", "To'lov kuni botdan eslatma": "Напоминание от бота в день платежа", "Mashina, biznes foydasi alohida hisobotda": "Прибыль машины и бизнеса — в отдельном отчёте", "Har bir kategoriyaga oylik reja qo'ying: ilova qancha qolganini va qachon oshib ketayotganingizni ko'rsatadi.": "Задайте месячный план по каждой категории: приложение покажет остаток и когда вы превышаете лимит.", "Barcha oylar hisoboti va Excel'ga eksport": "Отчёты за все месяцы и экспорт в Excel", "Kategoriyani bossangiz, har bir xarajat ochiladi": "Нажмите на категорию — откроется каждый расход", "Unutmaysiz": "Не забудете", "Bot har kuni siz tanlagan vaqtda kirim-chiqimni eslatadi, gap va to'lov kunlarini ham.": "Бот каждый день в выбранное время напомнит о записях, а также о днях гапа и платежей.", "Vaqtni o'zingiz tanlaysiz": "Время выбираете сами", "Bir marta bosish bilan ilovaga o'tasiz": "Переход в приложение одним нажатием", "Sozlashga o'tish": "К настройке", "Pulingiz qayerda turadi?": "Где хранятся ваши деньги?", "Bor kartalaringiz va naqd pulingizni belgilang, hozirgi qoldig'ini yozing. Keyin o'zgartirish mumkin.": "Отметьте ваши карты и наличные, укажите текущий остаток. Потом можно изменить.", "Boshqa hisob nomi": "Название другого счёта", "Kamida bitta hisobni belgilang": "Отметьте хотя бы один счёт", "Naqd so'm": "Наличные сум", "Naqd dollar": "Наличные доллары", "Click hamyon": "Кошелёк Click", "Payme hamyon": "Кошелёк Payme", "Uzum karta": "Карта Uzum", "Kimlarga pul sarflashingizni alohida ko'rmoqchi bo'lsangiz, ismlarini vergul bilan yozing.": "Если хотите видеть расходы на каждого отдельно, впишите имена через запятую.", "Bu ixtiyoriy. Keyin Sozlamalarda qo'shsa bo'ladi.": "Это необязательно. Можно добавить позже в «Настройках».", "Tayyor!": "Готово!", "Bir necha oddiy odat, va pulingiz nazoratda bo'ladi:": "Несколько простых привычек — и деньги под контролем:", "Xarajat va tushum": "Расходы и доходы", "Asosiy oynadagi tugmalar bilan kiriting: summa, hisob, kategoriya.": "Вносите кнопками на главной: сумма, счёт, категория.", "Tez yozish": "Быстрая запись", "Bir gap bilan ayting:": "Скажите одной фразой:", "Ilova o'zi to'ldiradi.": "Приложение заполнит само.", "Kartadan naqdga yoki kartadan kartaga o'tkazma xarajat emas, uni ⇄ bilan yozing.": "Перевод с карты на наличные или с карты на карту — не расход, записывайте через ⇄.", "Yordam": "Помощь", "Savol bo'lsa, botga oddiy tilda yozing, yordamchi javob beradi.": "Есть вопрос — напишите боту простыми словами, помощник ответит.", "Boshlash 🚀": "Начать 🚀", "Sizga": "Вам подарено", "kunlik Premium sovg'a qilindi!": "дней Premium!", "Shu kunlar davomida": "За эти дни попробуйте", "gap, biznes va ombor": "гап, бизнес и склад", "biznes va ombor, qarz va nasiya": "бизнес и склад, долги и рассрочку", ", oylik limitlar va eslatmalarni bemalol sinab ko'ring.": ", месячные лимиты и напоминания.", "Gap, biznes va ombor, limitlar va eslatmalar": "Гап, бизнес и склад, лимиты и напоминания", "💎 PREMIUM": "💎 PREMIUM", "Hisob yo'q. Sozlamalarda qo'shing.": "Нет счетов. Добавьте в «Настройках».", "Hali gap yo'q.": "Пока нет гапов.", "Umumiy": "Общий", "Mar": "Мар", "Iyn": "Июн", "Iyl": "Июл", "1 oylik": "1 месяц", "Asosiy": "Главная", "ta yozuv qo'shildi": "записей добавлено", "ta sozlama": "настроек", "ta takror o'tkazildi": "повторов пропущено", "ta qator o'qilmadi": "строк не прочитано", "Avval ro'yxatni joylang": "Сначала вставьте список", "Fayl o'qildi. Endi \"Import qilish\" ni bosing.": "Файл прочитан. Теперь нажмите «Импортировать».", "Import to'liq saqlanmadi. Internetni tekshirib, qayta urinib ko'ring.": "Импорт сохранён не полностью. Проверьте интернет и попробуйте снова.", "Belgilandi ✅ Endi qaysi hisobdan berganingizni tanlab saqlang": "Отмечено ✅ Теперь выберите, с какого счёта отдали, и сохраните", "Belgilandi ✅ Endi pul tushgan hisobni tanlab saqlang": "Отмечено ✅ Теперь выберите счёт, куда пришли деньги, и сохраните", "Qaysi hisobdan berganingizni tanlang": "Выберите, с какого счёта отдали", "Pul tushgan hisobni «Qayerga» qismidan tanlang": "Выберите счёт, куда пришли деньги, в поле «Куда»", "Gap yaratish Premium'da": "Создание гапа — в Premium", "Yaratib bo'lmadi. Internetni tekshiring.": "Не удалось создать. Проверьте интернет.", "Bu mahsulot haqida boshqa ogohlantirmaylikmi? Yangi partiya kiritsangiz, ogohlantirish yana yoqiladi.": "Больше не предупреждать об этом товаре? При новой партии предупреждение включится снова.", "Rostdan ham? Bu amalni qaytarib bo'lmaydi.": "Вы уверены? Это действие нельзя отменить.", "Barcha yozuvlar va sozlamalar o'chiriladi. Davom etasizmi?": "Все записи и настройки будут удалены. Продолжить?", "Gap qo'shildi": "Гап добавлен", "Bir marta bosish": "Одно нажатие", "Mening depozitim": "Мой депозит", "Yangi buyurtma berish vaqti": "Пора сделать новый заказ", "Bog'lash (ixtiyoriy)": "Привязка (необязательно)", "Qarz/nasiya uchun: qolgan qarz, oylik to'lov, to'lov kuni va birinchi to'lov oyi. Qarz mashina yoki biznes uchun olingan bo'lsa, «Bog'lash» orqali tanlang: to'lovlari o'sha hisobotda ham ko'rinadi.": "Для долга/рассрочки: остаток, ежемесячный платёж, день платежа и месяц первого платежа. Если долг взят на машину или бизнес, выберите в «Привязке» — платежи будут видны и в том отчёте.", "Biznes qarzi/krediti to'lovi": "Платёж по кредиту бизнеса", "🔄 Boshqa akkauntga ko'chirish": "🔄 Перенос на другой аккаунт", "Yangi Telegram akkauntga barcha yozuvlar, hisoblar, sozlamalar va omborni ko'chirish uchun. Ma'lumotlar shifrlanadi, kalit faqat kodda.": "Для переноса всех записей, счетов, настроек и склада на новый аккаунт Telegram. Данные шифруются, ключ — только в коде.", "Ko'chirish kodini olish": "Получить код переноса", "📋 Kodni nusxalash": "📋 Скопировать код", "Yangi akkauntda ilovani oching va shu kodni kiriting (tanishuvning birinchi sahifasida yoki Sozlamalar → Ko'chirish). Kod 24 soat amal qiladi.": "В новом аккаунте откройте приложение и введите этот код (на первой странице знакомства или в Настройки → Перенос). Код действует 24 часа.", "Boshqa akkauntdan olingan kod bilan tiklash:": "Восстановить по коду из другого аккаунта:", "Tiklash": "Восстановить", "🔄 Boshqa akkauntdan ko'chiryapman": "🔄 Переношу с другого аккаунта", "Eski akkauntda olingan kodni kiriting:": "Введите код, полученный в старом аккаунте:", "Kod noto'g'ri: 11 ta belgi bo'lishi kerak": "Неверный код: должно быть 11 символов", "Kod topilmadi yoki muddati o'tgan": "Код не найден или истёк", "Ulanib bo'lmadi. Internetni tekshiring.": "Не удалось подключиться. Проверьте интернет.", "Kodning ikkinchi qismi noto'g'ri. Tekshirib, qayta kiriting.": "Вторая часть кода неверна. Проверьте и введите снова.", "Ko'chirilmoqda...": "Переносим...", "Ko'chirildi! Ilova qayta ochilmoqda...": "Перенесено! Приложение перезапускается...", "Saqlashda xato. Kod hali amal qiladi, qayta urinib ko'ring.": "Ошибка сохранения. Код ещё действует, попробуйте снова.", "Kod olib bo'lmadi. Internetni tekshiring.": "Не удалось получить код. Проверьте интернет.", "Ma'lumotlar juda katta": "Слишком большой объём данных", "Shu akkauntdagi hozirgi ma'lumotlar ko'chirilgan ma'lumotlar bilan almashtiriladi. Davom etasizmi?": "Текущие данные этого аккаунта будут заменены перенесёнными. Продолжить?", "-sana": "-го числа", "berdi": "отдали", "gapiga qo'shiling!": "— присоединяйтесь к гапу!", "Sovg'a va marosim": "Подарки и торжества"};
 const EN = {"Kimga qarz berdingiz?": "Who did you lend to?", "Kim qaytardi?": "Who paid back?", "Yangi ism": "New name", "Ismni kiriting": "Enter a name", "Qarz berildi": "Lent", "Qaytarildi": "Paid back", "Ko'rsatilmagan": "Not specified", "yopilgan": "settled", "Qaytardi": "Paid back", "Kim qancha qarzdor": "Who owes how much", "Tahlil": "Insights", "Hisobot": "Report", "Hisoblar": "Accounts", "Gap": "Gap", "Sozlama": "Settings", "Sozlamalar": "Settings", "Yuklanmoqda…": "Loading…", "Saqlash": "Save", "Saqlandi": "Saved", "Bekor qilish": "Cancel", "O'chirish": "Delete", "O'chirildi": "Deleted", "Orqaga": "Back", "Davom etish": "Continue", "Keyingi": "Next", "O'tkazib yuborish": "Skip", "Yangilash": "Update", "Yangilandi": "Updated", "Nusxalandi": "Copied", "Nusxalab bo'lmadi": "Couldn't copy", "Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Couldn't save. Check your connection and try again.", "Saqlab bo'lmadi. Internetni tekshiring.": "Couldn't save. Check your connection.", "Saqlab bo'lmadi": "Couldn't save", "O'chirib bo'lmadi. Qayta urinib ko'ring.": "Couldn't delete. Try again.", "O'chirib bo'lmadi": "Couldn't delete", "Faqat Telegram ichida ishlaydi": "Works only inside Telegram", "Faqat Telegram ichida": "Telegram only", "Ma'lumotlarni yuklab bo'lmadi. Ilovani yopib, qayta oching.": "Couldn't load data. Close and reopen the app.", "so'm": "UZS", "dona": "pcs", "kun": "days", "Izoh (ixtiyoriy)": "Note (optional)", "Sana": "Date", "Summa": "Amount", "Yanvar": "January", "Fevral": "February", "Mart": "March", "Aprel": "April", "May": "May", "Iyun": "June", "Iyul": "July", "Avgust": "August", "Sentyabr": "September", "Oktyabr": "October", "Noyabr": "November", "Dekabr": "December", "yanvar": "Jan", "fevral": "Feb", "mart": "Mar", "aprel": "Apr", "may": "May", "iyun": "Jun", "iyul": "Jul", "avgust": "Aug", "sentyabr": "Sep", "oktyabr": "Oct", "noyabr": "Nov", "dekabr": "Dec", "Yan": "Jan", "Fev": "Feb", "Apr": "Apr", "Avg": "Aug", "Sen": "Sep", "Okt": "Oct", "Noy": "Nov", "Dek": "Dec", "Mar": "Mar", "Iyn": "Jun", "Iyl": "Jul", "Oy natijasi: tushum − xarajat − qarz to'lovlari": "Month result: income − expenses − debt payments", "Oy natijasi": "Month result", "Tushum": "Income", "Xarajat": "Expense", "− Xarajat": "− Expense", "+ Tushum": "+ Income", "O'tkazma": "Transfer", "Nima uchun, qancha, qaysi hisobdan": "What for, how much, which account", "Masalan:": "e.g.", "Bir gap bilan yozing yoki 🎤 bilan ayting:": "Type one line or say it with 🎤:", "nima uchun · qancha · qaysi hisobdan": "what for · how much · which account", ". Ilova o'zi to'ldiradi, siz faqat tekshirib saqlaysiz.": ". The app fills it in, you just check and save.", "Bu oyda hali yozuv yo'q. Yuqoridagi tugmalar bilan birinchisini qo'shing.": "No entries this month yet. Add the first one with the buttons above.", "Bu oyda hali yozuv yo'q.": "No entries this month yet.", "Qarz/nasiya to'lovlari:": "Debt/instalment payments:", "Muddati o'tgan": "Overdue", "To'lov sanasi": "Due date", "To'lash": "Pay", "yangi buyurtma berish vaqti": "time to reorder", "tugadi": "out of stock", "ta qoldi": "left", "Bu oy kimga qancha": "Who got how much this month", "O'zimga": "Myself", "Oylik limitlar": "Monthly limits", "Qoldi:": "Left:", "sarflandi": "spent", "Limitdan": "Over limit by", "oshdi": "", "O'chirilsinmi?": "Delete?", "Summani kiriting": "Enter the amount", "Kategoriyani tanlang": "Choose a category", "Tekshiring va Saqlash ni bosing": "Check and tap Save", "Kategoriya": "Category", "Qaysi hisobdan": "From which account", "Qaysi hisobga": "To which account", "Belgilanmagan": "Not specified", "Qayerdan": "From", "Qayerga": "To", "Tushgan summa": "Amount received", "Qayerdan tanlang": "Choose “From”", "Qayerga tanlang": "Choose “To”", "Boshqa hisobni tanlang": "Choose a different account", "Tushgan summani kiriting": "Enter the amount received", "$ dollar": "$ dollar", "Mahsulot": "Product", "Yangi mahsulot nomi": "New product name", "Soni (dona)": "Quantity (pcs)", "Mahsulotni tanlang": "Choose a product", "Sonini kiriting": "Enter the quantity", "Hali nom qo'shilmagan. Sozlamalar bo'limida qo'shing.": "Nothing added yet. Add it in Settings.", "Bu oy ma'lumotlari o'qilmadi. Ilovani qayta oching.": "This month's data couldn't be read. Reopen the app.", "Omborda:": "In stock:", "tannarx": "unit cost", "Sotuv narxi:": "Selling price:", "Diqqat: omborda buncha tovar yo'q.": "Note: not enough stock.", "Summa tannarx bo'yicha o'zi hisoblanadi.": "The amount is calculated at cost automatically.", "Bu summa tanlangan mahsulot tannarxiga qo'shiladi.": "This amount is added to the product's cost.", "🛒 Oziq-ovqat": "🛒 Groceries", "🏠 Uy": "🏠 Home", "👨‍👩‍👧 Oila": "👨‍👩‍👧 Family", "💡 Kommunal": "💡 Utilities", "👤 O'zim": "👤 Personal", "💼 Ish": "💼 Work", "📱 Aloqa": "📱 Phone & internet", "💻 Texnika": "💻 Electronics", "🚗 Mashina": "🚗 Car", "📅 Doimiy (oylik)": "📅 Recurring (monthly)", "📌 Boshqa": "📌 Other", "📦 Biznes": "📦 Business", "💰 Boshqa tushumlar": "💰 Other income", "🏠 Uy-ro'zg'or": "🏠 Household", "💄 O'zim": "💄 Me", "🎁 Sovg'a va marosim": "🎁 Gifts & events", "🚕 Transport": "🚕 Transport", "💝 Xayriya": "💝 Charity", "Oziq-ovqat": "Groceries", "Oila": "Family", "Kommunal": "Utilities", "Aloqa": "Phone & internet", "Texnika": "Electronics", "Mashina": "Car", "Biznes": "Business", "Uy-ro'zg'or": "Household", "Bozor": "Bazaar", "Supermarket": "Supermarket", "Dilorom": "Dilorom", "Non va sut": "Bread & milk", "Tayyor ovqat": "Takeaway", "Kafe/restoran": "Café/restaurant", "Boshqa": "Other", "Uy jihozlari": "Home goods", "Ta'mirlash": "Repairs", "Xo'jalik mollari": "Household supplies", "Mebel": "Furniture", "Elektr": "Electricity", "Gaz": "Gas", "Suv": "Water", "Chiqindi": "Waste", "Isitish": "Heating", "Shaxsiy": "Personal", "Kiyim": "Clothes", "Sog'liq": "Health", "Yo'l": "Commute", "Ish jihozlari": "Work supplies", "Telefon": "Phone", "Internet": "Internet", "Telefon/kompyuter": "Phone/computer", "Aksessuar": "Accessories", "Kredit": "Loan", "Ijara": "Rent", "Obunalar": "Subscriptions", "Bog'cha/maktab": "Kindergarten/school", "Transport/taksi": "Transport/taxi", "Xayriya": "Charity", "Sovg'a": "Gift", "Kutilmagan": "Unexpected", "Do'stlar uchun": "For friends", "O'qish/kurs": "Study/courses", "Dori-darmon": "Medicine", "Cho'ntak puli": "Pocket money", "Ovqat/shirinlik": "Food/sweets", "Umumiy oila": "Whole family", "To'y-marosim": "Weddings/events", "Sayohat": "Travel", "Bayram": "Holidays", "Yoqilg'i": "Fuel", "Ta'mir va ehtiyot qism": "Repairs & parts", "Texnik xizmat": "Maintenance", "Yuvish": "Car wash", "Jarima": "Fines", "Park komissiyasi": "Fleet commission", "Litsenziya va ruxsatnoma": "Licences & permits", "Sug'urta": "Insurance", "Texosmotr": "Inspection", "Hujjatlar": "Documents", "Yandex Pro": "Yandex Pro", "Shaxsiy yo'lovchi (naqd)": "Private passenger (cash)", "Boshqa dostavka": "Other delivery", "Bonus": "Bonus", "Tovar xaridi": "Stock purchase", "Kargo/tamojnya": "Shipping/customs", "Reklama": "Advertising", "Yetkazish": "Delivery", "Xizmat haqi": "Service fee", "Komissiya": "Commission", "Shaxsiy foydalanish": "Personal use", "Boshlang'ich qoldiq": "Opening stock", "Sotuv": "Sale", "Ish haqi": "Salary", "Qo'shimcha ish": "Side job", "Qarz qaytarildi": "Loan repaid to me", "Turmush o'rtog'imdan": "From my spouse", "Oylik": "Salary", "Meva-sabzavot": "Fruit & veg", "Shirinliklar": "Sweets", "Tozalash vositalari": "Cleaning supplies", "Idish-tovoq": "Dishes", "Uy bezaklari": "Home decor", "Maishiy texnika": "Appliances", "Kiyim-kechak": "Clothes", "Poyabzal": "Shoes", "Maktab/bog'cha": "School/kindergarten", "O'quv qurollari": "School supplies", "To'garak/kurs": "Clubs/courses", "O'yinchoq": "Toys", "Shirinlik/ovqat": "Sweets/food", "Oilaviy sayr": "Family outings", "Kosmetika": "Cosmetics", "Parvarish (soch, tirnoq)": "Care (hair, nails)", "Salon": "Salon", "Sog'liq/dori": "Health/medicine", "Sport/fitnes": "Sport/fitness", "Kurs/o'qish": "Courses/study", "Gap (kafe)": "Gap (café)", "To'y": "Wedding", "Tug'ilgan kun": "Birthday", "Mehmondorchilik": "Hosting guests", "Hayit/bayram": "Eid/holidays", "Taksi": "Taxi", "Jamoat transporti": "Public transport", "Sadaqa": "Sadaqah", "Qoldiq": "Balance", "Xarajatlar": "Expenses", "Tushumlar": "Income", "Oila a'zolari bo'yicha": "By family member", "Tafsilotlarni ko'rish uchun kategoriyani bosing.": "Tap a category to see details.", "Excel uchun nusxa olish": "Copy for Excel", "Oyning barcha yozuvlari jadval ko'rinishida nusxalanadi. Excel'da bitta katakni tanlab, joylashtiring (Ctrl+V).": "All entries of the month are copied as a table. In Excel, select a cell and paste (Ctrl+V).", "Dollardagi yozuvlar kiritilgan kundagi kurs bo'yicha hisoblangan.": "Dollar entries use the exchange rate of the day they were added.", "Qarz/nasiya to'lovlari": "Debt/instalment payments", "foyda va zarar": "profit & loss", "Ish xarajatlari": "Operating costs", "Operatsion foyda": "Operating profit", "Bir martalik / davriy xarajatlar": "One-off / periodic costs", "Nasiya to'lovi": "Instalment payment", "Nasiya qoldig'i": "Instalment balance", "Qo'lga qolgan pul": "Cash left in hand", "Sotuv tushumi": "Revenue", "Sotilgan tovar tannarxi": "Cost of goods sold", "Yalpi foyda": "Gross profit", "Biznes xarajatlari": "Business expenses", "Sof foyda": "Net profit", "Omborga tovar olindi (xarajat emas)": "Stock purchased (not an expense)", "Shaxsiy foydalanishga olindi": "Taken for personal use", "Boshlang'ich ombor qoldig'i kiritildi": "Opening stock added", "Ombor qoldig'i (hozir)": "Stock on hand (now)", "Soni": "Qty", "Tannarx": "Unit cost", "Qiymat": "Value", "Jami": "Total", "Foyda": "Profit", "Invest": "Invested", "Farq": "Difference", "O'tgan oylar hisoboti": "Past months report", "Bepul tarifda faqat joriy oy hisoboti ko'rinadi. Barcha oylar tarixi va Excel'ga eksport Premium'da.": "The free plan shows only the current month. Full history and Excel export are in Premium.", "Sof boylik = aktivlar − qarzlar": "Net worth = assets − debts", "Aktivlar": "Assets", "Qarzlar": "Debts", "Pul": "Money", "Investitsiyalar": "Investments", "Mulk": "Property", "Menga qarzdorlar": "Owed to me", "Gap guruhlari": "Gap groups", "Qarzlar va nasiya": "Debts & instalments", "Ombordagi tovar": "Stock on hand", "Tannarx bo'yicha. Batafsil Hisobot bo'limida.": "At cost. See Report for details.", "Kiritilgan (sof)": "Invested (net)", "Xarid qiymati": "Purchase price", "Joriy qiymat": "Current value", "Zarar": "Loss", "To'lov kiritish": "Record payment", "Qarz to'liq yopilgan": "Debt fully repaid", "Oylik to'lov": "Monthly payment", "Qolgan to'lovlar:": "Payments left:", "Qolgan qarz.": "Remaining debt.", "Qoldiq = boshlang'ich qoldiq + tushumlar − xarajatlar ± o'tkazmalar.": "Balance = opening balance + income − expenses ± transfers.", "Invest va mulk joriy qiymati bilan hisoblangan.": "Investments and property at current value.", "Premium": "Premium", "Tariflar va to'lov": "Plans & payment", "💎 Tariflar va to'lov": "💎 Plans & payment", "Obunani uzaytirish": "Extend subscription", "❓ Yordam": "❓ Help", "📖 Qo'llanma va savol berish": "📖 Guide & questions", "Boshlang'ich sozlashni qayta o'tish": "Redo the initial setup", "Qo'llanma va savollar botda. Savolingizni oddiy tilda yozsangiz, yordamchi javob beradi.": "Guide and questions are in the bot. Write your question in plain words and the assistant will answer.", "🔔 Eslatmalar": "🔔 Reminders", "Kunlik eslatma": "Daily reminder", "O'chirilgan": "Off", "Qarz/nasiya to'lovi va gap kunlarida eslatish": "Remind on payment and gap days", "Eslatmani saqlash": "Save reminder", "Saqlaganingizdan keyin bot tasdiq xabarini yuboradi.": "After saving, the bot will send a confirmation.", "Saqlandi. Bot tasdiq xabarini yubordi.": "Saved. The bot sent a confirmation.", "Eslatmalar Premium'da ishlaydi": "Reminders are a Premium feature", "Kategoriyalar shabloni": "Category template", "Ayollar uchun": "For women", "Dollar kursi": "Dollar rate", "Til": "Language", "Hisob qo'shish": "Add account", "+ Hisob qo'shish": "+ Add account", "Hisob nomi": "Account name", "Karta": "Card", "Naqd": "Cash", "Qarz/nasiya": "Debt/instalment", "Menga qarzdor": "Owes me", "Boshl. qoldiq": "Opening bal.", "Qarz qoldig'i": "Debt balance", "Kuni": "Day", "Mashinaga bog'lash": "Link to car", "Oila a'zolari": "Family members", "+ Ism qo'shish": "+ Add name", "Mashinalar": "Cars", "+ Mashina qo'shish": "+ Add car", "Bizneslar": "Businesses", "+ Biznes qo'shish": "+ Add business", "Nomi": "Name", "Tovar kam qolganda ogohlantirish (dona)": "Low stock alert (pcs)", "Har bir kategoriya uchun oyiga qancha sarflashni rejalashtirsangiz, shuni yozing. Bo'sh qolsa, limit yo'q.": "Enter how much you plan to spend per month in each category. Leave empty for no limit.", "Nomni o'zgartirsangiz, eski yozuvlar eski nomi bilan qoladi.": "If you rename, old entries keep the old name.", "Import": "Import", "Fayldan tanlash": "Choose file", "Import qilish": "Import", "Barcha ma'lumotlarni o'chirish": "Delete all data", "Ma'lumotlar Telegram bulutida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi.": "Data is stored in Telegram cloud and tied to your account: the same on phone and computer.", "SubFinance Premium": "SubFinance Premium", "Umumiy gap": "Shared gap", "Biznes va ombor": "Business & stock", "Eslatmalar": "Reminders", "Qarz jadvali": "Debt schedule", "Barcha hisobotlar": "All reports", "Obuna turini tanlang": "Choose a plan", "Yillik": "Yearly", "3 oylik": "3 months", "To'lov usuli": "Payment method", "💳 Karta orqali": "💳 By card", "⭐ Stars": "⭐ Stars", "To'lov": "Total", "kuniga": "per day", "oyiga": "per month", "har oy": "every month", "tejaysiz": "saved", "Eng foydali": "Best value", "Premiumni faollashtirish": "Activate Premium", "🔒 Xavfsiz": "🔒 Secure", "✅ Qo'lda tekshiriladi": "✅ Manually verified", "💬 Savol bo'lsa, botga yozing": "💬 Questions? Message the bot", "oy, avtomatik": "mo, automatic", "Bot to'lov rekvizitlarini yuboradi": "The bot sends payment details", "To'lab, chek rasmini botga jo'natasiz": "Pay and send a photo of the receipt to the bot", "Tekshirilgach Premium ulanadi va xabar keladi": "After verification Premium is activated and you get a message", "Telegram Stars orqali oylik obuna. Har oy avtomatik uzaytiriladi, istalgan vaqtda Telegram sozlamalarida bekor qilasiz.": "Monthly subscription via Telegram Stars. Renews automatically; cancel anytime in Telegram settings.", "Abadiy Premium": "Lifetime Premium", "💎 Abadiy Premium": "💎 Lifetime Premium", "Barcha imkoniyatlar doim ochiq": "All features unlocked forever", "💎 Premium faol": "💎 Premium active", "Bepul sinov:": "Free trial:", "kun qoldi": "days left", "gacha barcha imkoniyatlar ochiq": "— all features unlocked", "gacha": "until", "Bepul tarif": "Free plan", "Kirim-chiqim, hisoblar va joriy oy hisoboti": "Income/expenses, accounts and current month report", "Holatni tekshirib bo'lmadi": "Couldn't check status", "Internetni tekshiring": "Check your connection", "💎 Premium olish": "💎 Get Premium", "To'lov oynasini ochib bo'lmadi. Keyinroq urinib ko'ring.": "Couldn't open payment. Try later.", "Rahmat! Premium faollashmoqda...": "Thank you! Activating Premium...", "Gap yaratish": "Creating a gap", "Biznes, ombor va oylik limitlar": "Business, stock and monthly limits", "Kunlik eslatma, qarz/nasiya va gap kunlaridagi eslatmalar Premium'da ishlaydi.": "Daily, payment-day and gap-day reminders are Premium features.", "Biznesingiz tovarlari, sotuvlar va foyda, hamda har bir kategoriya uchun oylik limitlar Premium'da.": "Business stock, sales and profit, plus monthly category limits, are in Premium.", "Taklif qilingan gapga qo'shilish bepul. O'zingiz gap yaratib, dugonalarni taklif qilish Premium'da.": "Joining a gap you're invited to is free. Creating your own gap and inviting friends is Premium.", "umumiy": "shared", "dan, har oy": "each, every month", "-sanada": "th", "kishi": "people", "Sizning navbatingiz:": "Your turn:", "sizning navbatingiz!": "it's your turn!", "Olasiz:": "You receive:", "to'laganlar:": "paid:", "To'laganlar:": "Paid:", "Navbat:": "Turn:", "Har kim beradi:": "Each gives:", "Siz berasiz:": "You give:", "(hali boshlanmagan)": "(not started yet)", "Gap aylanmasi yakunlandi": "Gap cycle completed", "Pulni oldim": "I received the money", "Pulni berdim": "I paid", "Pulni olganingiz belgilangan": "Receipt marked", "pulni berdingiz": "you paid", "kim berdi": "who paid", "Navbatlar jadvali": "Turn schedule", "✅ berdi": "✅ paid", "⏳ kutilmoqda": "⏳ pending", "ilovada emas": "not in app", "(siz)": "(you)", "📨 Dugonalarni taklif qilish": "📨 Invite friends", "+ Yangi gap yaratish": "+ Create new gap", "Yangi gap": "New gap", "Nomi: masalan, Dugonalar": "Name: e.g. Friends", "Har kim beradi": "Each person gives", "Har oy nechanchi sana": "Day of month", "Yaratish va taklif havolasini olish": "Create and get invite link", "Shaxsiy gaplar (faqat sizda ko'rinadi)": "Personal gaps (visible only to you)", "Gapga bergan pulingiz xarajat emas: navbatingizda o'zingizga qaytadi.": "Money paid into a gap isn't an expense: it comes back on your turn.", "Kafedagi ovqatni alohida yozing:": "Record the café meal separately:", "Umumiy gap faqat Telegram ichida ishlaydi.": "Shared gaps work only inside Telegram.", "Gap yaratildi! Endi dugonalaringizni taklif qiling": "Gap created! Now invite your friends", "Gap nomini yozing": "Enter the gap name", "Har kim qancha berishini yozing": "Enter how much each person gives", "Yig'ilish sanasini yozing (1–31)": "Enter the meeting day (1–31)", "Birinchi yig'ilish oyini tanlang": "Choose the first meeting month", "Kamida 2 kishi bo'lishi kerak": "At least 2 people are required", "Ro'yxatda o'zingizni bir marta «Men» deb yozing": "Add yourself once as «Men» in the list", "Buni belgilashga ruxsatingiz yo'q": "You can't mark this", "Hisob teng.": "Settled.", "Guruh sizga qarzdor:": "The group owes you:", "Siz guruhga qarzdorsiz:": "You owe the group:", "Tejaldi": "Saved", "Tejash darajasi": "Savings rate", "tushumdan qancha qoldi": "share of income kept", "o'tgan oyga nisbatan": "vs last month", "Pul qayerga ketdi": "Where the money went", "Boshqalar": "Others", "Kunlik xarajat": "Daily spending", "O'rtacha kuniga": "Average per day", "Oy oxirigacha prognoz": "Month-end forecast", "6 oylik dinamika": "6-month trend", "tushum": "income", "xarajat": "expense", "o'rtacha oylik xarajat:": "avg monthly expense:", "Eng katta xarajatlar": "Largest expenses", "Oylar bo'yicha tushum va xarajat grafigi hamda oy oxirigacha prognoz Premium'da.": "The monthly income/expense chart and month-end forecast are in Premium.", "Bu oyda hali yozuv yo'q. Xarajat va tushumlarni kiritganingizda bu yerda grafiklar paydo bo'ladi.": "No entries this month yet. Charts appear here once you add income and expenses.", "Botdan kelgan yozuvlar": "Entries from the bot", "aniqlangan": "recognised", "tekshirish kerak": "needs checking", "Botga yozish uchun shunchaki xabar yuboring:": "To log via the bot, just send a message:", "Tekshirish": "Review", "Aniqlanganlarni saqlash": "Save recognised", "Hammasini o'chirish": "Delete all", "summa?": "amount?", "kategoriya?": "category?", "o'tkazma": "transfer", "ta yozuv saqlandi": "entries saved", "tasini tekshiring": "to review", "Avtomatik saqlab bo'ladigan yozuv yo'q": "Nothing can be saved automatically", "Botdan kelgan barcha yozuvlarni o'chiraymi?": "Delete all entries from the bot?", "Xush kelibsiz!": "Welcome!", "SubFinance pulingiz qayerga ketayotganini ko'rsatadi: oila byudjeti, biznes, gap va qarzlar bir joyda.": "SubFinance shows where your money goes: family budget, business, gap and debts in one place.", "Ilovani kim uchun sozlaymiz?": "Who are we setting it up for?", "👨‍👩‍👧 Umumiy": "👨‍👩‍👧 General", "👩 Ayollar uchun": "👩 For women", "Oila, uy, mashina, ish va biznes xarajatlari": "Family, home, car, work and business", "Uy-ro'zg'or, bolalar, o'zim, gap va sovg'alar": "Household, kids, me, gap and gifts", "Bir gap bilan yozing": "Log it in one line", "Xarajatni kiritish 3 soniya: gapiring yoki qisqa yozing, ilova summani, kategoriyani va kartani o'zi aniqlaydi.": "Logging takes 3 seconds: speak or type briefly and the app detects amount, category and card.", "O'zbek va rus tilida tushunadi": "Understands Uzbek and Russian", "«150 ming», «bir yarim million» kabi so'zlarni ham": "Even words like «150 ming», «bir yarim million»", "Biznesingiz foydasi aniq": "Know your business profit", "Sotayotgan tovarlaringiz: omborda nechta qoldi, har biri necha pulga tushdi, qancha foyda qilyapsiz.": "Your products: how many are left, what each cost you and how much you earn.", "Sotuvda narx o'zi qo'yiladi": "Price fills in automatically on sale", "Kargo va tamojnya tannarxga qo'shiladi": "Shipping and customs added to cost", "Kam qolgan tovar haqida ogohlantirish": "Low-stock alerts", "Gap: dugonalar bilan birga": "Gap: together with friends", "Gap yarating va dugonalaringizga havola yuboring: ular bir bosishda qo'shiladi, hamma bitta jadvalni ko'radi, gap kuni bot hammaga eslatadi.": "Create a gap and send friends a link: they join in one tap, everyone sees one schedule, and the bot reminds all on gap day.", "Tashkilotchi havola yuboradi, dugonalar bir bosishda qo'shiladi": "The organiser sends a link, friends join in one tap", "Kim berdi ✅, kim kutilmoqda ⏳: hammaga ko'rinadi": "Who paid ✅ and who's pending ⏳ is visible to all", "Gap kuni bot har bir ishtirokchiga eslatadi": "On gap day the bot reminds every member", "Qo'shilish bepul, yaratish Premium'da": "Joining is free, creating is Premium", "Taklif havolasi": "Invite link", "→ Dugonalar guruhi": "→ Friends' group", "Qarz va nasiya nazoratda": "Debts & instalments under control", "Nasiyaga olingan mashina, telefon yoki kredit: qancha qoldi, keyingi to'lov qachon, ilova vaqtida eslatadi.": "A car or phone on instalments, or a loan: what's left, when the next payment is — the app reminds you on time.", "To'lov kuni botdan eslatma": "Bot reminder on payment day", "Mashina, biznes foydasi alohida hisobotda": "Car and business profit in separate reports", "Har bir kategoriyaga oylik reja qo'ying: ilova qancha qolganini va qachon oshib ketayotganingizni ko'rsatadi.": "Set a monthly plan per category: the app shows what's left and when you overspend.", "Barcha oylar hisoboti va Excel'ga eksport": "All-months reports and Excel export", "Kategoriyani bossangiz, har bir xarajat ochiladi": "Tap a category to see every expense", "Unutmaysiz": "Never forget", "Bot har kuni siz tanlagan vaqtda kirim-chiqimni eslatadi, gap va to'lov kunlarini ham.": "Every day at your chosen time the bot reminds you to log — plus gap and payment days.", "Vaqtni o'zingiz tanlaysiz": "You choose the time", "Bir marta bosish bilan ilovaga o'tasiz": "One tap opens the app", "Sozlashga o'tish": "Go to setup", "Pulingiz qayerda turadi?": "Where is your money?", "Bor kartalaringiz va naqd pulingizni belgilang, hozirgi qoldig'ini yozing. Keyin o'zgartirish mumkin.": "Select your cards and cash and enter current balances. You can change this later.", "Boshqa hisob nomi": "Other account name", "Kamida bitta hisobni belgilang": "Select at least one account", "Naqd so'm": "Cash UZS", "Naqd dollar": "Cash USD", "Click hamyon": "Click wallet", "Payme hamyon": "Payme wallet", "Uzum karta": "Uzum card", "Kimlarga pul sarflashingizni alohida ko'rmoqchi bo'lsangiz, ismlarini vergul bilan yozing.": "To see spending per person, enter names separated by commas.", "Bu ixtiyoriy. Keyin Sozlamalarda qo'shsa bo'ladi.": "Optional. You can add them later in Settings.", "Tayyor!": "All set!", "Bir necha oddiy odat, va pulingiz nazoratda bo'ladi:": "A few simple habits and your money is under control:", "Xarajat va tushum": "Expenses & income", "Asosiy oynadagi tugmalar bilan kiriting: summa, hisob, kategoriya.": "Use the buttons on Home: amount, account, category.", "Tez yozish": "Quick entry", "Bir gap bilan ayting:": "Say it in one line:", "Ilova o'zi to'ldiradi.": "The app fills it in.", "Kartadan naqdga yoki kartadan kartaga o'tkazma xarajat emas, uni ⇄ bilan yozing.": "Card-to-cash or card-to-card moves aren't expenses; record them with ⇄.", "Yordam": "Help", "Savol bo'lsa, botga oddiy tilda yozing, yordamchi javob beradi.": "Questions? Message the bot in plain words and the assistant will answer.", "Boshlash 🚀": "Start 🚀", "Sizga": "You've got", "kunlik Premium sovg'a qilindi!": "days of Premium as a gift!", "Shu kunlar davomida": "During these days try", "gap, biznes va ombor": "gap, business and stock", "biznes va ombor, qarz va nasiya": "business and stock, debts and instalments", ", oylik limitlar va eslatmalarni bemalol sinab ko'ring.": ", monthly limits and reminders.", "Gap, biznes va ombor, limitlar va eslatmalar": "Gap, business & stock, limits and reminders", "💎 PREMIUM": "💎 PREMIUM", "Hisob yo'q. Sozlamalarda qo'shing.": "No accounts. Add them in Settings.", "Hali gap yo'q.": "No gaps yet.", "Umumiy": "General", "1 oylik": "1 month", "Asosiy": "Home", "ta yozuv qo'shildi": "entries added", "ta sozlama": "settings", "ta takror o'tkazildi": "duplicates skipped", "ta qator o'qilmadi": "lines unreadable", "Avval ro'yxatni joylang": "Paste the list first", "Fayl o'qildi. Endi \"Import qilish\" ni bosing.": "File loaded. Now tap “Import”.", "Import to'liq saqlanmadi. Internetni tekshirib, qayta urinib ko'ring.": "Import wasn't fully saved. Check your connection and try again.", "Belgilandi ✅ Endi qaysi hisobdan berganingizni tanlab saqlang": "Marked ✅ Now choose the account you paid from and save", "Belgilandi ✅ Endi pul tushgan hisobni tanlab saqlang": "Marked ✅ Now choose the account the money went to and save", "Qaysi hisobdan berganingizni tanlang": "Choose the account you paid from", "Pul tushgan hisobni «Qayerga» qismidan tanlang": "Choose the receiving account under “To”", "Gap yaratish Premium'da": "Creating gaps is Premium", "Yaratib bo'lmadi. Internetni tekshiring.": "Couldn't create. Check your connection.", "Bu mahsulot haqida boshqa ogohlantirmaylikmi? Yangi partiya kiritsangiz, ogohlantirish yana yoqiladi.": "Stop alerts for this product? They'll turn back on when you add a new batch.", "Rostdan ham? Bu amalni qaytarib bo'lmaydi.": "Are you sure? This can't be undone.", "Barcha yozuvlar va sozlamalar o'chiriladi. Davom etasizmi?": "All entries and settings will be deleted. Continue?", "Gap qo'shildi": "Gap added", "Bir marta bosish": "One tap", "Mening depozitim": "My deposit", "Yangi buyurtma berish vaqti": "Time to reorder", "Bog'lash (ixtiyoriy)": "Link (optional)", "Qarz/nasiya uchun: qolgan qarz, oylik to'lov, to'lov kuni va birinchi to'lov oyi. Qarz mashina yoki biznes uchun olingan bo'lsa, «Bog'lash» orqali tanlang: to'lovlari o'sha hisobotda ham ko'rinadi.": "For a debt/instalment: remaining amount, monthly payment, payment day and first payment month. If it's for a car or business, pick it under “Link” — payments will also show in that report.", "Biznes qarzi/krediti to'lovi": "Business loan payment", "🔄 Boshqa akkauntga ko'chirish": "🔄 Move to another account", "Yangi Telegram akkauntga barcha yozuvlar, hisoblar, sozlamalar va omborni ko'chirish uchun. Ma'lumotlar shifrlanadi, kalit faqat kodda.": "Move all entries, accounts, settings and stock to a new Telegram account. Data is encrypted; the key is only in the code.", "Ko'chirish kodini olish": "Get transfer code", "📋 Kodni nusxalash": "📋 Copy code", "Yangi akkauntda ilovani oching va shu kodni kiriting (tanishuvning birinchi sahifasida yoki Sozlamalar → Ko'chirish). Kod 24 soat amal qiladi.": "Open the app in the new account and enter this code (on the first welcome screen or in Settings → Move). The code is valid for 24 hours.", "Boshqa akkauntdan olingan kod bilan tiklash:": "Restore with a code from another account:", "Tiklash": "Restore", "🔄 Boshqa akkauntdan ko'chiryapman": "🔄 I'm moving from another account", "Eski akkauntda olingan kodni kiriting:": "Enter the code from your old account:", "Kod noto'g'ri: 11 ta belgi bo'lishi kerak": "Invalid code: it must be 11 characters", "Kod topilmadi yoki muddati o'tgan": "Code not found or expired", "Ulanib bo'lmadi. Internetni tekshiring.": "Couldn't connect. Check your connection.", "Kodning ikkinchi qismi noto'g'ri. Tekshirib, qayta kiriting.": "The second part of the code is wrong. Check and try again.", "Ko'chirilmoqda...": "Moving...", "Ko'chirildi! Ilova qayta ochilmoqda...": "Moved! Reopening the app...", "Saqlashda xato. Kod hali amal qiladi, qayta urinib ko'ring.": "Save error. The code is still valid, try again.", "Kod olib bo'lmadi. Internetni tekshiring.": "Couldn't get a code. Check your connection.", "Ma'lumotlar juda katta": "Too much data", "Shu akkauntdagi hozirgi ma'lumotlar ko'chirilgan ma'lumotlar bilan almashtiriladi. Davom etasizmi?": "Current data in this account will be replaced with the transferred data. Continue?", "-sana": "th", "berdi": "paid", "gapiga qo'shiling!": "— join the gap!", "Sovg'a va marosim": "Gifts & events"};
 // yangi matnlar tarjimasi
+Object.assign(RU, {"Statistika": "Статистика", "Byudjet": "Бюджет", "Amal qo'shish": "Добавить", "Qidirish": "Поиск", "Botdan kelgan yozuvlar": "Записи из бота", "Umumiy balans": "Общий баланс", "ta hisob": "счетов", "Kirim": "Доход", "Chiqim": "Расход", "Xayrli tong": "Доброе утро", "Xayrli kun": "Добрый день", "Xayrli kech": "Добрый вечер", "Xayrli tun": "Доброй ночи", "Yangi amal": "Новая запись", "Yopish": "Закрыть", "Profil va sozlamalar": "Профиль и настройки", "Telegram orqali kirilgan · bot ulangan": "Вход через Telegram · бот подключён", "Ko'rinish": "Оформление", "Mavzu": "Тема", "Avto": "Авто", "Kun": "Светлая", "Tun": "Тёмная", "Telegram mavzusiga moslashadi": "Как в Telegram", "Doim yorug'": "Всегда светлая", "Doim qorong'i": "Всегда тёмная", "Batafsil": "Подробнее", "byudjeti": "— бюджет", "Limitlar": "Лимиты", "Umumiy oylik limit": "Общий месячный лимит", "Bir oyda jami qancha sarflashni rejalashtirasiz. Bo'sh qolsa, kategoriya limitlari yig'indisi olinadi.": "Сколько всего планируете тратить в месяц. Если пусто — берётся сумма лимитов по категориям.", "Kategoriyalar bo'yicha": "По категориям", "Bo'sh qolgan kategoriyada limit yo'q.": "Пустое поле — без лимита.", "umumiy limit": "общий лимит", "so'm qoldi": "сум осталось", "so'm oshib ketdi": "сум сверх лимита", "so'm sarflandi": "сум потрачено", "oshib ketdi": "сверх лимита", "limitga yaqin": "близко к лимиту", "qoldi": "осталось", "Limitsiz xarajatlar": "Расходы без лимита", "Hali limit qo'yilmagan. Oyiga qancha sarflashni rejalashtirsangiz, ilova qancha qolganini va kuniga qancha sarflash mumkinligini ko'rsatib boradi.": "Лимиты ещё не заданы. Укажите, сколько планируете тратить в месяц, — приложение покажет остаток и сколько можно тратить в день.", "Limit qo'yish": "Задать лимит", "Umumiy oylik limit va har bir kategoriya uchun limitlar Premium'da: ilova qancha qolganini va qachon oshib ketayotganingizni ko'rsatadi.": "Общий месячный лимит и лимиты по категориям — в Premium: приложение покажет остаток и предупредит о превышении.", "Umumiy va kategoriyalar bo'yicha limitlar «Byudjet» bo'limida sozlanadi.": "Общий лимит и лимиты по категориям настраиваются в разделе «Бюджет».", "Byudjetni ochish": "Открыть бюджет", "Izoh, kategoriya, hisob yoki summa": "Комментарий, категория, счёт или сумма", "Hammasi": "Все", "Masalan: «bozor», «Uzcard», «elektr» yoki «150000».": "Например: «базар», «Uzcard», «электричество» или «150000».", "Hech narsa topilmadi.": "Ничего не найдено.", "Topildi": "Найдено", "O'rtacha": "В среднем", "Birinchi 300 tasi ko'rsatildi. So'rovni aniqroq yozing.": "Показаны первые 300. Уточните запрос.", "Botdan yangi yozuv yo'q. Botga «non 12000 naqd» kabi yozsangiz, shu yerda chiqadi.": "Новых записей из бота нет. Напишите боту, например «хлеб 12000 наличные», — запись появится здесь.", "Summani yashirish": "Скрыть сумму", "Sinov rejimi: ma'lumotlar faqat shu brauzerda": "Тестовый режим: данные только в этом браузере"});
+Object.assign(EN, {"Statistika": "Statistics", "Byudjet": "Budget", "Amal qo'shish": "Add", "Qidirish": "Search", "Botdan kelgan yozuvlar": "Entries from the bot", "Umumiy balans": "Total balance", "ta hisob": "accounts", "Kirim": "Income", "Chiqim": "Spending", "Xayrli tong": "Good morning", "Xayrli kun": "Good afternoon", "Xayrli kech": "Good evening", "Xayrli tun": "Good night", "Yangi amal": "New entry", "Yopish": "Close", "Profil va sozlamalar": "Profile & settings", "Telegram orqali kirilgan · bot ulangan": "Signed in with Telegram · bot connected", "Ko'rinish": "Appearance", "Mavzu": "Theme", "Avto": "Auto", "Kun": "Light", "Tun": "Dark", "Telegram mavzusiga moslashadi": "Follows Telegram", "Doim yorug'": "Always light", "Doim qorong'i": "Always dark", "Batafsil": "Details", "byudjeti": "budget", "Limitlar": "Limits", "Umumiy oylik limit": "Total monthly limit", "Bir oyda jami qancha sarflashni rejalashtirasiz. Bo'sh qolsa, kategoriya limitlari yig'indisi olinadi.": "How much you plan to spend in a month in total. If empty, the sum of category limits is used.", "Kategoriyalar bo'yicha": "By category", "Bo'sh qolgan kategoriyada limit yo'q.": "Leave empty for no limit.", "umumiy limit": "total limit", "so'm qoldi": "UZS left", "so'm oshib ketdi": "UZS over the limit", "so'm sarflandi": "UZS spent", "oshib ketdi": "over the limit", "limitga yaqin": "close to the limit", "qoldi": "left", "Limitsiz xarajatlar": "Spending without a limit", "Hali limit qo'yilmagan. Oyiga qancha sarflashni rejalashtirsangiz, ilova qancha qolganini va kuniga qancha sarflash mumkinligini ko'rsatib boradi.": "No limits yet. Set how much you plan to spend per month and the app will show what's left and how much you can spend per day.", "Limit qo'yish": "Set a limit", "Umumiy oylik limit va har bir kategoriya uchun limitlar Premium'da: ilova qancha qolganini va qachon oshib ketayotganingizni ko'rsatadi.": "A total monthly limit and category limits are in Premium: the app shows what's left and warns when you overspend.", "Umumiy va kategoriyalar bo'yicha limitlar «Byudjet» bo'limida sozlanadi.": "Total and category limits are set in the Budget section.", "Byudjetni ochish": "Open budget", "Izoh, kategoriya, hisob yoki summa": "Note, category, account or amount", "Hammasi": "All", "Masalan: «bozor», «Uzcard», «elektr» yoki «150000».": "e.g. “bazaar”, “Uzcard”, “electricity” or “150000”.", "Hech narsa topilmadi.": "Nothing found.", "Topildi": "Found", "O'rtacha": "Average", "Birinchi 300 tasi ko'rsatildi. So'rovni aniqroq yozing.": "Showing the first 300. Narrow your search.", "Botdan yangi yozuv yo'q. Botga «non 12000 naqd» kabi yozsangiz, shu yerda chiqadi.": "No new entries from the bot. Message the bot something like “bread 12000 cash” and it shows up here.", "Summani yashirish": "Hide amount", "Sinov rejimi: ma'lumotlar faqat shu brauzerda": "Test mode: data only in this browser"});
 Object.assign(RU, {"Internet yo'q": "Нет интернета", "ta o'zgarish keyin yuboriladi": "изм. отправятся позже", "ta o'zgarish serverga yuborilishini kutmoqda": "изм. ждут отправки на сервер", "Hammasi serverda saqlangan": "Всё сохранено на сервере", "Ma'lumotlar SubFinance serverida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi. Internet bo'lmasa ham yozaverasiz, keyin o'zi yuboriladi.": "Данные хранятся на сервере SubFinance и привязаны к вашему аккаунту Telegram: одинаково на телефоне и компьютере. Без интернета тоже можно записывать — всё отправится само, когда связь появится.", "Sinov rejimi: ma'lumotlar faqat shu brauzerda saqlanmoqda. Telegram ichida ochilganda serverga saqlanadi.": "Тестовый режим: данные хранятся только в этом браузере. В Telegram они сохраняются на сервере.", "Ma'lumotlaringiz serverga ko'chirilmoqda…": "Переносим ваши данные на сервер…", "oy ma'lumotini o'qib bo'lmadi. U Telegram bulutida saqlanib qoldi.": "мес. не удалось прочитать. Данные остались в облаке Telegram.", "Eski versiyadan": "Из старой версии:", "O'chirib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Не удалось удалить. Проверьте интернет и попробуйте снова."});
 Object.assign(EN, {"Internet yo'q": "No internet", "ta o'zgarish keyin yuboriladi": "changes will upload later", "ta o'zgarish serverga yuborilishini kutmoqda": "changes waiting to upload", "Hammasi serverda saqlangan": "Everything is saved on the server", "Ma'lumotlar SubFinance serverida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi. Internet bo'lmasa ham yozaverasiz, keyin o'zi yuboriladi.": "Your data is stored on the SubFinance server and tied to your Telegram account: the same on phone and computer. You can keep logging offline — it uploads by itself later.", "Sinov rejimi: ma'lumotlar faqat shu brauzerda saqlanmoqda. Telegram ichida ochilganda serverga saqlanadi.": "Test mode: data is stored only in this browser. Inside Telegram it is saved on the server.", "Ma'lumotlaringiz serverga ko'chirilmoqda…": "Moving your data to the server…", "oy ma'lumotini o'qib bo'lmadi. U Telegram bulutida saqlanib qoldi.": "month(s) couldn't be read. The data stayed in Telegram cloud.", "Eski versiyadan": "From the old version:", "O'chirib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Couldn't delete. Check your connection and try again."});
 Object.assign(RU, {"Yozuvni tahrirlash": "Редактирование записи", "Yozuvni o'chirish": "Удалить запись", "O'zgartirildi": "Изменено", "Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.": "Нажмите на запись, чтобы изменить или удалить её.", "O'zgarishlar saqlanmagan": "Изменения не сохранены", "Sozlamalardagi o'zgarishlar saqlanmagan. Saqlaymi?": "Изменения в настройках не сохранены. Сохранить?", "ta yozuv shu hisobga bog'langan.": "записей привязано к этому счёту.", "Hisobni o'chirsangiz, bu yozuvlar hisobsiz qoladi va qoldiqlar noto'g'ri chiqadi. Baribir o'chiraymi?": "Если удалить счёт, они останутся без счёта и остатки будут неверными. Всё равно удалить?", "Hisobni o'chirish": "Удалить счёт", "Hisob nomi": "Название счёта", "Turi": "Тип", "Valyuta": "Валюта", "Boshlang'ich balans": "Начальный баланс", "Qolgan qarz": "Остаток долга", "To'lov kuni": "День платежа", "Birinchi oylik to'lov oyi": "Месяц первого платежа", "Mashina yoki biznesga bog'lash (ixtiyoriy)": "Привязать к машине или бизнесу (необязательно)", "Bog'lanmagan": "Не привязан", "o'tgan oyning shu kunlariga nisbatan": "к тем же дням прошлого месяца", "O'rtacha oylik xarajat": "Средний расход в месяц", "(tugagan oylar)": "(завершённые месяцы)"});
@@ -1445,7 +1782,7 @@ function renderDash() {
     const top = arr.slice(0, 5).map(([k, v]) => ({ k, v }));
     const rest = arr.slice(5).reduce((s, [, v]) => s + v, 0); if (rest) top.push({ k: "Boshqalar", v: rest });
     const tot = top.reduce((s, p) => s + p.v, 0);
-    h += `<section class="card"><h2>Pul qayerga ketdi</h2><div class="donutwrap">${donutSvg(top)}<div class="legend">${top.map((p, i) => `<div><i style="background:${PALETTE[i % PALETTE.length]}"></i><span>${esc(p.k)}</span><b>${Math.round(p.v / tot * 100)}%</b></div>`).join("")}</div></div></section>`;
+    h += `<section class="card"><h2>Pul qayerga ketdi</h2><div class="donutwrap">${donutSvg(top)}<div class="legend">${top.map((p, i) => `<div><i style="background:${PALETTE[i % PALETTE.length]}"></i><span>${esc(catLabel(p.k))}</span><b>${Math.round(p.v / tot * 100)}%</b></div>`).join("")}</div></div></section>`;
   }
   // kunlik xarajat va prognoz
   const nd = daysIn(y, m), now = new Date(), isCur = now.getFullYear() === y && now.getMonth() + 1 === m, today = isCur ? now.getDate() : nd;
@@ -1522,9 +1859,9 @@ async function restoreTransfer(raw) {
 }
 const transferCard = () => `<section class="card" id="tcard"><h2>🔄 Boshqa akkauntga ko'chirish</h2>
   <p class="hint" style="margin:-4px 0 10px">Yangi Telegram akkauntga barcha yozuvlar, hisoblar, sozlamalar va omborni ko'chirish uchun. Ma'lumotlar shifrlanadi, kalit faqat kodda.</p>
-  ${TCODE ? `<div class="tcode nt">${TCODE}</div><button class="secondary" data-act="tcopy" style="background:var(--bg2)">📋 Kodni nusxalash</button>
+  ${TCODE ? `<div class="tcode nt">${TCODE}</div><button class="secondary" data-act="tcopy" style="background:var(--input)">📋 Kodni nusxalash</button>
     <p class="hint" style="margin:6px 0 0">Yangi akkauntda ilovani oching va shu kodni kiriting (tanishuvning birinchi sahifasida yoki Sozlamalar → Ko'chirish). Kod 24 soat amal qiladi.</p>`
-  : `<button class="secondary" data-act="tmake" style="background:var(--bg2)">Ko'chirish kodini olish</button>`}
+  : `<button class="secondary" data-act="tmake" style="background:var(--input)">Ko'chirish kodini olish</button>`}
   <div class="lab" style="margin:12px 4px 4px">Boshqa akkauntdan olingan kod bilan tiklash:</div>
   <div class="trow"><input id="tIn" class="nt" maxlength="14" placeholder="XXXXX-XXXXXX" autocomplete="off"><button class="primary" data-act="trestore">Tiklash</button></div></section>`;
 
@@ -1753,7 +2090,7 @@ function sharedCard(g) {
     ${head}${btn}
     <details class="gtl" open><summary>${month}: kim berdi</summary>${rows}</details>
     <details class="gtl"><summary>Navbatlar jadvali</summary>${table}</details>
-    ${g.owner ? `<div class="gtools"><button class="secondary" data-act="sginvite" data-g="${g.id}" style="background:var(--bg2)">📨 Dugonalarni taklif qilish</button></div>` : ""}</section>`;
+    ${g.owner ? `<div class="gtools"><button class="secondary" data-act="sginvite" data-g="${g.id}" style="background:var(--input)">📨 Dugonalarni taklif qilish</button></div>` : ""}</section>`;
 }
 function renderGap() {
   let h = SHARED.map(sharedCard).join("");
@@ -2044,7 +2381,8 @@ function renderAdd() {
   const d = draft;
   const accPrev = [...$$("#accBox .chips")].map(r => r.scrollLeft);
   $("#add").dataset.kind = d.kind;
-  $("#editHead").hidden = $("#delEntry").hidden = !d.editId;
+  $("#addTitle").textContent = d.editId ? "Yozuvni tahrirlash" : "Yangi amal";
+  $("#delEntry").hidden = !d.editId;
   const lockCur = (d.kind === "o" && d.from) || (d.kind !== "o" && d.acc);
   $("#curBtn").textContent = d.cur === "USD" ? "$ dollar" : "so'm";
   $("#curBtn").disabled = !!lockCur;
@@ -2075,12 +2413,12 @@ function renderAdd() {
   const base = r.leaf ? d.path.slice(0, -1) : d.path;
   const sel = r.leaf ? d.path[d.path.length - 1] : null;
   let c = `<button data-crumb="0">Kategoriya</button>`;
-  base.forEach((p, i) => c += `<span>›</span><button data-crumb="${i + 1}">${esc(p)}</button>`);
+  base.forEach((p, i) => c += `<span>›</span><button data-crumb="${i + 1}">${esc(catLabel(p))}</button>`);
   $("#crumbs").innerHTML = c;
   const isDict = !Array.isArray(level);
   const items = isDict ? Object.keys(level) : level;
   $("#grid").innerHTML = items.length
-    ? items.map((it, i) => `<button class="cell${it === sel ? " on" : ""}" data-i="${i}"><span>${esc(it)}</span>${isDict ? "<i>›</i>" : ""}</button>`).join("")
+    ? items.map((it, i) => `<button class="cell${it === sel ? " on" : ""}" data-i="${i}">${!base.length && isDict ? icBox({ k: d.kind, c: it }, "s") : ""}<span>${esc(catLabel(it))}</span>${isDict ? `<i>${ic("chev", 16)}</i>` : ""}</button>`).join("")
     : `<p class="empty">Hali nom qo'shilmagan. Sozlamalar bo'limida qo'shing.</p>`;
   $("#grid")._items = items; $("#grid")._base = base;
   renderItem();
@@ -2467,6 +2805,85 @@ setInterval(() => {
   const list = QEX[cfg.preset] || QEX.asosiy; qexI = (qexI + 1) % list.length;
   q.placeholder = "Masalan: " + list[qexI];
 }, 3500);
+
+/* ================= BYUDJET ================= */
+let budEdit = false;
+function ringSvg(pct, cls) {
+  const r = 38, c = 2 * Math.PI * r, v = Math.min(100, Math.max(0, pct));
+  return `<svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--bal-in)" stroke-width="9"/><circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--${cls === "inc" ? "accent" : cls})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c * v / 100} ${c}" transform="rotate(-90 44 44)"/></svg>`;
+}
+function renderBudget() {
+  const P = isPremium();
+  let h = `<div class="ph"><h1>Byudjet</h1>${P && !budEdit ? `<button class="pill" data-act="budedit">${ic("edit", 16)}Limitlar</button>` : ""}</div>${monthNav()}`;
+  if (!P) { $("#budget").innerHTML = h + lockCard("Oylik limitlar", "Umumiy oylik limit va har bir kategoriya uchun limitlar Premium'da: ilova qancha qolganini va qachon oshib ketayotganingizni ko'rsatadi."); return; }
+  const cats = Object.keys(tree("x")).filter(c => c !== CAT.BIZ);
+  if (budEdit) {
+    h += `<section class="card"><h2>Umumiy oylik limit</h2><p class="hint" style="margin:-4px 0 6px">Bir oyda jami qancha sarflashni rejalashtirasiz. Bo'sh qolsa, kategoriya limitlari yig'indisi olinadi.</p>
+      <div class="bedit"><span>Jami</span><input id="limTotal" inputmode="numeric" placeholder="—" value="${+cfg.limitTotal > 0 ? fmt(cfg.limitTotal) : ""}"></div></section>
+      <section class="card"><h2>Kategoriyalar bo'yicha</h2><p class="hint" style="margin:-4px 0 6px">Bo'sh qolgan kategoriyada limit yo'q.</p>
+      ${cats.map(c => `<div class="bedit">${icBox({ k: "x", c }, "s")}<span>${esc(catLabel(c))}</span><input class="blimin" data-cat="${esc(c)}" inputmode="numeric" placeholder="—" value="${cfg.limits?.[c] ? fmt(cfg.limits[c]) : ""}"></div>`).join("")}</section>
+      <button class="primary" data-act="budsave">Saqlash</button><button class="danger" data-act="budcancel" style="color:var(--hint)">Bekor qilish</button>`;
+    $("#budget").innerHTML = h; return;
+  }
+  const E = monthEntries(), lim = limTotalOf(), sp = spentOf(E), days = monthLeftDays();
+  const spent = {}; E.forEach(e => { if (e.k === "x") spent[e.c] = (spent[e.c] || 0) + uzsOf(e); });
+  if (lim) {
+    const pct = sp / lim * 100, left = lim - sp, cls = pct >= 100 ? "over" : pct >= 80 ? "warn" : "inc";
+    h += `<section class="balcard budtop"><div class="ring">${ringSvg(pct, cls)}<b>${Math.round(pct)}%</b></div><div class="bx">
+      <span>${MONTHS[view.m - 1]} · umumiy limit ${fmt(lim)}</span>
+      <div>${left >= 0 ? `<b>${fmt(left)}</b> <span>so'm qoldi</span>` : `<b class="neg">${fmt(-left)}</b> <span>so'm oshib ketdi</span>`}</div>
+      <span>${fmt(sp)} so'm sarflandi${days && left > 0 ? ` · ${days} kun, kuniga <b class="inc">~${fmt(left / days)}</b>` : ""}</span></div></section>`;
+  }
+  const lims = Object.entries(cfg.limits || {}).filter(([c, v]) => v > 0 && cats.includes(c)).sort((a, b) => (spent[b[0]] || 0) / b[1] - (spent[a[0]] || 0) / a[1]);
+  if (lims.length) {
+    h += `<div class="sh">Kategoriyalar bo'yicha</div><section class="card" style="padding:2px 14px">${lims.map(([c, v]) => {
+      const s_ = spent[c] || 0, pct = s_ / v * 100, cls = pct >= 100 ? "over" : pct >= 80 ? "warn" : "inc";
+      const note = pct >= 100 ? `<small class="over">${fmt(s_ - v)} so'm oshib ketdi</small>` : pct >= 80 ? `<small class="warn">${Math.round(pct)}% · limitga yaqin</small>` : `<small>${Math.round(pct)}% · ${fmt(v - s_)} qoldi</small>`;
+      return `<div class="blim"><div class="bt">${icBox({ k: "x", c }, "s")}<span><b>${esc(catLabel(c))}</b>${note}</span><em>${fmt(s_)}<small>/ ${fmt(v)}</small></em></div><div class="track"><i class="${cls}" style="width:${Math.min(100, Math.max(2, pct))}%"></i></div></div>`;
+    }).join("")}</section>`;
+  }
+  const free = Object.entries(spent).filter(([c]) => c !== CAT.BIZ && !(cfg.limits?.[c] > 0)).sort((a, b) => b[1] - a[1]);
+  if (free.length && (lim || lims.length)) h += `<div class="sh">Limitsiz xarajatlar</div><section class="card" style="padding:2px 14px">${free.map(([c, v]) => `<div class="blim"><div class="bt">${icBox({ k: "x", c }, "s")}<span><b>${esc(catLabel(c))}</b></span><em>${fmt(v)}</em></div></div>`).join("")}</section>`;
+  if (!lim && !lims.length) h += `<section class="card" style="text-align:center"><p class="hint" style="margin:6px 0 12px">Hali limit qo'yilmagan. Oyiga qancha sarflashni rejalashtirsangiz, ilova qancha qolganini va kuniga qancha sarflash mumkinligini ko'rsatib boradi.</p><button class="primary" data-act="budedit">Limit qo'yish</button></section>`;
+  $("#budget").innerHTML = h;
+}
+async function saveBudget() {
+  const limits = {}; $$(".blimin[data-cat]").forEach(i => { const v = parseNum(i.value); if (v > 0) limits[i.dataset.cat] = v; });
+  cfg.limits = limits; cfg.limitTotal = parseNum($("#limTotal")?.value) || 0;
+  budEdit = false;
+  try { await saveCfgStore(); haptic("success"); toast("Saqlandi"); } catch (e) {}
+  render();
+}
+
+/* ================= QIDIRUV ================= */
+const SQ = { q: "", k: "" };
+function renderSearch() {
+  if (!$("#sq")) {
+    $("#search").innerHTML = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><label class="sbox">${ic("search", 18)}<input id="sq" type="search" placeholder="Izoh, kategoriya, hisob yoki summa" autocomplete="off" enterkeyhint="search"></label></div>
+      <div class="chips" id="skinds"></div><div id="sres"></div>`;
+    $("#sq").addEventListener("input", ev => { SQ.q = ev.target.value; searchResults(); });
+  }
+  $("#sq").value = SQ.q;
+  searchResults();
+  if (!SQ.q) setTimeout(() => $("#sq") && $("#sq").focus(), 60);
+}
+function searchResults() {
+  $("#skinds").innerHTML = [["", "Hammasi"], ["x", "Xarajat"], ["t", "Tushum"], ["o", "O'tkazma"]].map(([k, l]) => `<button class="chip${SQ.k === k ? " on" : ""}" data-act="sk" data-v="${k}">${l}</button>`).join("");
+  const toks = SQ.q.toLowerCase().replace(/[\s ]+/g, " ").trim().split(" ").filter(Boolean);
+  if (!toks.length) { $("#sres").innerHTML = `<p class="empty">Masalan: «bozor», «Uzcard», «elektr» yoki «150000».</p>`; return; }
+  const hay = e => [e.n, e.s, e.b, catLabel(e.c), e.item, e.p, accName(e.acc), e.to ? accName(e.to) : "", String(e.a), fmt(e.a).replace(/\s/g, "")].join(" ").toLowerCase();
+  const L = allEntries().filter(e => (!SQ.k || e.k === SQ.k) && toks.every(t => hay(e).includes(t.replace(/\s/g, "")))).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+  if (!L.length) { $("#sres").innerHTML = `<p class="empty">Hech narsa topilmadi.</p>`; return; }
+  const ex = L.filter(e => e.k === "x"), tot = ex.reduce((s_, e) => s_ + uzsOf(e), 0), ti = L.filter(e => e.k === "t").reduce((s_, e) => s_ + uzsOf(e), 0);
+  let h = `<div class="stot"><div>Topildi<b>${L.length} ta</b></div><div>${ex.length ? "Xarajat" : "Tushum"}<b>${fmt(ex.length ? tot : ti)}</b></div><div>O'rtacha<b>${fmt((ex.length ? tot : ti) / Math.max(1, ex.length || L.filter(e => e.k === "t").length))}</b></div></div><section class="card list">`;
+  let last = "";
+  for (const e of L.slice(0, 300)) {
+    const mk = e.d.slice(0, 7);
+    if (mk !== last) { last = mk; h += `<h3><span>${MONTHS[+mk.slice(5) - 1]} ${mk.slice(0, 4)}</span></h3>`; }
+    h += rowHtml(e, "data-sedit");
+  }
+  $("#sres").innerHTML = h + `</section>` + (L.length > 300 ? `<p class="hint">Birinchi 300 tasi ko'rsatildi. So'rovni aniqroq yozing.</p>` : "");
+}
 /* ================= HODISALAR ================= */
 document.addEventListener("click", ev => {
   const t = ev.target.closest("button"); if (!t) return;
@@ -2482,6 +2899,18 @@ document.addEventListener("click", ev => {
     view = { y, m }; return render();
   }
   if (a && a.startsWith("add-")) return openAdd(a.slice(4));
+  if (a === "goback") return goBack();
+  if (a === "opensettings") return show("settings");
+  if (a === "opensearch") return show("search");
+  if (a === "openinbox") { const ib = $("#inboxBox section"); if (ib) ib.scrollIntoView({ behavior: "smooth", block: "start" }); else toast("Botdan yangi yozuv yo'q. Botga «non 12000 naqd» kabi yozsangiz, shu yerda chiqadi."); return; }
+  if (a === "hidebal") { cfg.hideBal = !cfg.hideBal; document.body.classList.toggle("hidebal", cfg.hideBal); saveCfgStore().catch(() => {}); return; }
+  if (a === "qa4") return t.dataset.v === "gap" ? show("gap") : show("accounts");
+  if (a === "theme") { cfg.theme = t.dataset.v === "avto" ? "" : t.dataset.v; applyMode(themeMode(cfg.theme)); saveCfgStore().catch(() => {}); haptic("select"); return renderSettings(); }
+  if (a === "budedit") { budEdit = true; return renderBudget(); }
+  if (a === "budcancel") { budEdit = false; return renderBudget(); }
+  if (a === "budsave") return saveBudget();
+  if (a === "sk") { SQ.k = t.dataset.v; return searchResults(); }
+  if (t.dataset.sedit) { const e = allEntries().find(x => x.id === t.dataset.sedit); if (e) { view = { y: +e.d.slice(0, 4), m: +e.d.slice(5, 7) }; openEdit(e.id); } return; }
   if (screen === "add") {
     if (t.dataset.kind) {
       d.kind = t.dataset.kind; d.path = [];
@@ -2630,7 +3059,7 @@ $("#onb").addEventListener("touchend", ev => {
   haptic("select"); renderOnb();
 }, { passive: true });
 $("#quick").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); applyQuick(); } });
-if (ver("6.1")) tg.BackButton.onClick(() => show(screen === "prem" ? "settings" : "home"));
+if (ver("6.1")) tg.BackButton.onClick(() => goBack());
 try { if (ver("8.0")) tg.onEvent("activated", async () => { sync(); await Promise.all([loadPlan(), loadShared(), loadInbox()]); applyTheme(); if (!(screen === "settings" && settingsDirty) && screen !== "add") render(); }); } catch (e) {}
 // Boshqa qurilmadagi o'zgarishlar: ilova ochiq turganda har 90 soniyada va qayta ko'ringanda tekshiriladi
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
