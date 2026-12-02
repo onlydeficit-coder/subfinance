@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Hisob-kitob</title>
+<title>SubFinance</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
@@ -55,7 +55,8 @@ h2{font-size:15px;font-weight:600;margin:0 0 10px}
 .big.exp{background:var(--exp)} .big.inc{background:var(--inc)} .big.tr{background:var(--tr);flex:.7}
 
 .list{padding:6px 0}
-.list h3{font-size:13px;font-weight:500;color:var(--hint);margin:12px 16px 4px}
+.list h3{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:500;color:var(--hint);margin:12px 16px 4px}
+.list h3 .dsum{font-variant-numeric:tabular-nums}
 .row{display:flex;width:100%;align-items:center;gap:10px;padding:9px 16px;text-align:left}
 .row:active{background:var(--bg2)}
 .row .t{flex:1;min-width:0}
@@ -122,7 +123,7 @@ td:first-child,th:first-child{text-align:left;padding-left:0;white-space:normal}
 .acc .top b{font-weight:600;white-space:nowrap}
 .acc .top b.neg{color:var(--exp)}
 .acc small{color:var(--hint);font-size:12.5px;display:block}
-.debtor{border-top:1px solid var(--line);padding:9px 0}
+.debtor{border-top:1px solid var(--line);padding:9px 16px}
 .debtor summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
 .debtor summary::-webkit-details-marker{display:none}
 .debtor summary b{white-space:nowrap;font-weight:600}
@@ -138,8 +139,12 @@ td:first-child,th:first-child{text-align:left;padding-left:0;white-space:normal}
 .irow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
 .irow input{flex:1;border:0;background:transparent;padding:11px 0;outline:none}
 .irow button,.arow button{width:36px;height:36px;color:var(--hint);font-size:15px}
-.arow{display:grid;grid-template-columns:.8fr 1fr 1.3fr 36px;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
-.arow .an{grid-column:1/-1}
+.arow{display:grid;grid-template-columns:1fr 36px;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.arow .an{font-weight:600}
+.arow .af{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.arow .af label{display:flex;flex-direction:column;gap:3px;min-width:0}
+.arow .af label.wide{grid-column:1/-1}
+.arow .af small{font-size:11.5px;color:var(--hint);padding-left:4px}
 .arow input,.arow select,.rate input,textarea{border:0;border-radius:9px;background:var(--bg2);padding:9px 10px;outline:none;min-width:0;width:100%}
 .rate{display:flex;align-items:center;gap:10px}
 .rate span{white-space:nowrap}
@@ -155,8 +160,6 @@ textarea{min-height:110px;resize:vertical;font-size:13px;margin-bottom:8px}
 .due.late{border-left-color:var(--exp)}
 .due small{display:block;color:var(--hint);font-size:12.5px}
 .due button{background:var(--accent);color:var(--accent-text);border-radius:10px;padding:8px 14px;font-weight:600;white-space:nowrap}
-.arow .ext{grid-column:1/-1;display:grid;grid-template-columns:1fr .5fr 1fr;gap:6px}
-.arow .ext input[type=month]{grid-column:1/-1}
 .sec{font-size:13px;color:var(--hint);margin:10px 16px 2px}
 .pl .kv{padding:4px 0;font-size:14.5px}
 .pl .kv.sub{font-size:13.5px;padding:2px 0}
@@ -337,8 +340,20 @@ button:active{transform:scale(.98)}
 .trow{display:flex;gap:8px;margin-top:8px}
 .trow input{flex:1;min-width:0;border:0;border-radius:10px;background:var(--bg2);padding:10px 12px;outline:none;text-transform:uppercase;letter-spacing:1px}
 .trow button{width:auto;padding:0 16px;margin:0}
+/* tahrirlash, saqlash paneli, qo'shish ekrani */
+.edhead{font-weight:700;font-size:16px;margin:2px 4px 10px}
+#add #save{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+#add #save:disabled{opacity:1;background:var(--bg);color:var(--hint);box-shadow:0 6px 20px rgba(0,0,0,.10)}
+#accBox .chips{flex-wrap:wrap;overflow:visible}
+#settings{padding-bottom:60px}
+.dirty #toast{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.savebar{position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--text);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.22);font-size:14px;font-weight:500}
+.savebar button{background:var(--accent);color:var(--accent-text);border-radius:10px;padding:9px 18px;font-weight:700}
+.big.exp{background:#d4433b} .big.inc{background:#1c9a55} .big.tr{background:#6a6fd1}
 #toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:rgba(20,20,24,.9);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+body.netoff{padding-top:30px}
+#net{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:rgba(20,20,24,.88);color:#fff;padding:5px 12px;border-radius:14px;font-size:12px;z-index:9;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #loading{text-align:center;color:var(--hint);padding:60px 20px}
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
 </style>
@@ -387,6 +402,7 @@ button:active{transform:scale(.98)}
   <main id="settings" hidden></main>
 
   <main id="add" hidden>
+    <div class="edhead" id="editHead" hidden>✏️ Yozuvni tahrirlash</div>
     <div class="seg">
       <button data-kind="x">Xarajat</button>
       <button data-kind="t">Tushum</button>
@@ -413,6 +429,7 @@ button:active{transform:scale(.98)}
       <input id="date" type="date" aria-label="Sana">
     </div>
     <button id="save" class="primary" disabled>Saqlash</button>
+    <button id="delEntry" class="danger" hidden>🗑 Yozuvni o'chirish</button>
   </main>
 </div>
 
@@ -425,6 +442,7 @@ button:active{transform:scale(.98)}
   <button data-tab="settings"><i>⚙️</i>Sozlama</button>
 </nav>
 <div id="toast" role="status"></div>
+<div id="net" role="status" hidden></div>
 
 <script>
 const LOGO = document.querySelector("#loading img").src;
@@ -465,6 +483,9 @@ function ask(msg) {
 }
 
 /* ================= SAQLASH ================= */
+// Asosiy nusxa serverda (Cloudflare D1). Qurilmada esa kesh va hali yuborilmagan o'zgarishlar navbati turadi:
+// ilova internetsiz ham ochiladi va yozadi, internet qaytganda o'zi yuboradi.
+// Telegram bulutidagi (CloudStorage) eski ma'lumot faqat birinchi ochilishda serverga ko'chirish uchun o'qiladi va zaxira bo'lib qoladi.
 const store = (() => {
   const cloud = ver("6.9") && tg.CloudStorage;
   const mem = {};
@@ -484,7 +505,7 @@ const store = (() => {
       return out;
     },
     async set(k, v) { if (cloud) return call(tg.CloudStorage.setItem, k, v); lsSet(k, v); },
-    async del(keys) { if (!keys.length) return; if (cloud) return call(tg.CloudStorage.removeItems, keys); keys.forEach(lsDel); }
+    async del(keys) { for (let i = 0; i < keys.length; i += 20) { const part = keys.slice(i, i + 20); if (cloud) await call(tg.CloudStorage.removeItems, part); else part.forEach(lsDel); } }
   };
 })();
 
@@ -492,44 +513,280 @@ const DEF_ACCOUNTS = [
   { id: "naqd", name: "Naqd so'm", cur: "UZS", type: "cash", open: 0 },
   { id: "karta", name: "Karta", cur: "UZS", type: "card", open: 0 }
 ];
-let cfg = { family: [], cars: [], biz: [], accounts: DEF_ACCOUNTS, rate: 12500, lastAcc: "" };
-let idx = {}, DB = {};
+const CFG0 = () => ({ family: [], cars: [], biz: [], accounts: DEF_ACCOUNTS.map(a => ({ ...a })), rate: 12500, lastAcc: "" });
+let cfg = CFG0();
+let DB = {};
 const broken = new Set();
 let queue = Promise.resolve();
 const enqueue = fn => (queue = queue.catch(() => {}).then(fn));
-const saveCfgStore = () => enqueue(() => store.set("cfg", JSON.stringify(cfg)));
 
-function splitSafe(s, n) {
-  const out = []; let i = 0;
-  while (i < s.length) {
-    let j = Math.min(i + n, s.length);
-    if (j < s.length) { const c = s.charCodeAt(j - 1); if (c >= 0xD800 && c <= 0xDBFF) j--; }
-    out.push(s.slice(i, j)); i = j;
+/* --- qurilmadagi kesh (har bir Telegram akkaunt uchun alohida) --- */
+const ME = String((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || "local");
+const LK = k => `sf2_${ME}_${k}`;
+const lget = k => { try { return localStorage.getItem(LK(k)); } catch (e) { return null; } };
+const lset = (k, v) => { try { localStorage.setItem(LK(k), v); return true; } catch (e) { return false; } };
+const ldel = k => { try { localStorage.removeItem(LK(k)); } catch (e) {} };
+const ljson = k => { try { return JSON.parse(lget(k) || "null"); } catch (e) { return null; } };
+
+let SYNC = { cur: { u: 0, i: "" }, cfgUpd: 0, at: 0 };   // server bilan kelishilgan nuqta
+let OUT = { ops: {}, cfg: false };                         // serverga hali yetib bormagan o'zgarishlar
+const SNAP = new Map();                                     // id → oxirgi saqlangan holat (JSON): nima o'zgarganini topish uchun
+let NET = { fails: 0, busy: false };
+
+const mkOfD = d => d.slice(0, 7).replace("-", "_");
+const putEntry = (db, e) => (db[mkOfD(e.d)] = db[mkOfD(e.d)] || []).push(e);
+function normEntry(e, mk) {
+  if (!e || typeof e !== "object") return null;
+  if (typeof e.d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(e.d)) { if (!mk) return null; e.d = mk.replace("_", "-") + "-01"; }
+  if (typeof e.id !== "string" || !/^[\w-]{1,40}$/.test(e.id)) e.id = uid();
+  return fixLegacy(e);
+}
+// Eski ma'lumotni tartibga keltiradi: id yo'q yoki takror bo'lsa yangisini beradi, yozuvni sanasiga mos oyga qo'yadi.
+function normalizeAll() {
+  const seen = new Set(), nd = {};
+  for (const mk of Object.keys(DB)) for (const raw of DB[mk] || []) {
+    const e = normEntry(raw, mk); if (!e) continue;
+    while (seen.has(e.id)) e.id = uid() + Math.random().toString(36).slice(2, 4);
+    seen.add(e.id); putEntry(nd, e);
   }
+  DB = nd;
+}
+function rebuildSnap() { SNAP.clear(); for (const mk in DB) for (const e of DB[mk]) SNAP.set(e.id, JSON.stringify(e)); }
+function saveCache() {
+  // tartib muhim: avval navbat, keyin ma'lumot. Ma'lumot sig'masa, kesh o'chiriladi va keyingi safar serverdan to'liq olinadi.
+  lset("out", JSON.stringify(OUT));
+  if (!lset("db", JSON.stringify({ v: 1, cfg, DB })) || !lset("sync", JSON.stringify(SYNC))) { ldel("db"); ldel("sync"); }
+  netUi();
+}
+function readCache() {
+  const db = ljson("db");
+  if (!db || db.v !== 1 || !db.DB) return null;
+  return { db, sync: ljson("sync"), out: ljson("out") };
+}
+const pendingCount = () => Object.keys(OUT.ops).length + (OUT.cfg ? 1 : 0);
+
+// Xotiradagi holatni oxirgi saqlangani bilan solishtirib, faqat o'zgargan yozuvlarni navbatga qo'yadi.
+// Yozuv boshqa oyga ko'chsa ham to'g'ri ishlaydi: o'chirish faqat yozuv hech bir oyda qolmaganda yuboriladi.
+function persist() {
+  const all = new Map();
+  for (const mk in DB) for (const e of DB[mk]) all.set(e.id, e);
+  for (const [id, e] of all) { const s = JSON.stringify(e); if (SNAP.get(id) !== s) { SNAP.set(id, s); OUT.ops[id] = { d: e.d, data: s }; } }
+  for (const id of [...SNAP.keys()]) if (!all.has(id)) { SNAP.delete(id); OUT.ops[id] = { del: 1 }; }
+  saveCache(); syncSoon(); pingSoon();
+}
+async function saveMonth() { persist(); }
+const saveCfgStore = () => enqueue(async () => { OUT.cfg = true; saveCache(); syncSoon(); });
+
+/* --- server bilan almashish --- */
+function applyRows(rows) {
+  let changed = false;
+  const loc = new Map(); for (const mk in DB) for (const e of DB[mk]) loc.set(e.id, mk);
+  for (const row of rows) {
+    if (OUT.ops[row.id]) continue;                      // bu qurilmadagi o'zgarish hali yuborilmagan: u ustun
+    let e = null;
+    if (!row.del) { try { e = normEntry(JSON.parse(row.data)); } catch (_) { continue; } if (!e) continue; }
+    const s = e ? JSON.stringify(e) : undefined;
+    if (SNAP.get(row.id) === s) continue;               // o'zgarish yo'q (masalan, o'zimiz yuborganimiz qaytdi)
+    const om = loc.get(row.id);
+    if (om) DB[om] = DB[om].filter(x => x.id !== row.id);
+    if (e) { putEntry(DB, e); loc.set(e.id, mkOfD(e.d)); SNAP.set(e.id, s); } else { SNAP.delete(row.id); loc.delete(row.id); }
+    changed = true;
+  }
+  return changed;
+}
+function applyCfg(c) {
+  if (!c || OUT.cfg) return false;
+  try { cfg = Object.assign(CFG0(), JSON.parse(c.data)); SYNC.cfgUpd = c.upd; return true; } catch (e) { return false; }
+}
+// Bitta so'rov: navbatdagi o'zgarishlarni yuborish + boshqa qurilmalardagi yangiliklarni olish
+async function syncOnce() {
+  const ids = Object.keys(OUT.ops).slice(0, 400), sent = ids.map(id => OUT.ops[id]);
+  const all = ids.length === Object.keys(OUT.ops).length;
+  const cfgSent = OUT.cfg && all ? JSON.stringify(cfg) : null;    // sozlama eng oxirgi bo'lak bilan ketadi
+  const r = await api("/api/sync", { cur: SYNC.cur, cfgUpd: SYNC.cfgUpd, ops: ids.map((id, i) => ({ id, ...sent[i] })), cfg: cfgSent ? { data: cfgSent } : undefined });
+  ids.forEach((id, i) => { if (OUT.ops[id] === sent[i]) delete OUT.ops[id]; });
+  if (cfgSent !== null && JSON.stringify(cfg) === cfgSent) OUT.cfg = false;
+  let changed = applyRows(r.entries || []);
+  if (r.cfg) changed = applyCfg(r.cfg) || changed;
+  if (cfgSent !== null || !r.cfg) SYNC.cfgUpd = Math.max(SYNC.cfgUpd, r.cfgUpd || 0);
+  SYNC.cur = r.cur; SYNC.at = Date.now();
+  return { changed, more: !!r.more || pendingCount() > 0, fresh: !!r.fresh };
+}
+// Serverdagi hamma narsani boshidan olish (birinchi ochilish yoki uzoq tanaffusdan keyin)
+async function fetchAll() {
+  let cur = { u: 0, i: "" }, cfgUpd = 0, cfgRow = null, fresh = false;
+  const rows = new Map();
+  for (let i = 0; i < 2000; i++) {
+    const r = await api("/api/sync", { cur, cfgUpd, ops: [] });
+    for (const x of r.entries || []) rows.set(x.id, x);
+    if (r.cfg) cfgRow = r.cfg;
+    cfgUpd = r.cfgUpd || 0; fresh = !!r.fresh; cur = r.cur;
+    if (!r.more) break;
+  }
+  return { rows, cfgRow, cfgUpd, fresh, cur };
+}
+function installAll(res) {
+  const nd = {};
+  for (const x of res.rows.values()) {
+    if (x.del || OUT.ops[x.id]) continue;
+    try { const e = normEntry(JSON.parse(x.data)); if (e) putEntry(nd, e); } catch (_) {}
+  }
+  for (const op of Object.values(OUT.ops)) if (!op.del) { try { const e = normEntry(JSON.parse(op.data)); if (e) putEntry(nd, e); } catch (_) {} }
+  DB = nd;
+  if (res.cfgRow && !OUT.cfg) { try { cfg = Object.assign(CFG0(), JSON.parse(res.cfgRow.data)); } catch (_) {} }
+  SYNC = { cur: res.cur, cfgUpd: res.cfgUpd, at: Date.now() };
+  rebuildSnap();
+}
+let syncP = null, syncAgain = false, syncT = null;
+function syncSoon(ms = 500) { if (!inTg) return; clearTimeout(syncT); syncT = setTimeout(() => sync(), ms); }
+function sync(opt = {}) {
+  if (!inTg) return Promise.resolve();
+  if (syncP) { syncAgain = true; return syncP; }
+  clearTimeout(syncT);
+  syncP = (async () => {
+    let changed = false;
+    NET.busy = true; netUi();
+    try {
+      if (opt.full) { installAll(await fetchAll()); changed = true; }
+      for (let i = 0; i < 100; i++) {
+        syncAgain = false;
+        const r = await syncOnce();
+        changed = r.changed || changed;
+        if (!r.more && !syncAgain) break;
+      }
+      NET.fails = 0;
+    } catch (e) {
+      NET.fails++;
+      syncT = setTimeout(() => sync(opt), Math.min(60000, 2000 * 2 ** Math.min(NET.fails, 5)));
+    } finally {
+      NET.busy = false; syncP = null; saveCache();
+      if (changed) afterRemoteChange();
+    }
+  })();
+  return syncP;
+}
+function afterRemoteChange() {
+  pingSoon();
+  if ($("#loading") || typeof screen === "undefined" || !screen) return;
+  applyTheme();
+  if (screen === "add" || screen === "onb" || (screen === "settings" && settingsDirty)) return;
+  render();
+}
+function netUi() {
+  const n = pendingCount(), el = $("#net");
+  if (el) { const off = !!(n && NET.fails); el.hidden = !off; document.body.classList.toggle("netoff", off); el.textContent = `☁️ Internet yo'q · ${n} ta o'zgarish keyin yuboriladi`; }
+  const si = $("#syncInfo"); if (si) si.innerHTML = syncText();
+}
+function syncText() {
+  if (!inTg) return "Sinov rejimi: ma'lumotlar faqat shu brauzerda saqlanmoqda. Telegram ichida ochilganda serverga saqlanadi.";
+  const n = pendingCount(), t = SYNC.at ? new Date(SYNC.at) : null;
+  const st = n ? `⏳ ${n} ta o'zgarish serverga yuborilishini kutmoqda` : t ? `✅ Hammasi serverda saqlangan · ${pad(t.getHours())}:${pad(t.getMinutes())}` : "";
+  return `Ma'lumotlar SubFinance serverida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi. Internet bo'lmasa ham yozaverasiz, keyin o'zi yuboriladi.${st ? "<br>" + st : ""}`;
+}
+
+/* --- eski joy: Telegram bulutidagi ma'lumot (faqat o'qiladi) --- */
+async function legacyRead() {
+  const base = await store.get(["cfg", "idx"]);
+  const out = { cfg: null, DB: {}, idxRaw: base.idx || "", broken: [], has: false };
+  if (base.cfg) try { out.cfg = JSON.parse(base.cfg); } catch (e) {}
+  let ix = {}; if (base.idx) try { ix = JSON.parse(base.idx) || {}; } catch (e) {}
+  const keys = []; for (const [mk, n] of Object.entries(ix)) for (let i = 0; i < n; i++) keys.push(`m${mk}_${i}`);
+  const vals = keys.length ? await store.get(keys) : {};
+  for (const [mk, n] of Object.entries(ix)) {
+    let s = ""; for (let i = 0; i < n; i++) s += vals[`m${mk}_${i}`] || "";
+    try { const arr = JSON.parse(s); if (Array.isArray(arr)) out.DB[mk] = arr; else out.broken.push(mk); } catch (e) { out.broken.push(mk); }
+  }
+  out.has = !!(out.cfg || Object.keys(out.DB).length || out.broken.length);
   return out;
 }
+const legacyKeys = idxRaw => { const k = ["cfg", "idx", "sf_moved"]; try { for (const [mk, n] of Object.entries(JSON.parse(idxRaw || "{}") || {})) for (let i = 0; i < n; i++) k.push(`m${mk}_${i}`); } catch (e) {} return k; };
+// Birinchi ochilish: Telegram bulutidagi ma'lumotni serverga ko'chiradi. Eski nusxa o'chirilmaydi (zaxira).
+async function migrateFromCloud() {
+  const L = await legacyRead();               // o'qib bo'lmasa xato chiqadi: bo'sh holda davom etmaymiz, aks holda ma'lumot «yo'qolgandek» ko'rinadi
+  if (!L.has) return;
+  const sp = $("#loading span"); if (sp) sp.textContent = "Ma'lumotlaringiz serverga ko'chirilmoqda…";
+  try { await store.set("sf_moved", JSON.stringify({ at: Date.now(), idx: L.idxRaw })); } catch (e) {}
+  cfg = Object.assign(CFG0(), L.cfg || {}); DB = L.DB;
+  normalizeAll();
+  SNAP.clear(); OUT.cfg = true;              // sozlama oxirgi bo'lak bilan ketadi: shundan keyin server «ko'chirildi» deb biladi
+  persist();
+  await sync();
+  if (L.broken.length) toast(`${L.broken.length} oy ma'lumotini o'qib bo'lmadi. U Telegram bulutida saqlanib qoldi.`);
+}
+// Ko'chirishdan keyin eski versiya (keshda qolgan) Telegram bulutiga yozib qo'ygan bo'lsa, yangi yozuvlarni qo'shib oladi.
+async function legacyCheck() {
+  if (!inTg || store.mode !== "cloud") return;
+  try {
+    const v = await store.get(["idx", "sf_moved"]);
+    let m = null; try { m = JSON.parse(v.sf_moved || "null"); } catch (e) {}
+    if (!m || !m.at || Date.now() - m.at > 30 * 86400000) return;
+    if ((v.idx || "") === (m.idx || "")) return;
+    const L = await legacyRead(), have = new Set();
+    for (const mk in DB) DB[mk].forEach(e => have.add(e.id));
+    let added = 0;
+    for (const mk in L.DB) for (const raw of L.DB[mk]) {
+      if (!raw || typeof raw.id !== "string" || have.has(raw.id)) continue;
+      if (!(parseInt(raw.id.slice(0, -4), 36) > m.at)) continue;   // ko'chirishdan oldingi yozuv: bu yerda ataylab o'chirilgan
+      const e = normEntry(raw, mk); if (!e) continue;
+      putEntry(DB, e); have.add(e.id); added++;
+    }
+    await store.set("sf_moved", JSON.stringify({ at: m.at, idx: L.idxRaw }));
+    if (added) { persist(); afterRemoteChange(); toast(`Eski versiyadan ${added} ta yozuv qo'shildi`); }
+  } catch (e) {}
+}
+
 async function load() {
-  const base = await store.get(["cfg", "idx"]);
-  if (base.cfg) try { cfg = Object.assign({}, cfg, JSON.parse(base.cfg)); } catch (e) {}
-  if (base.idx) try { idx = JSON.parse(base.idx); } catch (e) {}
-  const keys = [];
-  for (const [mk, n] of Object.entries(idx)) for (let i = 0; i < n; i++) keys.push(`m${mk}_${i}`);
-  const vals = await store.get(keys);
-  for (const [mk, n] of Object.entries(idx)) {
-    let s = ""; for (let i = 0; i < n; i++) s += vals[`m${mk}_${i}`] || "";
-    try { DB[mk] = JSON.parse(s).map(fixLegacy); } catch (e) { DB[mk] = []; broken.add(mk); }
+  const c = readCache();
+  if (c) {                                     // shu qurilmada kesh bor: darhol ochiladi, server bilan orqada kelishadi
+    cfg = Object.assign(CFG0(), c.db.cfg || {}); DB = c.db.DB || {};
+    if (c.sync && c.sync.cur) SYNC = c.sync;
+    if (c.out && c.out.ops) OUT = c.out;
+    rebuildSnap();
+    if (inTg) { sync({ full: Date.now() - (SYNC.at || 0) > 80 * 86400000 }); setTimeout(legacyCheck, 4000); }
+    return;
   }
+  if (!inTg) {                                 // brauzerda sinov: eski mahalliy ma'lumot bo'lsa olinadi
+    const L = await legacyRead();
+    if (L.cfg) cfg = Object.assign(CFG0(), L.cfg);
+    DB = L.DB; normalizeAll(); rebuildSnap(); saveCache();
+    return;
+  }
+  const o = ljson("out"); if (o && o.ops) OUT = { ops: o.ops, cfg: false };
+  const res = await fetchAll();                // internet bo'lmasa xato chiqadi va «qayta oching» yozuvi ko'rinadi
+  installAll(res);
+  if (res.fresh) await migrateFromCloud();
+  else { setTimeout(legacyCheck, 4000); if (pendingCount()) sync(); }
+  saveCache();
 }
-async function saveMonth(mk) {
-  const arr = DB[mk] || [];
-  const parts = arr.length ? splitSafe(JSON.stringify(arr), 3500) : [];
-  await Promise.all(parts.map((p, i) => store.set(`m${mk}_${i}`, p)));
-  const old = idx[mk] || 0;
-  if (parts.length) idx[mk] = parts.length; else delete idx[mk];
-  await store.set("idx", JSON.stringify(idx));
-  const extra = []; for (let i = parts.length; i < old; i++) extra.push(`m${mk}_${i}`);
-  await store.del(extra);
+
+/* ---------- Kunlik holatni serverga yuborish (aqlli eslatma uchun) ---------- */
+// Eslatma matni uchun bugungi va oylik jamlanma raqamlar (bugun nechta yozuv, jami tushum/xarajat, seriya).
+let pingT = null, pingLast = "";
+const dayShift = (s, k) => { const d = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function dayStats() {
+  const now = new Date(), today = todayStr(), y = now.getFullYear(), m = now.getMonth() + 1;
+  const pm = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 };
+  const mon = (yy, mm) => { const E = DB[mkOf(yy, mm)] || [], t = totals(E); return { ym: `${yy}-${pad(mm)}`, inc: Math.round(t.inc), exp: Math.round(t.exp), pay: Math.round(debtPayUzs(E)) }; };
+  const TE = (DB[mkOf(y, m)] || []).filter(e => e.d === today), tt = totals(TE);
+  const days = new Set(allEntries().map(e => e.d).filter(d => d && d <= today));
+  let last = ""; days.forEach(d => { if (d > last) last = d; });
+  let streak = 0, d = days.has(today) ? today : dayShift(today, -1);
+  while (days.has(d) && streak < 3650) { streak++; d = dayShift(d, -1); }
+  return { day: today, n: TE.length, inc: Math.round(tt.inc), exp: Math.round(tt.exp), streak, last, cur: mon(y, m), prev: mon(pm.y, pm.m) };
 }
+function pingNow() {
+  clearTimeout(pingT); pingT = null;
+  if (!inTg) return;
+  syncRemindDays();
+  let body; try { body = JSON.stringify(dayStats()); } catch (e) { return; }
+  if (body === pingLast) return;
+  pingLast = body;
+  fetch(API_BASE + "/api/ping", { method: "POST", keepalive: true, headers: { Authorization: "tma " + tg.initData, "Content-Type": "application/json" }, body })
+    .then(r => { if (!r.ok) pingLast = ""; }).catch(() => { pingLast = ""; });
+}
+function pingSoon(ms = 800) { if (!inTg) return; clearTimeout(pingT); pingT = setTimeout(pingNow, ms); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && pingT) pingNow(); });
+window.addEventListener("pagehide", () => { if (pingT) pingNow(); });
 
 const applyTheme = () => {
   document.documentElement.dataset.preset = cfg.preset || "asosiy";
@@ -766,14 +1023,17 @@ function renderHome() {
   $("#dueBox").innerHTML = (isPremium() ? dueList() : []).map(d => `<div class="due${d.late ? " late" : ""}"><span><b>${esc(d.a.name)}: ${money(d.left, d.a.cur)}</b><small>${d.late ? "Muddati o'tgan" : "To'lov sanasi"}: ${d.date}</small></span><button data-act="pay" data-id="${esc(d.a.id)}">To'lash</button></div>`).join("");
   if (!E.length) { $("#list").innerHTML = `<p class="empty">Bu oyda hali yozuv yo'q. Yuqoridagi tugmalar bilan birinchisini qo'shing.</p>`; return; }
   let h = "", last = "";
+  const dayExp = {};
+  E.forEach(e => { if (e.k === "x" && e.c !== CAT.BIZ) dayExp[e.d] = (dayExp[e.d] || 0) + uzsOf(e); });
   for (const e of E) {
-    if (e.d !== last) { last = e.d; h += `<h3>${+e.d.slice(8)}-${MONTHS[+e.d.slice(5, 7) - 1].toLowerCase()}</h3>`; }
+    if (e.d !== last) { last = e.d; h += `<h3><span>${+e.d.slice(8)}-${MONTHS[+e.d.slice(5, 7) - 1].toLowerCase()}</span>${dayExp[e.d] ? `<span class="dsum">−${fmt(dayExp[e.d])}</span>` : ""}</h3>`; }
     const cls = e.k === "t" ? "inc" : e.k === "x" ? "exp" : "tr";
     const sign = e.k === "t" ? "+" : e.k === "x" ? "−" : "";
     const sub = e.k === "o" ? "O'tkazma" : e.c + (e.item ? ", " + e.b : "") + (e.acc ? ", " + accName(e.acc) : "");
     const emo = e.k === "o" ? "⇄" : ((e.c || "").match(/^\p{Extended_Pictographic}(?:\u200d\p{Extended_Pictographic}|\ufe0f)*/u) || ["•"])[0];
-    h += `<button class="row" data-del="${e.id}"><span class="ic" style="background:${e.k === "t" ? "rgba(28,154,85,.13)" : e.k === "o" ? "rgba(106,111,209,.14)" : "rgba(212,67,59,.10)"}">${emo}</span><span class="t"><b>${esc(entryTitle(e))}</b><small>${esc(sub)}${e.n ? ` — <span class="nt">${esc(e.n)}</span>` : ""}</small></span><span class="sum ${cls}">${sign}${money(e.a, e.cur)}</span></button>`;
+    h += `<button class="row" data-edit="${e.id}"><span class="ic" style="background:${e.k === "t" ? "rgba(28,154,85,.13)" : e.k === "o" ? "rgba(106,111,209,.14)" : "rgba(212,67,59,.10)"}">${emo}</span><span class="t"><b>${esc(entryTitle(e))}</b><small>${esc(sub)}${e.n ? ` — <span class="nt">${esc(e.n)}</span>` : ""}</small></span><span class="sum ${cls}">${sign}${money(e.a, e.cur)}</span></button>`;
   }
+  if (!cfg.editTip) h = `<p class="hint" style="margin:8px 16px 0">💡 Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.</p>` + h;
   $("#list").innerHTML = h;
 }
 
@@ -944,17 +1204,21 @@ const rowInput = v => `<div class="irow"><input value="${esc(v)}" maxlength="40"
 const TYPES = [["card", "Karta"], ["cash", "Naqd"], ["invest", "Invest"], ["asset", "Mulk"], ["recv", "Menga qarzdor"], ["gap", "Gap"], ["debt", "Qarz/nasiya"]];
 const accRow = a => {
   const debt = a.type === "debt", ov = debt ? -(+a.open || 0) : (+a.open || 0);
+  const num = v => +v ? cleanNum(String(v), true) : "";
+  const links = [...cfg.cars.map(c => ["car:" + c, "🚗 " + c, a.car === c]), ...cfg.biz.map(b => ["biz:" + b, "📦 " + b, a.biz === b])];
   return `<div class="arow" data-id="${esc(a.id)}">
-  <input class="an" value="${esc(a.name)}" maxlength="40" placeholder="Hisob nomi">
-  <select class="ac"><option value="UZS"${a.cur === "UZS" ? " selected" : ""}>so'm</option><option value="USD"${a.cur === "USD" ? " selected" : ""}>$</option></select>
-  <select class="at">${TYPES.map(([v, l]) => `<option value="${v}"${a.type === v ? " selected" : ""}>${l}</option>`).join("")}</select>
-  <input class="ao" inputmode="decimal" value="${ov || ""}" placeholder="${debt ? "Qarz qoldig'i" : "Boshl. qoldiq"}">
-  <button data-act="delrow" aria-label="O'chirish">✕</button>
-  <div class="ext"${debt ? "" : " hidden"}>
-    <input class="am" inputmode="decimal" value="${a.monthly || ""}" placeholder="Oylik to'lov">
-    <input class="ad" inputmode="numeric" value="${a.day || ""}" placeholder="Kuni">
-    ${cfg.cars.length || cfg.biz.length ? `<select class="acar"><option value="">Bog'lash (ixtiyoriy)</option>${[...cfg.cars.map(c => ["car:" + c, "🚗 " + c, a.car === c]), ...cfg.biz.map(b => ["biz:" + b, "📦 " + b, a.biz === b])].map(([v, l, on]) => `<option value="${esc(v)}"${on ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>` : `<input class="acar" type="hidden" value="">`}
-    <input class="as" type="month" value="${esc(a.start || "")}" aria-label="Birinchi oylik to'lov oyi" title="Birinchi oylik to'lov oyi">
+  <input class="an" value="${esc(a.name)}" maxlength="40" placeholder="Hisob nomi" aria-label="Hisob nomi">
+  <button data-act="delrow" aria-label="Hisobni o'chirish">✕</button>
+  <div class="af">
+    <label><small>Turi</small><select class="at">${TYPES.map(([v, l]) => `<option value="${v}"${a.type === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+    <label><small>Valyuta</small><select class="ac"><option value="UZS"${a.cur === "UZS" ? " selected" : ""}>so'm</option><option value="USD"${a.cur === "USD" ? " selected" : ""}>$ dollar</option></select></label>
+    <label class="wide"><small class="aol">${debt ? "Qolgan qarz" : "Boshlang'ich balans"}</small><input class="ao num" inputmode="decimal" value="${num(ov)}" placeholder="0"></label>
+  </div>
+  <div class="af ext"${debt ? "" : " hidden"}>
+    <label><small>Oylik to'lov</small><input class="am num" inputmode="decimal" value="${num(a.monthly)}" placeholder="0"></label>
+    <label><small>To'lov kuni</small><input class="ad" inputmode="numeric" value="${a.day || ""}" placeholder="1–31"></label>
+    <label class="wide"><small>Birinchi oylik to'lov oyi</small><input class="as" type="month" value="${esc(a.start || "")}"></label>
+    ${links.length ? `<label class="wide"><small>Mashina yoki biznesga bog'lash (ixtiyoriy)</small><select class="acar"><option value="">Bog'lanmagan</option>${links.map(([v, l, on]) => `<option value="${esc(v)}"${on ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>` : `<input class="acar" type="hidden" value="">`}
   </div></div>`;
 };
 function renderSettings() {
@@ -990,6 +1254,7 @@ function renderSettings() {
       ${Object.keys(tree("x")).filter(c => c !== CAT.BIZ).map(c => `<div class="kv" style="align-items:center"><span>${esc(c)}</span><input class="limin" data-cat="${esc(c)}" inputmode="numeric" value="${cfg.limits?.[c] ? fmt(cfg.limits[c]) : ""}" placeholder="—"></div>`).join("")}</section>`}
     <button class="primary" data-act="savecfg">Saqlash</button>
     <p class="hint">Nomni o'zgartirsangiz, eski yozuvlar eski nomi bilan qoladi.</p>
+    <div class="savebar" id="saveBar" hidden><span>O'zgarishlar saqlanmagan</span><button data-act="savecfg">Saqlash</button></div>
     ${transferCard()}
     <section class="card" style="margin-top:14px"><h2>Import</h2>
       <p class="hint" style="margin:0 0 8px">Tayyor ro'yxatni shu yerga joylang yoki faylni tanlang. Har qatorda: Sana; Turi; Kategoriya; Bo'lim; Subkategoriya; Summa; Valyuta; Izoh; Hisob</p>
@@ -998,9 +1263,22 @@ function renderSettings() {
       <button class="secondary" data-act="import">Import qilish</button></section>
     <button class="danger" data-act="reset">Barcha ma'lumotlarni o'chirish</button>
     <div class="foot nt"><img src="${LOGO}" alt="">SubFinance</div>
-    <p class="hint">${store.mode === "cloud"
-      ? "Ma'lumotlar Telegram bulutida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi."
-      : "Sinov rejimi: ma'lumotlar faqat shu brauzerda saqlanmoqda. Telegram ichida ochilganda Telegram bulutiga saqlanadi."}</p>`;
+    <p class="hint" id="syncInfo">${syncText()}</p>`;
+  setDirty(false);
+}
+/* Sozlamalardagi saqlanmagan o'zgarishlar */
+let settingsDirty = false;
+const SET_SKIP = new Set(["imp", "impFile", "tIn", "remHour", "remPay"]);
+function setDirty(v) {
+  settingsDirty = v;
+  const bar = $("#saveBar"); if (bar) bar.hidden = !v;
+  document.body.classList.toggle("dirty", v);
+  try { if (ver("6.2")) v ? tg.enableClosingConfirmation() : tg.disableClosingConfirmation(); } catch (e) {}
+}
+async function leaveSettings() {
+  if (screen !== "settings" || !settingsDirty) return true;
+  if (await ask("Sozlamalardagi o'zgarishlar saqlanmagan. Saqlaymi?")) return saveCfg();
+  setDirty(false); return true;
 }
 async function saveCfg() {
   const read = id => $("#" + id) ? [...new Set($$(`#${id} input`).map(i => i.value.trim()).filter(v => v && v !== "Umumiy oila"))] : cfg[{ famList: "family", carList: "cars", bizList: "biz" }[id]];
@@ -1015,8 +1293,8 @@ async function saveCfg() {
   const ls = parseInt($("#lowStock")?.value, 10);
   const next = { ...cfg, limits, lowStock: ls >= 0 ? ls : (cfg.lowStock ?? 3), preset: $("#preset").value, rate: parseNum($("#rate").value) || cfg.rate, accounts, family: read("famList"), cars: read("carList"), biz: read("bizList") };
   const prev = cfg; cfg = next; applyTheme();
-  try { await saveCfgStore(); haptic("success"); toast("Saqlandi"); renderSettings(); }
-  catch (e) { cfg = prev; toast("Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."); }
+  try { await saveCfgStore(); haptic("success"); toast("Saqlandi"); if (screen === "settings") renderSettings(); syncRemindDays(); return true; }
+  catch (e) { cfg = prev; toast("Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."); return false; }
 }
 async function saveVal(id) {
   const a = accById(id); if (!a) return;
@@ -1030,6 +1308,11 @@ async function saveVal(id) {
 /* ================= TILLAR ================= */
 const RU = {"Kimga qarz berdingiz?": "Кому вы дали в долг?", "Kim qaytardi?": "Кто вернул?", "Yangi ism": "Новое имя", "Ismni kiriting": "Введите имя", "Qarz berildi": "Дано в долг", "Qaytarildi": "Возвращено", "Ko'rsatilmagan": "Не указано", "yopilgan": "закрыт", "Qaytardi": "Вернул", "Kim qancha qarzdor": "Кто сколько должен", "Tahlil": "Анализ", "Hisobot": "Отчёт", "Hisoblar": "Счета", "Gap": "Гап", "Sozlama": "Настройки", "Sozlamalar": "Настройки", "Yuklanmoqda…": "Загрузка…", "Saqlash": "Сохранить", "Saqlandi": "Сохранено", "Bekor qilish": "Отмена", "O'chirish": "Удалить", "O'chirildi": "Удалено", "Orqaga": "Назад", "Davom etish": "Продолжить", "Keyingi": "Далее", "O'tkazib yuborish": "Пропустить", "Yangilash": "Обновить", "Yangilandi": "Обновлено", "Nusxalandi": "Скопировано", "Nusxalab bo'lmadi": "Не удалось скопировать", "Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Не удалось сохранить. Проверьте интернет и попробуйте снова.", "Saqlab bo'lmadi. Internetni tekshiring.": "Не удалось сохранить. Проверьте интернет.", "Saqlab bo'lmadi": "Не удалось сохранить", "O'chirib bo'lmadi. Qayta urinib ko'ring.": "Не удалось удалить. Попробуйте снова.", "O'chirib bo'lmadi": "Не удалось удалить", "Faqat Telegram ichida ishlaydi": "Работает только в Telegram", "Faqat Telegram ichida": "Только в Telegram", "Ma'lumotlarni yuklab bo'lmadi. Ilovani yopib, qayta oching.": "Не удалось загрузить данные. Закройте и снова откройте приложение.", "so'm": "сум", "dona": "шт", "kun": "дн.", "Izoh (ixtiyoriy)": "Комментарий (необязательно)", "Sana": "Дата", "Summa": "Сумма", "Yanvar": "Январь", "Fevral": "Февраль", "Mart": "Март", "Aprel": "Апрель", "May": "Май", "Iyun": "Июнь", "Iyul": "Июль", "Avgust": "Август", "Sentyabr": "Сентябрь", "Oktyabr": "Октябрь", "Noyabr": "Ноябрь", "Dekabr": "Декабрь", "yanvar": "января", "fevral": "февраля", "mart": "марта", "aprel": "апреля", "may": "мая", "iyun": "июня", "iyul": "июля", "avgust": "августа", "sentyabr": "сентября", "oktyabr": "октября", "noyabr": "ноября", "dekabr": "декабря", "Yan": "Янв", "Fev": "Фев", "Apr": "Апр", "Avg": "Авг", "Sen": "Сен", "Okt": "Окт", "Noy": "Ноя", "Dek": "Дек", "Oy natijasi: tushum − xarajat − qarz to'lovlari": "Итог месяца: доходы − расходы − платежи по долгам", "Oy natijasi": "Итог месяца", "Tushum": "Доход", "Xarajat": "Расход", "− Xarajat": "− Расход", "+ Tushum": "+ Доход", "O'tkazma": "Перевод", "Nima uchun, qancha, qaysi hisobdan": "На что, сколько, с какого счёта", "Masalan:": "Например:", "Bir gap bilan yozing yoki 🎤 bilan ayting:": "Напишите одной фразой или скажите через 🎤:", "nima uchun · qancha · qaysi hisobdan": "на что · сколько · с какого счёта", ". Ilova o'zi to'ldiradi, siz faqat tekshirib saqlaysiz.": ". Приложение само заполнит, вам останется проверить и сохранить.", "Bu oyda hali yozuv yo'q. Yuqoridagi tugmalar bilan birinchisini qo'shing.": "В этом месяце пока нет записей. Добавьте первую кнопками выше.", "Bu oyda hali yozuv yo'q.": "В этом месяце пока нет записей.", "Qarz/nasiya to'lovlari:": "Платежи по долгам/рассрочке:", "Muddati o'tgan": "Просрочено", "To'lov sanasi": "Дата платежа", "To'lash": "Оплатить", "yangi buyurtma berish vaqti": "пора сделать новый заказ", "tugadi": "закончился", "ta qoldi": "шт. осталось", "Bu oy kimga qancha": "Кому сколько в этом месяце", "O'zimga": "На себя", "Oylik limitlar": "Месячные лимиты", "Qoldi:": "Осталось:", "sarflandi": "потрачено", "Limitdan": "Лимит превышен на", "oshdi": "", "O'chirilsinmi?": "Удалить?", "Summani kiriting": "Введите сумму", "Kategoriyani tanlang": "Выберите категорию", "Tekshiring va Saqlash ni bosing": "Проверьте и нажмите «Сохранить»", "Kategoriya": "Категория", "Qaysi hisobdan": "С какого счёта", "Qaysi hisobga": "На какой счёт", "Belgilanmagan": "Не указан", "Qayerdan": "Откуда", "Qayerga": "Куда", "Tushgan summa": "Полученная сумма", "Qayerdan tanlang": "Выберите «Откуда»", "Qayerga tanlang": "Выберите «Куда»", "Boshqa hisobni tanlang": "Выберите другой счёт", "Tushgan summani kiriting": "Введите полученную сумму", "$ dollar": "$ доллар", "Mahsulot": "Товар", "Yangi mahsulot nomi": "Название нового товара", "Soni (dona)": "Количество (шт)", "Mahsulotni tanlang": "Выберите товар", "Sonini kiriting": "Введите количество", "Hali nom qo'shilmagan. Sozlamalar bo'limida qo'shing.": "Пока нет названий. Добавьте в «Настройках».", "Bu oy ma'lumotlari o'qilmadi. Ilovani qayta oching.": "Данные этого месяца не прочитаны. Перезапустите приложение.", "Omborda:": "На складе:", "tannarx": "себестоимость", "Sotuv narxi:": "Цена продажи:", "Diqqat: omborda buncha tovar yo'q.": "Внимание: на складе нет столько товара.", "Summa tannarx bo'yicha o'zi hisoblanadi.": "Сумма считается по себестоимости автоматически.", "Bu summa tanlangan mahsulot tannarxiga qo'shiladi.": "Эта сумма добавится к себестоимости выбранного товара.", "🛒 Oziq-ovqat": "🛒 Продукты", "🏠 Uy": "🏠 Дом", "👨‍👩‍👧 Oila": "👨‍👩‍👧 Семья", "💡 Kommunal": "💡 Коммунальные", "👤 O'zim": "👤 Личное", "💼 Ish": "💼 Работа", "📱 Aloqa": "📱 Связь", "💻 Texnika": "💻 Техника", "🚗 Mashina": "🚗 Машина", "📅 Doimiy (oylik)": "📅 Постоянные (ежемесячные)", "📌 Boshqa": "📌 Другое", "📦 Biznes": "📦 Бизнес", "💰 Boshqa tushumlar": "💰 Прочие доходы", "🏠 Uy-ro'zg'or": "🏠 Хозяйство", "💄 O'zim": "💄 Для себя", "🎁 Sovg'a va marosim": "🎁 Подарки и торжества", "🚕 Transport": "🚕 Транспорт", "💝 Xayriya": "💝 Благотворительность", "Oziq-ovqat": "Продукты", "Oila": "Семья", "Kommunal": "Коммунальные", "Aloqa": "Связь", "Texnika": "Техника", "Mashina": "Машина", "Biznes": "Бизнес", "Uy-ro'zg'or": "Хозяйство", "Bozor": "Базар", "Supermarket": "Супермаркет", "Dilorom": "Дилором", "Non va sut": "Хлеб и молоко", "Tayyor ovqat": "Готовая еда", "Kafe/restoran": "Кафе/ресторан", "Boshqa": "Другое", "Uy jihozlari": "Для дома", "Ta'mirlash": "Ремонт", "Xo'jalik mollari": "Хозтовары", "Mebel": "Мебель", "Elektr": "Электричество", "Gaz": "Газ", "Suv": "Вода", "Chiqindi": "Вывоз мусора", "Isitish": "Отопление", "Shaxsiy": "Личное", "Kiyim": "Одежда", "Sog'liq": "Здоровье", "Yo'l": "Дорога", "Ish jihozlari": "Рабочие вещи", "Telefon": "Телефон", "Internet": "Интернет", "Telefon/kompyuter": "Телефон/компьютер", "Aksessuar": "Аксессуары", "Kredit": "Кредит", "Ijara": "Аренда", "Obunalar": "Подписки", "Bog'cha/maktab": "Садик/школа", "Transport/taksi": "Транспорт/такси", "Xayriya": "Благотворительность", "Sovg'a": "Подарок", "Kutilmagan": "Непредвиденное", "Do'stlar uchun": "Для друзей", "O'qish/kurs": "Учёба/курсы", "Dori-darmon": "Лекарства", "Cho'ntak puli": "Карманные деньги", "Ovqat/shirinlik": "Еда/сладости", "Umumiy oila": "Вся семья", "To'y-marosim": "Свадьбы/торжества", "Sayohat": "Путешествия", "Bayram": "Праздники", "Yoqilg'i": "Топливо", "Ta'mir va ehtiyot qism": "Ремонт и запчасти", "Texnik xizmat": "Техобслуживание", "Yuvish": "Мойка", "Jarima": "Штрафы", "Park komissiyasi": "Комиссия парка", "Litsenziya va ruxsatnoma": "Лицензии и разрешения", "Sug'urta": "Страховка", "Texosmotr": "Техосмотр", "Hujjatlar": "Документы", "Yandex Pro": "Yandex Pro", "Shaxsiy yo'lovchi (naqd)": "Частный пассажир (нал.)", "Boshqa dostavka": "Другая доставка", "Bonus": "Бонус", "Tovar xaridi": "Закупка товара", "Kargo/tamojnya": "Карго/таможня", "Reklama": "Реклама", "Yetkazish": "Доставка", "Xizmat haqi": "Оплата услуг", "Komissiya": "Комиссия", "Shaxsiy foydalanish": "Для личного пользования", "Boshlang'ich qoldiq": "Начальный остаток", "Sotuv": "Продажа", "Ish haqi": "Зарплата", "Qo'shimcha ish": "Подработка", "Qarz qaytarildi": "Вернули долг", "Turmush o'rtog'imdan": "От супруга", "Oylik": "Зарплата", "Meva-sabzavot": "Фрукты-овощи", "Shirinliklar": "Сладости", "Tozalash vositalari": "Моющие средства", "Idish-tovoq": "Посуда", "Uy bezaklari": "Декор", "Maishiy texnika": "Бытовая техника", "Kiyim-kechak": "Одежда", "Poyabzal": "Обувь", "Maktab/bog'cha": "Школа/садик", "O'quv qurollari": "Канцтовары", "To'garak/kurs": "Кружки/курсы", "O'yinchoq": "Игрушки", "Shirinlik/ovqat": "Сладости/еда", "Oilaviy sayr": "Семейные прогулки", "Kosmetika": "Косметика", "Parvarish (soch, tirnoq)": "Уход (волосы, ногти)", "Salon": "Салон", "Sog'liq/dori": "Здоровье/лекарства", "Sport/fitnes": "Спорт/фитнес", "Kurs/o'qish": "Курсы/учёба", "Gap (kafe)": "Гап (кафе)", "To'y": "Свадьба", "Tug'ilgan kun": "День рождения", "Mehmondorchilik": "Гости", "Hayit/bayram": "Хаит/праздники", "Taksi": "Такси", "Jamoat transporti": "Общественный транспорт", "Sadaqa": "Садака", "Qoldiq": "Остаток", "Xarajatlar": "Расходы", "Tushumlar": "Доходы", "Oila a'zolari bo'yicha": "По членам семьи", "Tafsilotlarni ko'rish uchun kategoriyani bosing.": "Нажмите на категорию, чтобы увидеть детали.", "Excel uchun nusxa olish": "Скопировать для Excel", "Oyning barcha yozuvlari jadval ko'rinishida nusxalanadi. Excel'da bitta katakni tanlab, joylashtiring (Ctrl+V).": "Все записи месяца копируются таблицей. В Excel выберите ячейку и вставьте (Ctrl+V).", "Dollardagi yozuvlar kiritilgan kundagi kurs bo'yicha hisoblangan.": "Долларовые записи посчитаны по курсу дня внесения.", "Qarz/nasiya to'lovlari": "Платежи по долгам/рассрочке", "foyda va zarar": "прибыль и убытки", "Ish xarajatlari": "Рабочие расходы", "Operatsion foyda": "Операционная прибыль", "Bir martalik / davriy xarajatlar": "Разовые / периодические расходы", "Nasiya to'lovi": "Платёж по рассрочке", "Nasiya qoldig'i": "Остаток рассрочки", "Qo'lga qolgan pul": "Остаётся на руках", "Sotuv tushumi": "Выручка", "Sotilgan tovar tannarxi": "Себестоимость проданного", "Yalpi foyda": "Валовая прибыль", "Biznes xarajatlari": "Расходы бизнеса", "Sof foyda": "Чистая прибыль", "Omborga tovar olindi (xarajat emas)": "Закуплено на склад (не расход)", "Shaxsiy foydalanishga olindi": "Взято для личного пользования", "Boshlang'ich ombor qoldig'i kiritildi": "Внесён начальный остаток склада", "Ombor qoldig'i (hozir)": "Остаток на складе (сейчас)", "Soni": "Кол-во", "Tannarx": "Себестоимость", "Qiymat": "Стоимость", "Jami": "Итого", "Foyda": "Прибыль", "Invest": "Инвест", "Farq": "Разница", "O'tgan oylar hisoboti": "Отчёт за прошлые месяцы", "Bepul tarifda faqat joriy oy hisoboti ko'rinadi. Barcha oylar tarixi va Excel'ga eksport Premium'da.": "В бесплатном тарифе виден только отчёт за текущий месяц. История всех месяцев и экспорт в Excel — в Premium.", "Sof boylik = aktivlar − qarzlar": "Чистые активы = активы − долги", "Aktivlar": "Активы", "Qarzlar": "Долги", "Pul": "Деньги", "Investitsiyalar": "Инвестиции", "Mulk": "Имущество", "Menga qarzdorlar": "Мне должны", "Gap guruhlari": "Гап-группы", "Qarzlar va nasiya": "Долги и рассрочка", "Ombordagi tovar": "Товар на складе", "Tannarx bo'yicha. Batafsil Hisobot bo'limida.": "По себестоимости. Подробнее в «Отчёте».", "Kiritilgan (sof)": "Вложено (нетто)", "Xarid qiymati": "Цена покупки", "Joriy qiymat": "Текущая стоимость", "Zarar": "Убыток", "To'lov kiritish": "Внести платёж", "Qarz to'liq yopilgan": "Долг полностью погашен", "Oylik to'lov": "Ежемесячный платёж", "Qolgan to'lovlar:": "Осталось платежей:", "Qolgan qarz.": "Остаток долга.", "Qoldiq = boshlang'ich qoldiq + tushumlar − xarajatlar ± o'tkazmalar.": "Остаток = начальный остаток + доходы − расходы ± переводы.", "Invest va mulk joriy qiymati bilan hisoblangan.": "Инвестиции и имущество — по текущей стоимости.", "Premium": "Premium", "Tariflar va to'lov": "Тарифы и оплата", "💎 Tariflar va to'lov": "💎 Тарифы и оплата", "Obunani uzaytirish": "Продлить подписку", "❓ Yordam": "❓ Помощь", "📖 Qo'llanma va savol berish": "📖 Инструкция и вопросы", "Boshlang'ich sozlashni qayta o'tish": "Пройти начальную настройку заново", "Qo'llanma va savollar botda. Savolingizni oddiy tilda yozsangiz, yordamchi javob beradi.": "Инструкция и вопросы — в боте. Напишите вопрос простыми словами, помощник ответит.", "🔔 Eslatmalar": "🔔 Напоминания", "Kunlik eslatma": "Ежедневное напоминание", "O'chirilgan": "Выключено", "Qarz/nasiya to'lovi va gap kunlarida eslatish": "Напоминать в дни платежей и гапа", "Eslatmani saqlash": "Сохранить напоминание", "Saqlaganingizdan keyin bot tasdiq xabarini yuboradi.": "После сохранения бот пришлёт подтверждение.", "Saqlandi. Bot tasdiq xabarini yubordi.": "Сохранено. Бот отправил подтверждение.", "Eslatmalar Premium'da ishlaydi": "Напоминания доступны в Premium", "Kategoriyalar shabloni": "Шаблон категорий", "Ayollar uchun": "Для женщин", "Dollar kursi": "Курс доллара", "Til": "Язык", "Hisob qo'shish": "Добавить счёт", "+ Hisob qo'shish": "+ Добавить счёт", "Hisob nomi": "Название счёта", "Karta": "Карта", "Naqd": "Наличные", "Qarz/nasiya": "Долг/рассрочка", "Menga qarzdor": "Мне должен", "Boshl. qoldiq": "Нач. остаток", "Qarz qoldig'i": "Остаток долга", "Kuni": "День", "Mashinaga bog'lash": "Привязать к машине", "Oila a'zolari": "Члены семьи", "+ Ism qo'shish": "+ Добавить имя", "Mashinalar": "Машины", "+ Mashina qo'shish": "+ Добавить машину", "Bizneslar": "Бизнесы", "+ Biznes qo'shish": "+ Добавить бизнес", "Nomi": "Название", "Tovar kam qolganda ogohlantirish (dona)": "Предупреждать при остатке (шт)", "Har bir kategoriya uchun oyiga qancha sarflashni rejalashtirsangiz, shuni yozing. Bo'sh qolsa, limit yo'q.": "Укажите, сколько планируете тратить в месяц по каждой категории. Пусто — без лимита.", "Nomni o'zgartirsangiz, eski yozuvlar eski nomi bilan qoladi.": "Если переименуете, старые записи останутся со старым названием.", "Import": "Импорт", "Fayldan tanlash": "Выбрать файл", "Import qilish": "Импортировать", "Barcha ma'lumotlarni o'chirish": "Удалить все данные", "Ma'lumotlar Telegram bulutida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi.": "Данные хранятся в облаке Telegram и привязаны к вашему аккаунту: одинаково на телефоне и компьютере.", "SubFinance Premium": "SubFinance Premium", "Umumiy gap": "Общий гап", "Biznes va ombor": "Бизнес и склад", "Eslatmalar": "Напоминания", "Qarz jadvali": "График долгов", "Barcha hisobotlar": "Все отчёты", "Obuna turini tanlang": "Выберите тип подписки", "Yillik": "Годовая", "3 oylik": "3 месяца", "To'lov usuli": "Способ оплаты", "💳 Karta orqali": "💳 Картой", "⭐ Stars": "⭐ Stars", "To'lov": "К оплате", "kuniga": "в день", "oyiga": "в месяц", "har oy": "каждый месяц", "tejaysiz": "экономия", "Eng foydali": "Выгоднее всего", "Premiumni faollashtirish": "Активировать Premium", "🔒 Xavfsiz": "🔒 Безопасно", "✅ Qo'lda tekshiriladi": "✅ Проверяется вручную", "💬 Savol bo'lsa, botga yozing": "💬 Вопросы — пишите боту", "oy, avtomatik": "мес, автоматически", "Bot to'lov rekvizitlarini yuboradi": "Бот пришлёт реквизиты для оплаты", "To'lab, chek rasmini botga jo'natasiz": "Оплатите и отправьте фото чека боту", "Tekshirilgach Premium ulanadi va xabar keladi": "После проверки Premium подключится, придёт уведомление", "Telegram Stars orqali oylik obuna. Har oy avtomatik uzaytiriladi, istalgan vaqtda Telegram sozlamalarida bekor qilasiz.": "Ежемесячная подписка через Telegram Stars. Продлевается автоматически, отменить можно в настройках Telegram.", "Abadiy Premium": "Бессрочный Premium", "💎 Abadiy Premium": "💎 Бессрочный Premium", "Barcha imkoniyatlar doim ochiq": "Все возможности открыты навсегда", "💎 Premium faol": "💎 Premium активен", "Bepul sinov:": "Бесплатный период:", "kun qoldi": "дн. осталось", "gacha barcha imkoniyatlar ochiq": "— все возможности открыты", "gacha": "до", "Bepul tarif": "Бесплатный тариф", "Kirim-chiqim, hisoblar va joriy oy hisoboti": "Доходы-расходы, счета и отчёт за текущий месяц", "Holatni tekshirib bo'lmadi": "Не удалось проверить статус", "Internetni tekshiring": "Проверьте интернет", "💎 Premium olish": "💎 Получить Premium", "To'lov oynasini ochib bo'lmadi. Keyinroq urinib ko'ring.": "Не удалось открыть окно оплаты. Попробуйте позже.", "Rahmat! Premium faollashmoqda...": "Спасибо! Premium активируется...", "Gap yaratish": "Создание гапа", "Biznes, ombor va oylik limitlar": "Бизнес, склад и месячные лимиты", "Kunlik eslatma, qarz/nasiya va gap kunlaridagi eslatmalar Premium'da ishlaydi.": "Ежедневные напоминания и напоминания о платежах и гапе — в Premium.", "Biznesingiz tovarlari, sotuvlar va foyda, hamda har bir kategoriya uchun oylik limitlar Premium'da.": "Товары бизнеса, продажи и прибыль, а также месячные лимиты — в Premium.", "Taklif qilingan gapga qo'shilish bepul. O'zingiz gap yaratib, dugonalarni taklif qilish Premium'da.": "Присоединиться к гапу по приглашению — бесплатно. Создать свой гап и пригласить подруг — в Premium.", "umumiy": "общий", "dan, har oy": "с каждого, каждый месяц", "-sanada": "-го числа", "kishi": "чел.", "Sizning navbatingiz:": "Ваша очередь:", "sizning navbatingiz!": "ваша очередь!", "Olasiz:": "Получите:", "to'laganlar:": "оплатили:", "To'laganlar:": "Оплатили:", "Navbat:": "Очередь:", "Har kim beradi:": "Каждый даёт:", "Siz berasiz:": "Вы даёте:", "(hali boshlanmagan)": "(ещё не начался)", "Gap aylanmasi yakunlandi": "Круг гапа завершён", "Pulni oldim": "Деньги получила", "Pulni berdim": "Деньги отдала", "Pulni olganingiz belgilangan": "Получение денег отмечено", "pulni berdingiz": "вы отдали деньги", "kim berdi": "кто отдал", "Navbatlar jadvali": "График очереди", "✅ berdi": "✅ отдала", "⏳ kutilmoqda": "⏳ ожидается", "ilovada emas": "не в приложении", "(siz)": "(вы)", "📨 Dugonalarni taklif qilish": "📨 Пригласить подруг", "+ Yangi gap yaratish": "+ Создать новый гап", "Yangi gap": "Новый гап", "Nomi: masalan, Dugonalar": "Название: например, Подруги", "Har kim beradi": "Каждый даёт", "Har oy nechanchi sana": "Какого числа каждый месяц", "Yaratish va taklif havolasini olish": "Создать и получить ссылку-приглашение", "Shaxsiy gaplar (faqat sizda ko'rinadi)": "Личные гапы (видны только вам)", "Gapga bergan pulingiz xarajat emas: navbatingizda o'zingizga qaytadi.": "Деньги в гап — не расход: вернутся к вам в вашу очередь.", "Kafedagi ovqatni alohida yozing:": "Еду в кафе записывайте отдельно:", "Umumiy gap faqat Telegram ichida ishlaydi.": "Общий гап работает только в Telegram.", "Gap yaratildi! Endi dugonalaringizni taklif qiling": "Гап создан! Теперь пригласите подруг", "Gap nomini yozing": "Введите название гапа", "Har kim qancha berishini yozing": "Укажите, сколько даёт каждый", "Yig'ilish sanasini yozing (1–31)": "Укажите число встречи (1–31)", "Birinchi yig'ilish oyini tanlang": "Выберите месяц первой встречи", "Kamida 2 kishi bo'lishi kerak": "Нужно минимум 2 человека", "Ro'yxatda o'zingizni bir marta «Men» deb yozing": "Впишите себя в список один раз как «Men»", "Buni belgilashga ruxsatingiz yo'q": "У вас нет прав отметить это", "Hisob teng.": "Баланс равен.", "Guruh sizga qarzdor:": "Группа должна вам:", "Siz guruhga qarzdorsiz:": "Вы должны группе:", "Tejaldi": "Сэкономлено", "Tejash darajasi": "Норма сбережений", "tushumdan qancha qoldi": "сколько осталось от дохода", "o'tgan oyga nisbatan": "к прошлому месяцу", "Pul qayerga ketdi": "Куда ушли деньги", "Boshqalar": "Прочее", "Kunlik xarajat": "Расходы по дням", "O'rtacha kuniga": "В среднем в день", "Oy oxirigacha prognoz": "Прогноз до конца месяца", "6 oylik dinamika": "Динамика за 6 месяцев", "tushum": "доход", "xarajat": "расход", "o'rtacha oylik xarajat:": "средний расход в месяц:", "Eng katta xarajatlar": "Самые крупные расходы", "Oylar bo'yicha tushum va xarajat grafigi hamda oy oxirigacha prognoz Premium'da.": "График доходов и расходов по месяцам и прогноз до конца месяца — в Premium.", "Bu oyda hali yozuv yo'q. Xarajat va tushumlarni kiritganingizda bu yerda grafiklar paydo bo'ladi.": "В этом месяце пока нет записей. Графики появятся, когда вы внесёте доходы и расходы.", "Botdan kelgan yozuvlar": "Записи из бота", "aniqlangan": "распознано", "tekshirish kerak": "нужно проверить", "Botga yozish uchun shunchaki xabar yuboring:": "Чтобы записать через бота, просто отправьте сообщение:", "Tekshirish": "Проверить", "Aniqlanganlarni saqlash": "Сохранить распознанные", "Hammasini o'chirish": "Удалить все", "summa?": "сумма?", "kategoriya?": "категория?", "o'tkazma": "перевод", "ta yozuv saqlandi": "записей сохранено", "tasini tekshiring": "проверьте остальные", "Avtomatik saqlab bo'ladigan yozuv yo'q": "Нет записей для автоматического сохранения", "Botdan kelgan barcha yozuvlarni o'chiraymi?": "Удалить все записи из бота?", "Xush kelibsiz!": "Добро пожаловать!", "SubFinance pulingiz qayerga ketayotganini ko'rsatadi: oila byudjeti, biznes, gap va qarzlar bir joyda.": "SubFinance показывает, куда уходят ваши деньги: семейный бюджет, бизнес, гап и долги — в одном месте.", "Ilovani kim uchun sozlaymiz?": "Для кого настраиваем приложение?", "👨‍👩‍👧 Umumiy": "👨‍👩‍👧 Общий", "👩 Ayollar uchun": "👩 Для женщин", "Oila, uy, mashina, ish va biznes xarajatlari": "Семья, дом, машина, работа и бизнес", "Uy-ro'zg'or, bolalar, o'zim, gap va sovg'alar": "Хозяйство, дети, я, гап и подарки", "Bir gap bilan yozing": "Пишите одной фразой", "Xarajatni kiritish 3 soniya: gapiring yoki qisqa yozing, ilova summani, kategoriyani va kartani o'zi aniqlaydi.": "Внести расход — 3 секунды: скажите или коротко напишите, приложение само определит сумму, категорию и карту.", "O'zbek va rus tilida tushunadi": "Понимает узбекский и русский", "«150 ming», «bir yarim million» kabi so'zlarni ham": "И слова вроде «150 тысяч», «полтора миллиона»", "Biznesingiz foydasi aniq": "Прибыль вашего бизнеса как на ладони", "Sotayotgan tovarlaringiz: omborda nechta qoldi, har biri necha pulga tushdi, qancha foyda qilyapsiz.": "Ваши товары: сколько осталось, во сколько обошлась каждая единица, сколько прибыли.", "Sotuvda narx o'zi qo'yiladi": "Цена при продаже подставляется сама", "Kargo va tamojnya tannarxga qo'shiladi": "Карго и таможня входят в себестоимость", "Kam qolgan tovar haqida ogohlantirish": "Предупреждение, когда товар заканчивается", "Gap: dugonalar bilan birga": "Гап: вместе с подругами", "Gap yarating va dugonalaringizga havola yuboring: ular bir bosishda qo'shiladi, hamma bitta jadvalni ko'radi, gap kuni bot hammaga eslatadi.": "Создайте гап и отправьте подругам ссылку: они присоединятся в одно нажатие, все видят один график, в день гапа бот всем напомнит.", "Tashkilotchi havola yuboradi, dugonalar bir bosishda qo'shiladi": "Организатор отправляет ссылку, подруги присоединяются в одно нажатие", "Kim berdi ✅, kim kutilmoqda ⏳: hammaga ko'rinadi": "Кто отдал ✅, кого ждём ⏳ — видно всем", "Gap kuni bot har bir ishtirokchiga eslatadi": "В день гапа бот напомнит каждому участнику", "Qo'shilish bepul, yaratish Premium'da": "Присоединиться — бесплатно, создать — в Premium", "Taklif havolasi": "Ссылка-приглашение", "→ Dugonalar guruhi": "→ Группа подруг", "Qarz va nasiya nazoratda": "Долги и рассрочка под контролем", "Nasiyaga olingan mashina, telefon yoki kredit: qancha qoldi, keyingi to'lov qachon, ilova vaqtida eslatadi.": "Машина, телефон в рассрочку или кредит: сколько осталось, когда следующий платёж — приложение вовремя напомнит.", "To'lov kuni botdan eslatma": "Напоминание от бота в день платежа", "Mashina, biznes foydasi alohida hisobotda": "Прибыль машины и бизнеса — в отдельном отчёте", "Har bir kategoriyaga oylik reja qo'ying: ilova qancha qolganini va qachon oshib ketayotganingizni ko'rsatadi.": "Задайте месячный план по каждой категории: приложение покажет остаток и когда вы превышаете лимит.", "Barcha oylar hisoboti va Excel'ga eksport": "Отчёты за все месяцы и экспорт в Excel", "Kategoriyani bossangiz, har bir xarajat ochiladi": "Нажмите на категорию — откроется каждый расход", "Unutmaysiz": "Не забудете", "Bot har kuni siz tanlagan vaqtda kirim-chiqimni eslatadi, gap va to'lov kunlarini ham.": "Бот каждый день в выбранное время напомнит о записях, а также о днях гапа и платежей.", "Vaqtni o'zingiz tanlaysiz": "Время выбираете сами", "Bir marta bosish bilan ilovaga o'tasiz": "Переход в приложение одним нажатием", "Sozlashga o'tish": "К настройке", "Pulingiz qayerda turadi?": "Где хранятся ваши деньги?", "Bor kartalaringiz va naqd pulingizni belgilang, hozirgi qoldig'ini yozing. Keyin o'zgartirish mumkin.": "Отметьте ваши карты и наличные, укажите текущий остаток. Потом можно изменить.", "Boshqa hisob nomi": "Название другого счёта", "Kamida bitta hisobni belgilang": "Отметьте хотя бы один счёт", "Naqd so'm": "Наличные сум", "Naqd dollar": "Наличные доллары", "Click hamyon": "Кошелёк Click", "Payme hamyon": "Кошелёк Payme", "Uzum karta": "Карта Uzum", "Kimlarga pul sarflashingizni alohida ko'rmoqchi bo'lsangiz, ismlarini vergul bilan yozing.": "Если хотите видеть расходы на каждого отдельно, впишите имена через запятую.", "Bu ixtiyoriy. Keyin Sozlamalarda qo'shsa bo'ladi.": "Это необязательно. Можно добавить позже в «Настройках».", "Tayyor!": "Готово!", "Bir necha oddiy odat, va pulingiz nazoratda bo'ladi:": "Несколько простых привычек — и деньги под контролем:", "Xarajat va tushum": "Расходы и доходы", "Asosiy oynadagi tugmalar bilan kiriting: summa, hisob, kategoriya.": "Вносите кнопками на главной: сумма, счёт, категория.", "Tez yozish": "Быстрая запись", "Bir gap bilan ayting:": "Скажите одной фразой:", "Ilova o'zi to'ldiradi.": "Приложение заполнит само.", "Kartadan naqdga yoki kartadan kartaga o'tkazma xarajat emas, uni ⇄ bilan yozing.": "Перевод с карты на наличные или с карты на карту — не расход, записывайте через ⇄.", "Yordam": "Помощь", "Savol bo'lsa, botga oddiy tilda yozing, yordamchi javob beradi.": "Есть вопрос — напишите боту простыми словами, помощник ответит.", "Boshlash 🚀": "Начать 🚀", "Sizga": "Вам подарено", "kunlik Premium sovg'a qilindi!": "дней Premium!", "Shu kunlar davomida": "За эти дни попробуйте", "gap, biznes va ombor": "гап, бизнес и склад", "biznes va ombor, qarz va nasiya": "бизнес и склад, долги и рассрочку", ", oylik limitlar va eslatmalarni bemalol sinab ko'ring.": ", месячные лимиты и напоминания.", "Gap, biznes va ombor, limitlar va eslatmalar": "Гап, бизнес и склад, лимиты и напоминания", "💎 PREMIUM": "💎 PREMIUM", "Hisob yo'q. Sozlamalarda qo'shing.": "Нет счетов. Добавьте в «Настройках».", "Hali gap yo'q.": "Пока нет гапов.", "Umumiy": "Общий", "Mar": "Мар", "Iyn": "Июн", "Iyl": "Июл", "1 oylik": "1 месяц", "Asosiy": "Главная", "ta yozuv qo'shildi": "записей добавлено", "ta sozlama": "настроек", "ta takror o'tkazildi": "повторов пропущено", "ta qator o'qilmadi": "строк не прочитано", "Avval ro'yxatni joylang": "Сначала вставьте список", "Fayl o'qildi. Endi \"Import qilish\" ni bosing.": "Файл прочитан. Теперь нажмите «Импортировать».", "Import to'liq saqlanmadi. Internetni tekshirib, qayta urinib ko'ring.": "Импорт сохранён не полностью. Проверьте интернет и попробуйте снова.", "Belgilandi ✅ Endi qaysi hisobdan berganingizni tanlab saqlang": "Отмечено ✅ Теперь выберите, с какого счёта отдали, и сохраните", "Belgilandi ✅ Endi pul tushgan hisobni tanlab saqlang": "Отмечено ✅ Теперь выберите счёт, куда пришли деньги, и сохраните", "Qaysi hisobdan berganingizni tanlang": "Выберите, с какого счёта отдали", "Pul tushgan hisobni «Qayerga» qismidan tanlang": "Выберите счёт, куда пришли деньги, в поле «Куда»", "Gap yaratish Premium'da": "Создание гапа — в Premium", "Yaratib bo'lmadi. Internetni tekshiring.": "Не удалось создать. Проверьте интернет.", "Bu mahsulot haqida boshqa ogohlantirmaylikmi? Yangi partiya kiritsangiz, ogohlantirish yana yoqiladi.": "Больше не предупреждать об этом товаре? При новой партии предупреждение включится снова.", "Rostdan ham? Bu amalni qaytarib bo'lmaydi.": "Вы уверены? Это действие нельзя отменить.", "Barcha yozuvlar va sozlamalar o'chiriladi. Davom etasizmi?": "Все записи и настройки будут удалены. Продолжить?", "Gap qo'shildi": "Гап добавлен", "Bir marta bosish": "Одно нажатие", "Mening depozitim": "Мой депозит", "Yangi buyurtma berish vaqti": "Пора сделать новый заказ", "Bog'lash (ixtiyoriy)": "Привязка (необязательно)", "Qarz/nasiya uchun: qolgan qarz, oylik to'lov, to'lov kuni va birinchi to'lov oyi. Qarz mashina yoki biznes uchun olingan bo'lsa, «Bog'lash» orqali tanlang: to'lovlari o'sha hisobotda ham ko'rinadi.": "Для долга/рассрочки: остаток, ежемесячный платёж, день платежа и месяц первого платежа. Если долг взят на машину или бизнес, выберите в «Привязке» — платежи будут видны и в том отчёте.", "Biznes qarzi/krediti to'lovi": "Платёж по кредиту бизнеса", "🔄 Boshqa akkauntga ko'chirish": "🔄 Перенос на другой аккаунт", "Yangi Telegram akkauntga barcha yozuvlar, hisoblar, sozlamalar va omborni ko'chirish uchun. Ma'lumotlar shifrlanadi, kalit faqat kodda.": "Для переноса всех записей, счетов, настроек и склада на новый аккаунт Telegram. Данные шифруются, ключ — только в коде.", "Ko'chirish kodini olish": "Получить код переноса", "📋 Kodni nusxalash": "📋 Скопировать код", "Yangi akkauntda ilovani oching va shu kodni kiriting (tanishuvning birinchi sahifasida yoki Sozlamalar → Ko'chirish). Kod 24 soat amal qiladi.": "В новом аккаунте откройте приложение и введите этот код (на первой странице знакомства или в Настройки → Перенос). Код действует 24 часа.", "Boshqa akkauntdan olingan kod bilan tiklash:": "Восстановить по коду из другого аккаунта:", "Tiklash": "Восстановить", "🔄 Boshqa akkauntdan ko'chiryapman": "🔄 Переношу с другого аккаунта", "Eski akkauntda olingan kodni kiriting:": "Введите код, полученный в старом аккаунте:", "Kod noto'g'ri: 11 ta belgi bo'lishi kerak": "Неверный код: должно быть 11 символов", "Kod topilmadi yoki muddati o'tgan": "Код не найден или истёк", "Ulanib bo'lmadi. Internetni tekshiring.": "Не удалось подключиться. Проверьте интернет.", "Kodning ikkinchi qismi noto'g'ri. Tekshirib, qayta kiriting.": "Вторая часть кода неверна. Проверьте и введите снова.", "Ko'chirilmoqda...": "Переносим...", "Ko'chirildi! Ilova qayta ochilmoqda...": "Перенесено! Приложение перезапускается...", "Saqlashda xato. Kod hali amal qiladi, qayta urinib ko'ring.": "Ошибка сохранения. Код ещё действует, попробуйте снова.", "Kod olib bo'lmadi. Internetni tekshiring.": "Не удалось получить код. Проверьте интернет.", "Ma'lumotlar juda katta": "Слишком большой объём данных", "Shu akkauntdagi hozirgi ma'lumotlar ko'chirilgan ma'lumotlar bilan almashtiriladi. Davom etasizmi?": "Текущие данные этого аккаунта будут заменены перенесёнными. Продолжить?", "-sana": "-го числа", "berdi": "отдали", "gapiga qo'shiling!": "— присоединяйтесь к гапу!", "Sovg'a va marosim": "Подарки и торжества"};
 const EN = {"Kimga qarz berdingiz?": "Who did you lend to?", "Kim qaytardi?": "Who paid back?", "Yangi ism": "New name", "Ismni kiriting": "Enter a name", "Qarz berildi": "Lent", "Qaytarildi": "Paid back", "Ko'rsatilmagan": "Not specified", "yopilgan": "settled", "Qaytardi": "Paid back", "Kim qancha qarzdor": "Who owes how much", "Tahlil": "Insights", "Hisobot": "Report", "Hisoblar": "Accounts", "Gap": "Gap", "Sozlama": "Settings", "Sozlamalar": "Settings", "Yuklanmoqda…": "Loading…", "Saqlash": "Save", "Saqlandi": "Saved", "Bekor qilish": "Cancel", "O'chirish": "Delete", "O'chirildi": "Deleted", "Orqaga": "Back", "Davom etish": "Continue", "Keyingi": "Next", "O'tkazib yuborish": "Skip", "Yangilash": "Update", "Yangilandi": "Updated", "Nusxalandi": "Copied", "Nusxalab bo'lmadi": "Couldn't copy", "Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Couldn't save. Check your connection and try again.", "Saqlab bo'lmadi. Internetni tekshiring.": "Couldn't save. Check your connection.", "Saqlab bo'lmadi": "Couldn't save", "O'chirib bo'lmadi. Qayta urinib ko'ring.": "Couldn't delete. Try again.", "O'chirib bo'lmadi": "Couldn't delete", "Faqat Telegram ichida ishlaydi": "Works only inside Telegram", "Faqat Telegram ichida": "Telegram only", "Ma'lumotlarni yuklab bo'lmadi. Ilovani yopib, qayta oching.": "Couldn't load data. Close and reopen the app.", "so'm": "UZS", "dona": "pcs", "kun": "days", "Izoh (ixtiyoriy)": "Note (optional)", "Sana": "Date", "Summa": "Amount", "Yanvar": "January", "Fevral": "February", "Mart": "March", "Aprel": "April", "May": "May", "Iyun": "June", "Iyul": "July", "Avgust": "August", "Sentyabr": "September", "Oktyabr": "October", "Noyabr": "November", "Dekabr": "December", "yanvar": "Jan", "fevral": "Feb", "mart": "Mar", "aprel": "Apr", "may": "May", "iyun": "Jun", "iyul": "Jul", "avgust": "Aug", "sentyabr": "Sep", "oktyabr": "Oct", "noyabr": "Nov", "dekabr": "Dec", "Yan": "Jan", "Fev": "Feb", "Apr": "Apr", "Avg": "Aug", "Sen": "Sep", "Okt": "Oct", "Noy": "Nov", "Dek": "Dec", "Mar": "Mar", "Iyn": "Jun", "Iyl": "Jul", "Oy natijasi: tushum − xarajat − qarz to'lovlari": "Month result: income − expenses − debt payments", "Oy natijasi": "Month result", "Tushum": "Income", "Xarajat": "Expense", "− Xarajat": "− Expense", "+ Tushum": "+ Income", "O'tkazma": "Transfer", "Nima uchun, qancha, qaysi hisobdan": "What for, how much, which account", "Masalan:": "e.g.", "Bir gap bilan yozing yoki 🎤 bilan ayting:": "Type one line or say it with 🎤:", "nima uchun · qancha · qaysi hisobdan": "what for · how much · which account", ". Ilova o'zi to'ldiradi, siz faqat tekshirib saqlaysiz.": ". The app fills it in, you just check and save.", "Bu oyda hali yozuv yo'q. Yuqoridagi tugmalar bilan birinchisini qo'shing.": "No entries this month yet. Add the first one with the buttons above.", "Bu oyda hali yozuv yo'q.": "No entries this month yet.", "Qarz/nasiya to'lovlari:": "Debt/instalment payments:", "Muddati o'tgan": "Overdue", "To'lov sanasi": "Due date", "To'lash": "Pay", "yangi buyurtma berish vaqti": "time to reorder", "tugadi": "out of stock", "ta qoldi": "left", "Bu oy kimga qancha": "Who got how much this month", "O'zimga": "Myself", "Oylik limitlar": "Monthly limits", "Qoldi:": "Left:", "sarflandi": "spent", "Limitdan": "Over limit by", "oshdi": "", "O'chirilsinmi?": "Delete?", "Summani kiriting": "Enter the amount", "Kategoriyani tanlang": "Choose a category", "Tekshiring va Saqlash ni bosing": "Check and tap Save", "Kategoriya": "Category", "Qaysi hisobdan": "From which account", "Qaysi hisobga": "To which account", "Belgilanmagan": "Not specified", "Qayerdan": "From", "Qayerga": "To", "Tushgan summa": "Amount received", "Qayerdan tanlang": "Choose “From”", "Qayerga tanlang": "Choose “To”", "Boshqa hisobni tanlang": "Choose a different account", "Tushgan summani kiriting": "Enter the amount received", "$ dollar": "$ dollar", "Mahsulot": "Product", "Yangi mahsulot nomi": "New product name", "Soni (dona)": "Quantity (pcs)", "Mahsulotni tanlang": "Choose a product", "Sonini kiriting": "Enter the quantity", "Hali nom qo'shilmagan. Sozlamalar bo'limida qo'shing.": "Nothing added yet. Add it in Settings.", "Bu oy ma'lumotlari o'qilmadi. Ilovani qayta oching.": "This month's data couldn't be read. Reopen the app.", "Omborda:": "In stock:", "tannarx": "unit cost", "Sotuv narxi:": "Selling price:", "Diqqat: omborda buncha tovar yo'q.": "Note: not enough stock.", "Summa tannarx bo'yicha o'zi hisoblanadi.": "The amount is calculated at cost automatically.", "Bu summa tanlangan mahsulot tannarxiga qo'shiladi.": "This amount is added to the product's cost.", "🛒 Oziq-ovqat": "🛒 Groceries", "🏠 Uy": "🏠 Home", "👨‍👩‍👧 Oila": "👨‍👩‍👧 Family", "💡 Kommunal": "💡 Utilities", "👤 O'zim": "👤 Personal", "💼 Ish": "💼 Work", "📱 Aloqa": "📱 Phone & internet", "💻 Texnika": "💻 Electronics", "🚗 Mashina": "🚗 Car", "📅 Doimiy (oylik)": "📅 Recurring (monthly)", "📌 Boshqa": "📌 Other", "📦 Biznes": "📦 Business", "💰 Boshqa tushumlar": "💰 Other income", "🏠 Uy-ro'zg'or": "🏠 Household", "💄 O'zim": "💄 Me", "🎁 Sovg'a va marosim": "🎁 Gifts & events", "🚕 Transport": "🚕 Transport", "💝 Xayriya": "💝 Charity", "Oziq-ovqat": "Groceries", "Oila": "Family", "Kommunal": "Utilities", "Aloqa": "Phone & internet", "Texnika": "Electronics", "Mashina": "Car", "Biznes": "Business", "Uy-ro'zg'or": "Household", "Bozor": "Bazaar", "Supermarket": "Supermarket", "Dilorom": "Dilorom", "Non va sut": "Bread & milk", "Tayyor ovqat": "Takeaway", "Kafe/restoran": "Café/restaurant", "Boshqa": "Other", "Uy jihozlari": "Home goods", "Ta'mirlash": "Repairs", "Xo'jalik mollari": "Household supplies", "Mebel": "Furniture", "Elektr": "Electricity", "Gaz": "Gas", "Suv": "Water", "Chiqindi": "Waste", "Isitish": "Heating", "Shaxsiy": "Personal", "Kiyim": "Clothes", "Sog'liq": "Health", "Yo'l": "Commute", "Ish jihozlari": "Work supplies", "Telefon": "Phone", "Internet": "Internet", "Telefon/kompyuter": "Phone/computer", "Aksessuar": "Accessories", "Kredit": "Loan", "Ijara": "Rent", "Obunalar": "Subscriptions", "Bog'cha/maktab": "Kindergarten/school", "Transport/taksi": "Transport/taxi", "Xayriya": "Charity", "Sovg'a": "Gift", "Kutilmagan": "Unexpected", "Do'stlar uchun": "For friends", "O'qish/kurs": "Study/courses", "Dori-darmon": "Medicine", "Cho'ntak puli": "Pocket money", "Ovqat/shirinlik": "Food/sweets", "Umumiy oila": "Whole family", "To'y-marosim": "Weddings/events", "Sayohat": "Travel", "Bayram": "Holidays", "Yoqilg'i": "Fuel", "Ta'mir va ehtiyot qism": "Repairs & parts", "Texnik xizmat": "Maintenance", "Yuvish": "Car wash", "Jarima": "Fines", "Park komissiyasi": "Fleet commission", "Litsenziya va ruxsatnoma": "Licences & permits", "Sug'urta": "Insurance", "Texosmotr": "Inspection", "Hujjatlar": "Documents", "Yandex Pro": "Yandex Pro", "Shaxsiy yo'lovchi (naqd)": "Private passenger (cash)", "Boshqa dostavka": "Other delivery", "Bonus": "Bonus", "Tovar xaridi": "Stock purchase", "Kargo/tamojnya": "Shipping/customs", "Reklama": "Advertising", "Yetkazish": "Delivery", "Xizmat haqi": "Service fee", "Komissiya": "Commission", "Shaxsiy foydalanish": "Personal use", "Boshlang'ich qoldiq": "Opening stock", "Sotuv": "Sale", "Ish haqi": "Salary", "Qo'shimcha ish": "Side job", "Qarz qaytarildi": "Loan repaid to me", "Turmush o'rtog'imdan": "From my spouse", "Oylik": "Salary", "Meva-sabzavot": "Fruit & veg", "Shirinliklar": "Sweets", "Tozalash vositalari": "Cleaning supplies", "Idish-tovoq": "Dishes", "Uy bezaklari": "Home decor", "Maishiy texnika": "Appliances", "Kiyim-kechak": "Clothes", "Poyabzal": "Shoes", "Maktab/bog'cha": "School/kindergarten", "O'quv qurollari": "School supplies", "To'garak/kurs": "Clubs/courses", "O'yinchoq": "Toys", "Shirinlik/ovqat": "Sweets/food", "Oilaviy sayr": "Family outings", "Kosmetika": "Cosmetics", "Parvarish (soch, tirnoq)": "Care (hair, nails)", "Salon": "Salon", "Sog'liq/dori": "Health/medicine", "Sport/fitnes": "Sport/fitness", "Kurs/o'qish": "Courses/study", "Gap (kafe)": "Gap (café)", "To'y": "Wedding", "Tug'ilgan kun": "Birthday", "Mehmondorchilik": "Hosting guests", "Hayit/bayram": "Eid/holidays", "Taksi": "Taxi", "Jamoat transporti": "Public transport", "Sadaqa": "Sadaqah", "Qoldiq": "Balance", "Xarajatlar": "Expenses", "Tushumlar": "Income", "Oila a'zolari bo'yicha": "By family member", "Tafsilotlarni ko'rish uchun kategoriyani bosing.": "Tap a category to see details.", "Excel uchun nusxa olish": "Copy for Excel", "Oyning barcha yozuvlari jadval ko'rinishida nusxalanadi. Excel'da bitta katakni tanlab, joylashtiring (Ctrl+V).": "All entries of the month are copied as a table. In Excel, select a cell and paste (Ctrl+V).", "Dollardagi yozuvlar kiritilgan kundagi kurs bo'yicha hisoblangan.": "Dollar entries use the exchange rate of the day they were added.", "Qarz/nasiya to'lovlari": "Debt/instalment payments", "foyda va zarar": "profit & loss", "Ish xarajatlari": "Operating costs", "Operatsion foyda": "Operating profit", "Bir martalik / davriy xarajatlar": "One-off / periodic costs", "Nasiya to'lovi": "Instalment payment", "Nasiya qoldig'i": "Instalment balance", "Qo'lga qolgan pul": "Cash left in hand", "Sotuv tushumi": "Revenue", "Sotilgan tovar tannarxi": "Cost of goods sold", "Yalpi foyda": "Gross profit", "Biznes xarajatlari": "Business expenses", "Sof foyda": "Net profit", "Omborga tovar olindi (xarajat emas)": "Stock purchased (not an expense)", "Shaxsiy foydalanishga olindi": "Taken for personal use", "Boshlang'ich ombor qoldig'i kiritildi": "Opening stock added", "Ombor qoldig'i (hozir)": "Stock on hand (now)", "Soni": "Qty", "Tannarx": "Unit cost", "Qiymat": "Value", "Jami": "Total", "Foyda": "Profit", "Invest": "Invested", "Farq": "Difference", "O'tgan oylar hisoboti": "Past months report", "Bepul tarifda faqat joriy oy hisoboti ko'rinadi. Barcha oylar tarixi va Excel'ga eksport Premium'da.": "The free plan shows only the current month. Full history and Excel export are in Premium.", "Sof boylik = aktivlar − qarzlar": "Net worth = assets − debts", "Aktivlar": "Assets", "Qarzlar": "Debts", "Pul": "Money", "Investitsiyalar": "Investments", "Mulk": "Property", "Menga qarzdorlar": "Owed to me", "Gap guruhlari": "Gap groups", "Qarzlar va nasiya": "Debts & instalments", "Ombordagi tovar": "Stock on hand", "Tannarx bo'yicha. Batafsil Hisobot bo'limida.": "At cost. See Report for details.", "Kiritilgan (sof)": "Invested (net)", "Xarid qiymati": "Purchase price", "Joriy qiymat": "Current value", "Zarar": "Loss", "To'lov kiritish": "Record payment", "Qarz to'liq yopilgan": "Debt fully repaid", "Oylik to'lov": "Monthly payment", "Qolgan to'lovlar:": "Payments left:", "Qolgan qarz.": "Remaining debt.", "Qoldiq = boshlang'ich qoldiq + tushumlar − xarajatlar ± o'tkazmalar.": "Balance = opening balance + income − expenses ± transfers.", "Invest va mulk joriy qiymati bilan hisoblangan.": "Investments and property at current value.", "Premium": "Premium", "Tariflar va to'lov": "Plans & payment", "💎 Tariflar va to'lov": "💎 Plans & payment", "Obunani uzaytirish": "Extend subscription", "❓ Yordam": "❓ Help", "📖 Qo'llanma va savol berish": "📖 Guide & questions", "Boshlang'ich sozlashni qayta o'tish": "Redo the initial setup", "Qo'llanma va savollar botda. Savolingizni oddiy tilda yozsangiz, yordamchi javob beradi.": "Guide and questions are in the bot. Write your question in plain words and the assistant will answer.", "🔔 Eslatmalar": "🔔 Reminders", "Kunlik eslatma": "Daily reminder", "O'chirilgan": "Off", "Qarz/nasiya to'lovi va gap kunlarida eslatish": "Remind on payment and gap days", "Eslatmani saqlash": "Save reminder", "Saqlaganingizdan keyin bot tasdiq xabarini yuboradi.": "After saving, the bot will send a confirmation.", "Saqlandi. Bot tasdiq xabarini yubordi.": "Saved. The bot sent a confirmation.", "Eslatmalar Premium'da ishlaydi": "Reminders are a Premium feature", "Kategoriyalar shabloni": "Category template", "Ayollar uchun": "For women", "Dollar kursi": "Dollar rate", "Til": "Language", "Hisob qo'shish": "Add account", "+ Hisob qo'shish": "+ Add account", "Hisob nomi": "Account name", "Karta": "Card", "Naqd": "Cash", "Qarz/nasiya": "Debt/instalment", "Menga qarzdor": "Owes me", "Boshl. qoldiq": "Opening bal.", "Qarz qoldig'i": "Debt balance", "Kuni": "Day", "Mashinaga bog'lash": "Link to car", "Oila a'zolari": "Family members", "+ Ism qo'shish": "+ Add name", "Mashinalar": "Cars", "+ Mashina qo'shish": "+ Add car", "Bizneslar": "Businesses", "+ Biznes qo'shish": "+ Add business", "Nomi": "Name", "Tovar kam qolganda ogohlantirish (dona)": "Low stock alert (pcs)", "Har bir kategoriya uchun oyiga qancha sarflashni rejalashtirsangiz, shuni yozing. Bo'sh qolsa, limit yo'q.": "Enter how much you plan to spend per month in each category. Leave empty for no limit.", "Nomni o'zgartirsangiz, eski yozuvlar eski nomi bilan qoladi.": "If you rename, old entries keep the old name.", "Import": "Import", "Fayldan tanlash": "Choose file", "Import qilish": "Import", "Barcha ma'lumotlarni o'chirish": "Delete all data", "Ma'lumotlar Telegram bulutida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi.": "Data is stored in Telegram cloud and tied to your account: the same on phone and computer.", "SubFinance Premium": "SubFinance Premium", "Umumiy gap": "Shared gap", "Biznes va ombor": "Business & stock", "Eslatmalar": "Reminders", "Qarz jadvali": "Debt schedule", "Barcha hisobotlar": "All reports", "Obuna turini tanlang": "Choose a plan", "Yillik": "Yearly", "3 oylik": "3 months", "To'lov usuli": "Payment method", "💳 Karta orqali": "💳 By card", "⭐ Stars": "⭐ Stars", "To'lov": "Total", "kuniga": "per day", "oyiga": "per month", "har oy": "every month", "tejaysiz": "saved", "Eng foydali": "Best value", "Premiumni faollashtirish": "Activate Premium", "🔒 Xavfsiz": "🔒 Secure", "✅ Qo'lda tekshiriladi": "✅ Manually verified", "💬 Savol bo'lsa, botga yozing": "💬 Questions? Message the bot", "oy, avtomatik": "mo, automatic", "Bot to'lov rekvizitlarini yuboradi": "The bot sends payment details", "To'lab, chek rasmini botga jo'natasiz": "Pay and send a photo of the receipt to the bot", "Tekshirilgach Premium ulanadi va xabar keladi": "After verification Premium is activated and you get a message", "Telegram Stars orqali oylik obuna. Har oy avtomatik uzaytiriladi, istalgan vaqtda Telegram sozlamalarida bekor qilasiz.": "Monthly subscription via Telegram Stars. Renews automatically; cancel anytime in Telegram settings.", "Abadiy Premium": "Lifetime Premium", "💎 Abadiy Premium": "💎 Lifetime Premium", "Barcha imkoniyatlar doim ochiq": "All features unlocked forever", "💎 Premium faol": "💎 Premium active", "Bepul sinov:": "Free trial:", "kun qoldi": "days left", "gacha barcha imkoniyatlar ochiq": "— all features unlocked", "gacha": "until", "Bepul tarif": "Free plan", "Kirim-chiqim, hisoblar va joriy oy hisoboti": "Income/expenses, accounts and current month report", "Holatni tekshirib bo'lmadi": "Couldn't check status", "Internetni tekshiring": "Check your connection", "💎 Premium olish": "💎 Get Premium", "To'lov oynasini ochib bo'lmadi. Keyinroq urinib ko'ring.": "Couldn't open payment. Try later.", "Rahmat! Premium faollashmoqda...": "Thank you! Activating Premium...", "Gap yaratish": "Creating a gap", "Biznes, ombor va oylik limitlar": "Business, stock and monthly limits", "Kunlik eslatma, qarz/nasiya va gap kunlaridagi eslatmalar Premium'da ishlaydi.": "Daily, payment-day and gap-day reminders are Premium features.", "Biznesingiz tovarlari, sotuvlar va foyda, hamda har bir kategoriya uchun oylik limitlar Premium'da.": "Business stock, sales and profit, plus monthly category limits, are in Premium.", "Taklif qilingan gapga qo'shilish bepul. O'zingiz gap yaratib, dugonalarni taklif qilish Premium'da.": "Joining a gap you're invited to is free. Creating your own gap and inviting friends is Premium.", "umumiy": "shared", "dan, har oy": "each, every month", "-sanada": "th", "kishi": "people", "Sizning navbatingiz:": "Your turn:", "sizning navbatingiz!": "it's your turn!", "Olasiz:": "You receive:", "to'laganlar:": "paid:", "To'laganlar:": "Paid:", "Navbat:": "Turn:", "Har kim beradi:": "Each gives:", "Siz berasiz:": "You give:", "(hali boshlanmagan)": "(not started yet)", "Gap aylanmasi yakunlandi": "Gap cycle completed", "Pulni oldim": "I received the money", "Pulni berdim": "I paid", "Pulni olganingiz belgilangan": "Receipt marked", "pulni berdingiz": "you paid", "kim berdi": "who paid", "Navbatlar jadvali": "Turn schedule", "✅ berdi": "✅ paid", "⏳ kutilmoqda": "⏳ pending", "ilovada emas": "not in app", "(siz)": "(you)", "📨 Dugonalarni taklif qilish": "📨 Invite friends", "+ Yangi gap yaratish": "+ Create new gap", "Yangi gap": "New gap", "Nomi: masalan, Dugonalar": "Name: e.g. Friends", "Har kim beradi": "Each person gives", "Har oy nechanchi sana": "Day of month", "Yaratish va taklif havolasini olish": "Create and get invite link", "Shaxsiy gaplar (faqat sizda ko'rinadi)": "Personal gaps (visible only to you)", "Gapga bergan pulingiz xarajat emas: navbatingizda o'zingizga qaytadi.": "Money paid into a gap isn't an expense: it comes back on your turn.", "Kafedagi ovqatni alohida yozing:": "Record the café meal separately:", "Umumiy gap faqat Telegram ichida ishlaydi.": "Shared gaps work only inside Telegram.", "Gap yaratildi! Endi dugonalaringizni taklif qiling": "Gap created! Now invite your friends", "Gap nomini yozing": "Enter the gap name", "Har kim qancha berishini yozing": "Enter how much each person gives", "Yig'ilish sanasini yozing (1–31)": "Enter the meeting day (1–31)", "Birinchi yig'ilish oyini tanlang": "Choose the first meeting month", "Kamida 2 kishi bo'lishi kerak": "At least 2 people are required", "Ro'yxatda o'zingizni bir marta «Men» deb yozing": "Add yourself once as «Men» in the list", "Buni belgilashga ruxsatingiz yo'q": "You can't mark this", "Hisob teng.": "Settled.", "Guruh sizga qarzdor:": "The group owes you:", "Siz guruhga qarzdorsiz:": "You owe the group:", "Tejaldi": "Saved", "Tejash darajasi": "Savings rate", "tushumdan qancha qoldi": "share of income kept", "o'tgan oyga nisbatan": "vs last month", "Pul qayerga ketdi": "Where the money went", "Boshqalar": "Others", "Kunlik xarajat": "Daily spending", "O'rtacha kuniga": "Average per day", "Oy oxirigacha prognoz": "Month-end forecast", "6 oylik dinamika": "6-month trend", "tushum": "income", "xarajat": "expense", "o'rtacha oylik xarajat:": "avg monthly expense:", "Eng katta xarajatlar": "Largest expenses", "Oylar bo'yicha tushum va xarajat grafigi hamda oy oxirigacha prognoz Premium'da.": "The monthly income/expense chart and month-end forecast are in Premium.", "Bu oyda hali yozuv yo'q. Xarajat va tushumlarni kiritganingizda bu yerda grafiklar paydo bo'ladi.": "No entries this month yet. Charts appear here once you add income and expenses.", "Botdan kelgan yozuvlar": "Entries from the bot", "aniqlangan": "recognised", "tekshirish kerak": "needs checking", "Botga yozish uchun shunchaki xabar yuboring:": "To log via the bot, just send a message:", "Tekshirish": "Review", "Aniqlanganlarni saqlash": "Save recognised", "Hammasini o'chirish": "Delete all", "summa?": "amount?", "kategoriya?": "category?", "o'tkazma": "transfer", "ta yozuv saqlandi": "entries saved", "tasini tekshiring": "to review", "Avtomatik saqlab bo'ladigan yozuv yo'q": "Nothing can be saved automatically", "Botdan kelgan barcha yozuvlarni o'chiraymi?": "Delete all entries from the bot?", "Xush kelibsiz!": "Welcome!", "SubFinance pulingiz qayerga ketayotganini ko'rsatadi: oila byudjeti, biznes, gap va qarzlar bir joyda.": "SubFinance shows where your money goes: family budget, business, gap and debts in one place.", "Ilovani kim uchun sozlaymiz?": "Who are we setting it up for?", "👨‍👩‍👧 Umumiy": "👨‍👩‍👧 General", "👩 Ayollar uchun": "👩 For women", "Oila, uy, mashina, ish va biznes xarajatlari": "Family, home, car, work and business", "Uy-ro'zg'or, bolalar, o'zim, gap va sovg'alar": "Household, kids, me, gap and gifts", "Bir gap bilan yozing": "Log it in one line", "Xarajatni kiritish 3 soniya: gapiring yoki qisqa yozing, ilova summani, kategoriyani va kartani o'zi aniqlaydi.": "Logging takes 3 seconds: speak or type briefly and the app detects amount, category and card.", "O'zbek va rus tilida tushunadi": "Understands Uzbek and Russian", "«150 ming», «bir yarim million» kabi so'zlarni ham": "Even words like «150 ming», «bir yarim million»", "Biznesingiz foydasi aniq": "Know your business profit", "Sotayotgan tovarlaringiz: omborda nechta qoldi, har biri necha pulga tushdi, qancha foyda qilyapsiz.": "Your products: how many are left, what each cost you and how much you earn.", "Sotuvda narx o'zi qo'yiladi": "Price fills in automatically on sale", "Kargo va tamojnya tannarxga qo'shiladi": "Shipping and customs added to cost", "Kam qolgan tovar haqida ogohlantirish": "Low-stock alerts", "Gap: dugonalar bilan birga": "Gap: together with friends", "Gap yarating va dugonalaringizga havola yuboring: ular bir bosishda qo'shiladi, hamma bitta jadvalni ko'radi, gap kuni bot hammaga eslatadi.": "Create a gap and send friends a link: they join in one tap, everyone sees one schedule, and the bot reminds all on gap day.", "Tashkilotchi havola yuboradi, dugonalar bir bosishda qo'shiladi": "The organiser sends a link, friends join in one tap", "Kim berdi ✅, kim kutilmoqda ⏳: hammaga ko'rinadi": "Who paid ✅ and who's pending ⏳ is visible to all", "Gap kuni bot har bir ishtirokchiga eslatadi": "On gap day the bot reminds every member", "Qo'shilish bepul, yaratish Premium'da": "Joining is free, creating is Premium", "Taklif havolasi": "Invite link", "→ Dugonalar guruhi": "→ Friends' group", "Qarz va nasiya nazoratda": "Debts & instalments under control", "Nasiyaga olingan mashina, telefon yoki kredit: qancha qoldi, keyingi to'lov qachon, ilova vaqtida eslatadi.": "A car or phone on instalments, or a loan: what's left, when the next payment is — the app reminds you on time.", "To'lov kuni botdan eslatma": "Bot reminder on payment day", "Mashina, biznes foydasi alohida hisobotda": "Car and business profit in separate reports", "Har bir kategoriyaga oylik reja qo'ying: ilova qancha qolganini va qachon oshib ketayotganingizni ko'rsatadi.": "Set a monthly plan per category: the app shows what's left and when you overspend.", "Barcha oylar hisoboti va Excel'ga eksport": "All-months reports and Excel export", "Kategoriyani bossangiz, har bir xarajat ochiladi": "Tap a category to see every expense", "Unutmaysiz": "Never forget", "Bot har kuni siz tanlagan vaqtda kirim-chiqimni eslatadi, gap va to'lov kunlarini ham.": "Every day at your chosen time the bot reminds you to log — plus gap and payment days.", "Vaqtni o'zingiz tanlaysiz": "You choose the time", "Bir marta bosish bilan ilovaga o'tasiz": "One tap opens the app", "Sozlashga o'tish": "Go to setup", "Pulingiz qayerda turadi?": "Where is your money?", "Bor kartalaringiz va naqd pulingizni belgilang, hozirgi qoldig'ini yozing. Keyin o'zgartirish mumkin.": "Select your cards and cash and enter current balances. You can change this later.", "Boshqa hisob nomi": "Other account name", "Kamida bitta hisobni belgilang": "Select at least one account", "Naqd so'm": "Cash UZS", "Naqd dollar": "Cash USD", "Click hamyon": "Click wallet", "Payme hamyon": "Payme wallet", "Uzum karta": "Uzum card", "Kimlarga pul sarflashingizni alohida ko'rmoqchi bo'lsangiz, ismlarini vergul bilan yozing.": "To see spending per person, enter names separated by commas.", "Bu ixtiyoriy. Keyin Sozlamalarda qo'shsa bo'ladi.": "Optional. You can add them later in Settings.", "Tayyor!": "All set!", "Bir necha oddiy odat, va pulingiz nazoratda bo'ladi:": "A few simple habits and your money is under control:", "Xarajat va tushum": "Expenses & income", "Asosiy oynadagi tugmalar bilan kiriting: summa, hisob, kategoriya.": "Use the buttons on Home: amount, account, category.", "Tez yozish": "Quick entry", "Bir gap bilan ayting:": "Say it in one line:", "Ilova o'zi to'ldiradi.": "The app fills it in.", "Kartadan naqdga yoki kartadan kartaga o'tkazma xarajat emas, uni ⇄ bilan yozing.": "Card-to-cash or card-to-card moves aren't expenses; record them with ⇄.", "Yordam": "Help", "Savol bo'lsa, botga oddiy tilda yozing, yordamchi javob beradi.": "Questions? Message the bot in plain words and the assistant will answer.", "Boshlash 🚀": "Start 🚀", "Sizga": "You've got", "kunlik Premium sovg'a qilindi!": "days of Premium as a gift!", "Shu kunlar davomida": "During these days try", "gap, biznes va ombor": "gap, business and stock", "biznes va ombor, qarz va nasiya": "business and stock, debts and instalments", ", oylik limitlar va eslatmalarni bemalol sinab ko'ring.": ", monthly limits and reminders.", "Gap, biznes va ombor, limitlar va eslatmalar": "Gap, business & stock, limits and reminders", "💎 PREMIUM": "💎 PREMIUM", "Hisob yo'q. Sozlamalarda qo'shing.": "No accounts. Add them in Settings.", "Hali gap yo'q.": "No gaps yet.", "Umumiy": "General", "1 oylik": "1 month", "Asosiy": "Home", "ta yozuv qo'shildi": "entries added", "ta sozlama": "settings", "ta takror o'tkazildi": "duplicates skipped", "ta qator o'qilmadi": "lines unreadable", "Avval ro'yxatni joylang": "Paste the list first", "Fayl o'qildi. Endi \"Import qilish\" ni bosing.": "File loaded. Now tap “Import”.", "Import to'liq saqlanmadi. Internetni tekshirib, qayta urinib ko'ring.": "Import wasn't fully saved. Check your connection and try again.", "Belgilandi ✅ Endi qaysi hisobdan berganingizni tanlab saqlang": "Marked ✅ Now choose the account you paid from and save", "Belgilandi ✅ Endi pul tushgan hisobni tanlab saqlang": "Marked ✅ Now choose the account the money went to and save", "Qaysi hisobdan berganingizni tanlang": "Choose the account you paid from", "Pul tushgan hisobni «Qayerga» qismidan tanlang": "Choose the receiving account under “To”", "Gap yaratish Premium'da": "Creating gaps is Premium", "Yaratib bo'lmadi. Internetni tekshiring.": "Couldn't create. Check your connection.", "Bu mahsulot haqida boshqa ogohlantirmaylikmi? Yangi partiya kiritsangiz, ogohlantirish yana yoqiladi.": "Stop alerts for this product? They'll turn back on when you add a new batch.", "Rostdan ham? Bu amalni qaytarib bo'lmaydi.": "Are you sure? This can't be undone.", "Barcha yozuvlar va sozlamalar o'chiriladi. Davom etasizmi?": "All entries and settings will be deleted. Continue?", "Gap qo'shildi": "Gap added", "Bir marta bosish": "One tap", "Mening depozitim": "My deposit", "Yangi buyurtma berish vaqti": "Time to reorder", "Bog'lash (ixtiyoriy)": "Link (optional)", "Qarz/nasiya uchun: qolgan qarz, oylik to'lov, to'lov kuni va birinchi to'lov oyi. Qarz mashina yoki biznes uchun olingan bo'lsa, «Bog'lash» orqali tanlang: to'lovlari o'sha hisobotda ham ko'rinadi.": "For a debt/instalment: remaining amount, monthly payment, payment day and first payment month. If it's for a car or business, pick it under “Link” — payments will also show in that report.", "Biznes qarzi/krediti to'lovi": "Business loan payment", "🔄 Boshqa akkauntga ko'chirish": "🔄 Move to another account", "Yangi Telegram akkauntga barcha yozuvlar, hisoblar, sozlamalar va omborni ko'chirish uchun. Ma'lumotlar shifrlanadi, kalit faqat kodda.": "Move all entries, accounts, settings and stock to a new Telegram account. Data is encrypted; the key is only in the code.", "Ko'chirish kodini olish": "Get transfer code", "📋 Kodni nusxalash": "📋 Copy code", "Yangi akkauntda ilovani oching va shu kodni kiriting (tanishuvning birinchi sahifasida yoki Sozlamalar → Ko'chirish). Kod 24 soat amal qiladi.": "Open the app in the new account and enter this code (on the first welcome screen or in Settings → Move). The code is valid for 24 hours.", "Boshqa akkauntdan olingan kod bilan tiklash:": "Restore with a code from another account:", "Tiklash": "Restore", "🔄 Boshqa akkauntdan ko'chiryapman": "🔄 I'm moving from another account", "Eski akkauntda olingan kodni kiriting:": "Enter the code from your old account:", "Kod noto'g'ri: 11 ta belgi bo'lishi kerak": "Invalid code: it must be 11 characters", "Kod topilmadi yoki muddati o'tgan": "Code not found or expired", "Ulanib bo'lmadi. Internetni tekshiring.": "Couldn't connect. Check your connection.", "Kodning ikkinchi qismi noto'g'ri. Tekshirib, qayta kiriting.": "The second part of the code is wrong. Check and try again.", "Ko'chirilmoqda...": "Moving...", "Ko'chirildi! Ilova qayta ochilmoqda...": "Moved! Reopening the app...", "Saqlashda xato. Kod hali amal qiladi, qayta urinib ko'ring.": "Save error. The code is still valid, try again.", "Kod olib bo'lmadi. Internetni tekshiring.": "Couldn't get a code. Check your connection.", "Ma'lumotlar juda katta": "Too much data", "Shu akkauntdagi hozirgi ma'lumotlar ko'chirilgan ma'lumotlar bilan almashtiriladi. Davom etasizmi?": "Current data in this account will be replaced with the transferred data. Continue?", "-sana": "th", "berdi": "paid", "gapiga qo'shiling!": "— join the gap!", "Sovg'a va marosim": "Gifts & events"};
+// yangi matnlar tarjimasi
+Object.assign(RU, {"Internet yo'q": "Нет интернета", "ta o'zgarish keyin yuboriladi": "изм. отправятся позже", "ta o'zgarish serverga yuborilishini kutmoqda": "изм. ждут отправки на сервер", "Hammasi serverda saqlangan": "Всё сохранено на сервере", "Ma'lumotlar SubFinance serverida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi. Internet bo'lmasa ham yozaverasiz, keyin o'zi yuboriladi.": "Данные хранятся на сервере SubFinance и привязаны к вашему аккаунту Telegram: одинаково на телефоне и компьютере. Без интернета тоже можно записывать — всё отправится само, когда связь появится.", "Sinov rejimi: ma'lumotlar faqat shu brauzerda saqlanmoqda. Telegram ichida ochilganda serverga saqlanadi.": "Тестовый режим: данные хранятся только в этом браузере. В Telegram они сохраняются на сервере.", "Ma'lumotlaringiz serverga ko'chirilmoqda…": "Переносим ваши данные на сервер…", "oy ma'lumotini o'qib bo'lmadi. U Telegram bulutida saqlanib qoldi.": "мес. не удалось прочитать. Данные остались в облаке Telegram.", "Eski versiyadan": "Из старой версии:", "O'chirib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Не удалось удалить. Проверьте интернет и попробуйте снова."});
+Object.assign(EN, {"Internet yo'q": "No internet", "ta o'zgarish keyin yuboriladi": "changes will upload later", "ta o'zgarish serverga yuborilishini kutmoqda": "changes waiting to upload", "Hammasi serverda saqlangan": "Everything is saved on the server", "Ma'lumotlar SubFinance serverida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi. Internet bo'lmasa ham yozaverasiz, keyin o'zi yuboriladi.": "Your data is stored on the SubFinance server and tied to your Telegram account: the same on phone and computer. You can keep logging offline — it uploads by itself later.", "Sinov rejimi: ma'lumotlar faqat shu brauzerda saqlanmoqda. Telegram ichida ochilganda serverga saqlanadi.": "Test mode: data is stored only in this browser. Inside Telegram it is saved on the server.", "Ma'lumotlaringiz serverga ko'chirilmoqda…": "Moving your data to the server…", "oy ma'lumotini o'qib bo'lmadi. U Telegram bulutida saqlanib qoldi.": "month(s) couldn't be read. The data stayed in Telegram cloud.", "Eski versiyadan": "From the old version:", "O'chirib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Couldn't delete. Check your connection and try again."});
+Object.assign(RU, {"Yozuvni tahrirlash": "Редактирование записи", "Yozuvni o'chirish": "Удалить запись", "O'zgartirildi": "Изменено", "Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.": "Нажмите на запись, чтобы изменить или удалить её.", "O'zgarishlar saqlanmagan": "Изменения не сохранены", "Sozlamalardagi o'zgarishlar saqlanmagan. Saqlaymi?": "Изменения в настройках не сохранены. Сохранить?", "ta yozuv shu hisobga bog'langan.": "записей привязано к этому счёту.", "Hisobni o'chirsangiz, bu yozuvlar hisobsiz qoladi va qoldiqlar noto'g'ri chiqadi. Baribir o'chiraymi?": "Если удалить счёт, они останутся без счёта и остатки будут неверными. Всё равно удалить?", "Hisobni o'chirish": "Удалить счёт", "Hisob nomi": "Название счёта", "Turi": "Тип", "Valyuta": "Валюта", "Boshlang'ich balans": "Начальный баланс", "Qolgan qarz": "Остаток долга", "To'lov kuni": "День платежа", "Birinchi oylik to'lov oyi": "Месяц первого платежа", "Mashina yoki biznesga bog'lash (ixtiyoriy)": "Привязать к машине или бизнесу (необязательно)", "Bog'lanmagan": "Не привязан", "o'tgan oyning shu kunlariga nisbatan": "к тем же дням прошлого месяца", "O'rtacha oylik xarajat": "Средний расход в месяц", "(tugagan oylar)": "(завершённые месяцы)"});
+Object.assign(EN, {"Yozuvni tahrirlash": "Edit entry", "Yozuvni o'chirish": "Delete entry", "O'zgartirildi": "Updated", "Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.": "Tap an entry to edit or delete it.", "O'zgarishlar saqlanmagan": "Unsaved changes", "Sozlamalardagi o'zgarishlar saqlanmagan. Saqlaymi?": "Your settings changes are not saved. Save them?", "ta yozuv shu hisobga bog'langan.": "entries are linked to this account.", "Hisobni o'chirsangiz, bu yozuvlar hisobsiz qoladi va qoldiqlar noto'g'ri chiqadi. Baribir o'chiraymi?": "If you delete it, they will lose their account and balances will be wrong. Delete anyway?", "Hisobni o'chirish": "Delete account", "Hisob nomi": "Account name", "Turi": "Type", "Valyuta": "Currency", "Boshlang'ich balans": "Opening balance", "Qolgan qarz": "Remaining debt", "To'lov kuni": "Payment day", "Birinchi oylik to'lov oyi": "First payment month", "Mashina yoki biznesga bog'lash (ixtiyoriy)": "Link to a car or business (optional)", "Bog'lanmagan": "Not linked", "o'tgan oyning shu kunlariga nisbatan": "vs. same days last month", "O'rtacha oylik xarajat": "Average monthly spending", "(tugagan oylar)": "(completed months)"});
 const LANGS = [["uz", "O'zbekcha"], ["uzc", "Ўзбекча"], ["ru", "Русский"], ["en", "English"]];
 let LANG = "uz";
 const defaultLang = () => { const c = inTg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code; return c === "ru" ? "ru" : "uz"; };
@@ -1134,15 +1417,20 @@ function donutSvg(parts) {
 function dailySvg(vals, today) {
   const W = 320, H = 110, max = Math.max(1, ...vals), n = vals.length, bw = (W - 10) / n;
   let g = "";
-  vals.forEach((v, i) => { const h = (H - 22) * v / max; g += `<rect x="${5 + i * bw + 1}" y="${H - 16 - h}" width="${Math.max(2, bw - 2)}" height="${Math.max(v ? 2 : 0, h)}" rx="2" fill="${i + 1 === today ? "var(--accent)" : "var(--exp)"}" opacity="${i + 1 > today ? .25 : .85}"/>`; });
+  vals.forEach((v, i) => { const h = (H - 22) * v / max; g += `<rect x="${5 + i * bw + 1}" y="${H - 16 - h}" width="${Math.max(2, bw - 2)}" height="${Math.max(v ? 2 : 0, h)}" rx="2" fill="var(--exp)" opacity="${i + 1 > today ? .18 : i + 1 === today ? 1 : .55}"/>`; });
   [1, 10, 20, n].forEach(d => g += `<text x="${5 + (d - .5) * bw}" y="${H - 3}" text-anchor="middle">${d}</text>`);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kunlik xarajatlar">${g}</svg>`;
 }
 function renderDash() {
   const { y, m } = view, cur = monthStats(y, m);
-  const pm = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }, prev = monthStats(pm.y, pm.m);
+  const pm = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 };
+  const now0 = new Date(), isCurM = now0.getFullYear() === y && now0.getMonth() + 1 === m;
+  // Joriy oy hali tugamagan: uni o'tgan oyning xuddi shu kunlari bilan solishtiramiz (2 kunni 30 kun bilan emas)
+  const prevAll = monthStats(pm.y, pm.m);
+  const prev = isCurM ? totals(prevAll.E.filter(e => +e.d.slice(8) <= now0.getDate())) : prevAll;
+  const cmpTxt = isCurM ? "o'tgan oyning shu kunlariga nisbatan" : "o'tgan oyga nisbatan";
   const saved = cur.inc - cur.exp, rate = cur.inc ? Math.round(saved / cur.inc * 100) : null;
-  const kpi = (lbl, val, p, good) => `<div class="kpi"><small>${lbl}</small><b>${val}</b>${p === null ? "<em>&nbsp;</em>" : `<em class="${(p >= 0) === good ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p)}% o'tgan oyga nisbatan</em>`}</div>`;
+  const kpi = (lbl, val, p, good) => `<div class="kpi"><small>${lbl}</small><b>${val}</b>${p === null ? "<em>&nbsp;</em>" : `<em class="${(p >= 0) === good ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p)}% ${cmpTxt}</em>`}</div>`;
   let h = `<div class="kpis">
     ${kpi("Tushum", fmt(cur.inc), pct(cur.inc, prev.inc), true)}
     ${kpi("Xarajat", fmt(cur.exp), pct(cur.exp, prev.exp), false)}
@@ -1170,9 +1458,10 @@ function renderDash() {
   if (isPremium()) {
     const rows = [];
     for (let i = 5; i >= 0; i--) { let yy = y, mm = m - i; while (mm < 1) { mm += 12; yy--; } const st = monthStats(yy, mm); rows.push({ lbl: ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"][mm - 1], inc: st.inc, exp: st.exp }); }
-    const avgExp = rows.reduce((s, r) => s + r.exp, 0) / rows.filter(r => r.exp).length || 0;
+    const full = rows.filter((r, i) => r.exp && !(isCurM && i === rows.length - 1));
+    const avgExp = full.length ? full.reduce((s, r) => s + r.exp, 0) / full.length : 0;
     h += `<section class="card"><h2>6 oylik dinamika</h2>${trendSvg(rows)}
-      <p class="hint" style="margin:6px 0 0"><span style="color:var(--inc)">■</span> tushum &nbsp; <span style="color:var(--exp)">■</span> xarajat${avgExp ? ` · o'rtacha oylik xarajat: <b>${fmt(avgExp)}</b>` : ""}</p></section>`;
+      <p class="hint" style="margin:6px 0 0"><span style="color:var(--inc)">■</span> tushum &nbsp; <span style="color:var(--exp)">■</span> xarajat${avgExp ? `<br>O'rtacha oylik xarajat${isCurM ? " (tugagan oylar)" : ""}: <b>${fmt(avgExp)}</b>` : ""}</p></section>`;
   } else h += lockCard("6 oylik dinamika", "Oylar bo'yicha tushum va xarajat grafigi hamda oy oxirigacha prognoz Premium'da.");
   // eng katta xarajatlar
   const big = cur.E.filter(e => e.k === "x" && e.c !== CAT.BIZ).sort((a, b) => uzsOf(b) - uzsOf(a)).slice(0, 5);
@@ -1199,7 +1488,8 @@ async function makeTransfer() {
     const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await tKey(secret), pt));
     const blob = new Uint8Array(12 + ct.length); blob.set(iv); blob.set(ct, 12);
     const r = await api("/api/backup", { data: b64(blob) });
-    TCODE = `${r.id}-${secret}`; haptic("success"); render();
+    TCODE = `${r.id}-${secret}`; haptic("success");
+    const tc = $("#tcard"); if (tc) tc.outerHTML = transferCard(); else render();
   } catch (e) { toast(e.message === "400" ? "Ma'lumotlar juda katta" : "Kod olib bo'lmadi. Internetni tekshiring."); }
 }
 async function restoreTransfer(raw) {
@@ -1219,18 +1509,17 @@ async function restoreTransfer(raw) {
   } catch (e) { return toast("Kodning ikkinchi qismi noto'g'ri. Tekshirib, qayta kiriting."); }
   try {
     toast("Ko'chirilmoqda...");
-    const old = []; for (const [mk, n] of Object.entries(idx)) for (let i = 0; i < n; i++) old.push(`m${mk}_${i}`);
-    for (let i = 0; i < old.length; i += 20) await store.del(old.slice(i, i + 20));
-    idx = {}; DB = data.DB || {};
-    for (const mk of Object.keys(DB)) await saveMonth(mk);
+    DB = data.DB || {}; normalizeAll();
     cfg = Object.assign({}, cfg, data.cfg || {}, { onboarded: true, lang: LANG });
-    await store.set("cfg", JSON.stringify(cfg));
+    OUT.cfg = true; persist();            // eski yozuvlar o'chirilgan, yangilari qo'shilgan deb yuboriladi
+    await sync();
+    if (pendingCount()) throw new Error("net");
     api("/api/restore", { id, done: true }).catch(() => {});
     haptic("success"); toast("Ko'chirildi! Ilova qayta ochilmoqda...");
     setTimeout(() => location.reload(), 1200);
   } catch (e) { toast("Saqlashda xato. Kod hali amal qiladi, qayta urinib ko'ring."); }
 }
-const transferCard = () => `<section class="card"><h2>🔄 Boshqa akkauntga ko'chirish</h2>
+const transferCard = () => `<section class="card" id="tcard"><h2>🔄 Boshqa akkauntga ko'chirish</h2>
   <p class="hint" style="margin:-4px 0 10px">Yangi Telegram akkauntga barcha yozuvlar, hisoblar, sozlamalar va omborni ko'chirish uchun. Ma'lumotlar shifrlanadi, kalit faqat kodda.</p>
   ${TCODE ? `<div class="tcode nt">${TCODE}</div><button class="secondary" data-act="tcopy" style="background:var(--bg2)">📋 Kodni nusxalash</button>
     <p class="hint" style="margin:6px 0 0">Yangi akkauntda ilovani oching va shu kodni kiriting (tanishuvning birinchi sahifasida yoki Sozlamalar → Ko'chirish). Kod 24 soat amal qiladi.</p>`
@@ -1657,22 +1946,47 @@ async function payStars() {
     });
   } catch (e) { toast("To'lov oynasini ochib bo'lmadi. Keyinroq urinib ko'ring."); }
 }
+// Qarz/nasiya va gap kunlari: faqat hali to'lanmagan qarzlar
+function remindDays() {
+  const b = balances(), sort = a => [...new Set(a)].sort((x, y) => x - y);
+  return {
+    pays: sort(cfg.accounts.filter(a => a.type === "debt" && a.day && (-(b[a.id] || 0) > 0.001)).map(a => a.day)),
+    gaps: sort((cfg.gaps || []).map(g => +g.day).filter(Boolean))
+  };
+}
 async function sendRemind() {
   const h = +$("#remHour").value, pay = $("#remPay").checked;
-  const pays = pay ? [...new Set(cfg.accounts.filter(a => a.type === "debt" && a.day && (-(balances()[a.id] || 0) > 0.001)).map(a => a.day))] : [];
-  const gaps = pay ? [...new Set((cfg.gaps || []).map(g => g.day))] : [];
+  const { pays, gaps } = pay ? remindDays() : { pays: [], gaps: [] };
   cfg.remind = { hour: h, pay }; saveCfgStore().catch(() => {});
   if (!inTg) return toast("Faqat Telegram ichida ishlaydi");
-  try { await api("/api/remind", { hour: h, pays, gaps }); haptic("success"); toast("Saqlandi. Bot tasdiq xabarini yubordi."); }
+  try {
+    await api("/api/remind", { hour: h, pays, gaps });
+    PLAN.remind = { hour: h, pays: pays.join(","), gaps: gaps.join(",") };   // ekranda eski vaqt qolib ketmasin
+    haptic("success"); toast("Saqlandi. Bot tasdiq xabarini yubordi.");
+  }
   catch (e) { toast(e.message === "402" ? "Eslatmalar Premium'da ishlaydi" : "Saqlab bo'lmadi. Internetni tekshiring."); }
+}
+// Qarz yopilsa yoki yangi qarz qo'shilsa, serverdagi to'lov kunlarini jimgina yangilaydi
+let remSyncing = false;
+async function syncRemindDays() {
+  const R = PLAN.remind;
+  if (!inTg || remSyncing || !PLAN.premium || !R || !(R.hour > 0) || cfg.remind?.pay === false) return;
+  const { pays, gaps } = remindDays();
+  if (pays.join(",") === (R.pays || "") && gaps.join(",") === (R.gaps || "")) return;
+  remSyncing = true;
+  try { await api("/api/remind", { hour: R.hour, pays, gaps, quiet: true }); R.pays = pays.join(","); R.gaps = gaps.join(","); }
+  catch (e) {} finally { remSyncing = false; }
 }
 async function resetAll() {
   if (!await ask("Barcha yozuvlar va sozlamalar o'chiriladi. Davom etasizmi?")) return;
   if (!await ask("Rostdan ham? Bu amalni qaytarib bo'lmaydi.")) return;
-  const keys = ["cfg", "idx"];
-  for (const [mk, n] of Object.entries(idx)) for (let i = 0; i < n; i++) keys.push(`m${mk}_${i}`);
-  try { for (let i = 0; i < keys.length; i += 20) await store.del(keys.slice(i, i + 20)); location.reload(); }
-  catch (e) { toast("O'chirib bo'lmadi. Qayta urinib ko'ring."); }
+  try {
+    if (inTg) await api("/api/wipe", { confirm: "wipe" });          // serverda (boshqa qurilmalarda ham) o'chadi
+    const v = await store.get(["idx"]);
+    await store.del(legacyKeys(v.idx));                              // Telegram bulutidagi eski nusxa ham o'chadi
+    ["db", "sync", "out"].forEach(ldel);
+    location.reload();
+  } catch (e) { toast("O'chirib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."); }
 }
 /* ---------- Qo'shish ---------- */
 function openPay(id) {
@@ -1717,6 +2031,7 @@ function syncAmt() { $("#amt").value = cleanNum($("#amt").value, true); }
 function renderAdd() {
   const d = draft;
   $("#add").dataset.kind = d.kind;
+  $("#editHead").hidden = $("#delEntry").hidden = !d.editId;
   const lockCur = (d.kind === "o" && d.from) || (d.kind !== "o" && d.acc);
   $("#curBtn").textContent = d.cur === "USD" ? "$ dollar" : "so'm";
   $("#curBtn").disabled = !!lockCur;
@@ -1795,49 +2110,78 @@ function updateSave() {
   }
   btn.disabled = !ok; btn.textContent = label;
 }
+/* Yozuvni tahrirlash: ro'yxatdagi yozuv bosilganda shu forma to'ldirilgan holda ochiladi */
+function openEdit(id) {
+  const mk = mkOf(view.y, view.m), e = (DB[mk] || []).find(x => x.id === id);
+  if (!e) return;
+  if (broken.has(mk)) return toast("Bu oy ma'lumotlari o'qilmadi. Ilovani qayta oching.");
+  if (!cfg.editTip) { cfg.editTip = 1; saveCfgStore().catch(() => {}); }
+  openAdd(e.k, true);
+  const d = draft;
+  Object.assign(d, { editId: e.id, editMk: mk, orig: e, amtTouched: true, cur: e.cur });
+  if (e.k === "o") {
+    d.from = accById(e.acc) ? e.acc : ""; d.to = accById(e.to) ? e.to : ""; d.p = e.p || "";
+    if (e.a2 !== undefined) d.a2s = cleanNum(String(e.a2), true);
+  } else {
+    d.path = e.b ? [e.c, e.b, e.s] : [e.c, e.s];
+    d.acc = e.acc && accById(e.acc) ? e.acc : "";
+    if (e.item) { d.item = e.item; d.q = +e.q || 0; $("#qty").value = e.q ? String(e.q) : ""; }
+  }
+  $("#amt").value = cleanNum(String(e.a), true);
+  $("#note").value = e.n || ""; $("#date").value = e.d;
+  renderAdd();
+}
 async function saveEntry() {
   const d = draft, a = amountVal(), date = $("#date").value || todayStr();
-  const mk = date.slice(0, 7).replace("-", "_");
-  if (broken.has(mk)) { toast("Bu oy ma'lumotlari o'qilmadi. Ilovani qayta oching."); return; }
+  const mk = date.slice(0, 7).replace("-", "_"), old = d.editId ? d.orig : null;
+  if (broken.has(mk) || (old && broken.has(d.editMk))) { toast("Bu oy ma'lumotlari o'qilmadi. Ilovani qayta oching."); return; }
   let e;
   if (d.kind === "o") {
     const f = accById(d.from), t = accById(d.to);
-    e = { id: uid(), d: date, k: "o", a, cur: f.cur, acc: f.id, to: t.id, n: $("#note").value.trim() };
+    e = { id: old ? old.id : uid(), d: date, k: "o", a, cur: f.cur, acc: f.id, to: t.id, n: $("#note").value.trim() };
     if (f.cur !== t.cur) e.a2 = parseNum(d.a2s);
     if ((t.type === "recv") !== (f.type === "recv") && (d.p || "").trim()) e.p = d.p.trim();
   } else {
     const p = d.path;
-    e = { id: uid(), d: date, k: d.kind, c: p[0], b: p.length === 3 ? p[1] : "", s: p[p.length - 1], a, cur: d.cur, acc: d.acc, n: $("#note").value.trim() };
+    e = { id: old ? old.id : uid(), d: date, k: d.kind, c: p[0], b: p.length === 3 ? p[1] : "", s: p[p.length - 1], a, cur: d.cur, acc: d.acc, n: $("#note").value.trim() };
     const mode = itemMode(d);
     if (mode) { e.item = d.item; if (mode !== ITEM_CARGO) e.q = d.q; if (mode === ITEM_OPEN) e.acc = ""; }
   }
-  if (e.cur === "USD" || (e.k === "o" && accById(e.to)?.cur === "USD")) e.r = +cfg.rate;
-  (DB[mk] = DB[mk] || []).push(e);
+  // dollar kursi: tahrirlashda yozuv kiritilgan kundagi kurs saqlanib qoladi
+  if (e.cur === "USD" || (e.k === "o" && accById(e.to)?.cur === "USD")) e.r = old && +old.r ? +old.r : +cfg.rate;
+  const touched = old && old.id && d.editMk !== mk ? [mk, d.editMk] : [mk];
+  const snap = Object.fromEntries(touched.map(k => [k, DB[k] ? [...DB[k]] : undefined]));
+  if (old) {
+    if (d.editMk === mk) DB[mk] = (DB[mk] || []).map(x => x.id === old.id ? e : x);
+    else { DB[d.editMk] = (DB[d.editMk] || []).filter(x => x.id !== old.id); (DB[mk] = DB[mk] || []).push(e); }
+  } else (DB[mk] = DB[mk] || []).push(e);
   $("#save").disabled = true;
   try {
-    await enqueue(() => saveMonth(mk));
+    for (const k of touched) await enqueue(() => saveMonth(k));
     if (d.inboxId) inboxDone([d.inboxId]);
     let cfgDirty = false;
     if (d.kind !== "o" && cfg.lastAcc !== d.acc) { cfg.lastAcc = d.acc; cfgDirty = true; }
     if (e.item && e.q > 0 && e.s === ITEM_SALE) { cfg.prices = cfg.prices || {}; (cfg.prices[e.b] = cfg.prices[e.b] || {})[e.item] = Math.round(uzsOf(e) / e.q); cfgDirty = true; }
     if (cfgDirty) saveCfgStore().catch(() => {});
-    haptic("success"); toast("Saqlandi");
+    haptic("success"); toast(old ? "O'zgartirildi" : "Saqlandi");
     view = { y: +date.slice(0, 4), m: +date.slice(5, 7) };
     show("home");
   } catch (err) {
-    DB[mk] = DB[mk].filter(x => x.id !== e.id);
+    for (const k of touched) { if (snap[k]) DB[k] = snap[k]; else delete DB[k]; }
     toast("Saqlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.");
     updateSave();
   }
 }
-async function askDelete(id) {
-  const mk = mkOf(view.y, view.m), arr = DB[mk] || [], e = arr.find(x => x.id === id);
-  if (!e) return;
-  if (!await ask(`O'chirilsinmi?\n${entryTitle(e)} — ${money(e.a, e.cur)}${e.cur === "USD" ? "" : " so'm"}`)) return;
+async function askDelete(id, mk = mkOf(view.y, view.m)) {
+  const arr = DB[mk] || [], e = arr.find(x => x.id === id);
+  if (!e) return false;
+  if (!await ask(`O'chirilsinmi?\n${entryTitle(e)} — ${money(e.a, e.cur)}${e.cur === "USD" ? "" : " so'm"}`)) return false;
   DB[mk] = arr.filter(x => x.id !== id);
+  let ok = true;
   try { await enqueue(() => saveMonth(mk)); haptic("success"); toast("O'chirildi"); }
-  catch (err) { DB[mk] = arr; toast("O'chirib bo'lmadi. Qayta urinib ko'ring."); }
+  catch (err) { DB[mk] = arr; ok = false; toast("O'chirib bo'lmadi. Qayta urinib ko'ring."); }
   render();
+  return ok;
 }
 
 /* ---------- Eksport / import ---------- */
@@ -2112,7 +2456,11 @@ setInterval(() => {
 document.addEventListener("click", ev => {
   const t = ev.target.closest("button"); if (!t) return;
   const a = t.dataset.act, d = draft;
-  if (t.dataset.tab) return show(t.dataset.tab);
+  if (t.dataset.tab) {
+    const tab = t.dataset.tab;
+    if (tab === "settings" && screen === "settings") return;
+    leaveSettings().then(ok => ok && show(tab)); return;
+  }
   if (a === "prev" || a === "next") {
     let m = view.m + (a === "next" ? 1 : -1), y = view.y;
     if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
@@ -2135,19 +2483,33 @@ document.addEventListener("click", ev => {
     if (t.dataset.crumb !== undefined) { d.path = $("#grid")._base.slice(0, +t.dataset.crumb); return renderAdd(); }
     if (t.classList.contains("cell")) { d.path = [...$("#grid")._base, $("#grid")._items[+t.dataset.i]]; haptic("select"); return renderAdd(); }
     if (t.id === "save") return saveEntry();
+    if (t.id === "delEntry") { askDelete(d.editId, d.editMk).then(ok => ok && show("home")); return; }
   }
-  if (t.dataset.del) return askDelete(t.dataset.del);
+  if (t.dataset.edit) return openEdit(t.dataset.edit);
   if (a === "export") return isPremium() ? exportTsv() : goPremium();
   if (a === "saveval") return saveVal(t.dataset.id);
   if (a === "pay") return openPay(t.dataset.id);
   if (a === "repay") return openRepay(t.dataset.name);
-  if (a === "addrow") { const box = $("#" + t.dataset.to); box.insertAdjacentHTML("beforeend", rowInput("")); box.lastElementChild.querySelector("input").focus(); return; }
-  if (a === "addacc") { const box = $("#accList"); box.insertAdjacentHTML("beforeend", accRow({ id: uid(), name: "", cur: "UZS", type: "card", open: 0 })); box.lastElementChild.querySelector("input").focus(); return; }
-  if (a === "delrow") return t.closest(".irow, .arow").remove();
+  if (a === "addrow") { const box = $("#" + t.dataset.to); box.insertAdjacentHTML("beforeend", rowInput("")); box.lastElementChild.querySelector("input").focus(); setDirty(true); return; }
+  if (a === "addacc") { const box = $("#accList"); box.insertAdjacentHTML("beforeend", accRow({ id: uid(), name: "", cur: "UZS", type: "card", open: 0 })); box.lastElementChild.querySelector("input").focus(); setDirty(true); return; }
+  if (a === "delrow") {
+    const row = t.closest(".irow, .arow");
+    const id = row.classList.contains("arow") ? row.dataset.id : "";
+    const n = id ? allEntries().filter(e => e.acc === id || e.to === id).length : 0;
+    if (!n) { row.remove(); setDirty(true); return; }
+    const name = row.querySelector(".an").value.trim() || accName(id);
+    ask(`«${name}»: ${n} ta yozuv shu hisobga bog'langan. Hisobni o'chirsangiz, bu yozuvlar hisobsiz qoladi va qoldiqlar noto'g'ri chiqadi. Baribir o'chiraymi?`)
+      .then(ok => { if (ok) { row.remove(); setDirty(true); } });
+    return;
+  }
   if (a === "savecfg") return saveCfg();
   if (a === "import") return doImport();
   if (a === "reset") return resetAll();
-  if (t.dataset.lang) { setLang(t.dataset.lang); haptic("select"); return render(); }
+  if (t.dataset.lang) {
+    setLang(t.dataset.lang); haptic("select");
+    if (screen === "settings") { $$("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG)); return; }
+    return render();
+  }
   if (a === "tmake") return makeTransfer();
   if (a === "tcopy") return copyText(TCODE).then(() => toast("Nusxalandi")).catch(() => toast("Nusxalab bo'lmadi"));
   if (a === "trestore") return restoreTransfer($("#tIn") && $("#tIn").value);
@@ -2166,9 +2528,9 @@ document.addEventListener("click", ev => {
   if (a === "onbskip") { onb.step = 2; window.scrollTo(0, 0); return renderOnb(); }
   if (a === "onbback") { onbReadInputs(); onb.step--; if (onb.step === 1) onb.slide = slideList().length - 1; return renderOnb(); }
   if (a === "onbdone") return onbDone();
-  if (a === "onbstart") return startOnb();
+  if (a === "onbstart") { leaveSettings().then(ok => ok && startOnb()); return; }
   if (a === "helpbot") { const l = `https://t.me/${BOT_USERNAME}?start=help`; return inTg && tg.openTelegramLink ? tg.openTelegramLink(l) : window.open(l, "_blank"); }
-  if (a === "gopremium") return goPremium();
+  if (a === "gopremium") { leaveSettings().then(ok => ok && goPremium()); return; }
   if (a === "paycard") return payCard();
   if (t.dataset.plan) { PAY.plan = t.dataset.plan; haptic("select"); return renderPrem(); }
   if (t.dataset.method) { PAY.method = t.dataset.method; haptic("select"); return renderPrem(); }
@@ -2214,6 +2576,10 @@ document.addEventListener("click", ev => {
   if (a === "ibclear") { ask("Botdan kelgan barcha yozuvlarni o'chiraymi?").then(ok => { if (ok) { inboxDone([], true); render(); } }); return; }
 });
 document.addEventListener("input", ev => {
+  if (screen === "settings" && ev.target.closest && ev.target.closest("#settings") && !SET_SKIP.has(ev.target.id)) {
+    if (ev.target.classList.contains("num")) ev.target.value = cleanNum(ev.target.value, true);
+    setDirty(true);
+  }
   if (ev.target.id === "amt") { draft.amtTouched = true; syncAmt(); updateSave(); }
   if (ev.target.id === "itemNew") { draft.item = ev.target.value.trim(); $$("#itemChips .chip").forEach(c => c.classList.toggle("on", c.dataset.item === draft.item)); renderItem(); updateSave(); }
   if (ev.target.id === "qty") { draft.q = parseNum(ev.target.value); renderItem(); updateSave(); }
@@ -2228,7 +2594,8 @@ document.addEventListener("change", ev => {
   if (ev.target.classList.contains("at")) {
     const row = ev.target.closest(".arow"), debt = ev.target.value === "debt";
     row.querySelector(".ext").hidden = !debt;
-    row.querySelector(".ao").placeholder = debt ? "Qarz qoldig'i" : "Boshl. qoldiq";
+    row.querySelector(".aol").textContent = debt ? "Qolgan qarz" : "Boshlang'ich balans";
+    setDirty(true);
     return;
   }
   if (ev.target.id !== "impFile" || !ev.target.files[0]) return;
@@ -2249,7 +2616,11 @@ $("#onb").addEventListener("touchend", ev => {
 }, { passive: true });
 $("#quick").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); applyQuick(); } });
 if (ver("6.1")) tg.BackButton.onClick(() => show(screen === "prem" ? "settings" : "home"));
-try { if (ver("8.0")) tg.onEvent("activated", async () => { await Promise.all([loadPlan(), loadShared(), loadInbox()]); applyTheme(); render(); }); } catch (e) {}
+try { if (ver("8.0")) tg.onEvent("activated", async () => { sync(); await Promise.all([loadPlan(), loadShared(), loadInbox()]); applyTheme(); if (!(screen === "settings" && settingsDirty) && screen !== "add") render(); }); } catch (e) {}
+// Boshqa qurilmadagi o'zgarishlar: ilova ochiq turganda har 90 soniyada va qayta ko'ringanda tekshiriladi
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
+window.addEventListener("online", () => sync());
+setInterval(() => { if (document.visibilityState === "visible") sync(); }, 90000);
 
 (async () => {
   const now = new Date();
@@ -2263,6 +2634,9 @@ try { if (ver("8.0")) tg.onEvent("activated", async () => { await Promise.all([l
     if (allEntries().length || (cfg.gaps || []).length) { cfg.onboarded = true; saveCfgStore().catch(() => {}); }
     else return startOnb();
   }
+  pingSoon(1500);
+  const rh = location.hash.match(/report=(\d{4})-(\d{2})/);
+  if (rh) { view = { y: +rh[1], m: +rh[2] }; return show("report"); }
   show(/gap=/.test(location.hash) ? "gap" : "home");
 })();
 </script>
