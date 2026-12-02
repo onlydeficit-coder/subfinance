@@ -344,7 +344,8 @@ button:active{transform:scale(.98)}
 .edhead{font-weight:700;font-size:16px;margin:2px 4px 10px}
 #add #save{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.14)}
 #add #save:disabled{opacity:1;background:var(--bg);color:var(--hint);box-shadow:0 6px 20px rgba(0,0,0,.10)}
-#accBox .chips{flex-wrap:wrap;overflow:visible}
+#accBox .chips{position:relative;scroll-behavior:auto}
+#accBox .chips.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
 #settings{padding-bottom:60px}
 .dirty #toast{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
 .savebar{position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--text);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.22);font-size:14px;font-weight:500}
@@ -2028,8 +2029,20 @@ function cleanNum(v, dec) {
 }
 const amountVal = () => parseNum($("#amt").value);
 function syncAmt() { $("#amt").value = cleanNum($("#amt").value, true); }
+// Hisob tugmalari yonga suriladi: qayta chizilganda surilgan joyi saqlanadi, tanlangani doim ko'rinadi,
+// o'ng tomonda yana tugma bo'lsa chekka xiralashadi.
+function fixChips(box, prev) {
+  box.querySelectorAll(".chips").forEach((r, i) => {
+    if (prev && prev[i] != null) r.scrollLeft = prev[i];
+    const on = r.querySelector(".chip.on");
+    if (on && (on.offsetLeft < r.scrollLeft || on.offsetLeft + on.offsetWidth > r.scrollLeft + r.clientWidth)) r.scrollLeft = Math.max(0, on.offsetLeft - 12);
+    const mark = () => r.classList.toggle("more", r.scrollWidth - r.scrollLeft - r.clientWidth > 4);
+    mark(); r.addEventListener("scroll", mark, { passive: true });
+  });
+}
 function renderAdd() {
   const d = draft;
+  const accPrev = [...$$("#accBox .chips")].map(r => r.scrollLeft);
   $("#add").dataset.kind = d.kind;
   $("#editHead").hidden = $("#delEntry").hidden = !d.editId;
   const lockCur = (d.kind === "o" && d.from) || (d.kind !== "o" && d.acc);
@@ -2048,12 +2061,14 @@ function renderAdd() {
     $("#accBox").innerHTML = `<div class="lab">Qayerdan</div><div class="chips">${accs.map(a => chip(a.id, a.name, a.id === d.from, "data-from")).join("")}</div>
       <div class="lab">Qayerga</div><div class="chips">${accs.map(a => chip(a.id, a.name, a.id === d.to, "data-to")).join("")}</div>
       ${diff ? `<div class="card fields"><input id="amt2" inputmode="decimal" placeholder="Tushgan summa (${t.cur === "USD" ? "$" : "so'm"})" value="${esc(d.a2s)}"></div>` : ""}${personBox}`;
+    fixChips($("#accBox"), accPrev);
     $("#itemBox").hidden = true;
     updateSave(); return;
   }
   $("#catBox").hidden = false;
   $("#accBox").innerHTML = `<div class="lab">${d.kind === "x" ? "Qaysi hisobdan" : "Qaysi hisobga"}</div>
     <div class="chips">${chip("", "Belgilanmagan", !d.acc, "data-acc")}${accs.map(a => chip(a.id, a.name, a.id === d.acc, "data-acc")).join("")}</div>`;
+  fixChips($("#accBox"), accPrev);
   let r = resolve(d.kind, d.path);
   if (!r) { d.path = []; r = resolve(d.kind, []); }
   const level = r.leaf ? r.parent : r.node;
