@@ -606,6 +606,48 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
 .goal .gt em{font-style:normal;font-weight:800;color:var(--inc)}
 .goal .gb{display:flex;gap:8px} .goal .gb .secondary{margin:0;flex:1}
 .goal .gb .x{width:46px;height:46px;border-radius:14px;background:var(--input);color:var(--hint);display:flex;align-items:center;justify-content:center}
+
+.recrow{padding:10px 0;border-top:1px solid var(--div)}
+.recrow .rt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:var(--text)}
+.recrow .rt>span:not(.ic2){flex:1;min-width:0;display:flex;flex-direction:column}
+.recrow .rt b{font-weight:700;font-size:14px} .recrow .rt small{font-size:12px;color:var(--hint)}
+.recrow .rt em{font-style:normal;font-weight:800;white-space:nowrap}
+.recrow.late .rt small{color:var(--over);font-weight:800}
+.rb{display:flex;gap:8px;margin-top:8px}
+.rb button{flex:1;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-text);font-weight:800;font-size:13.5px}
+.rb button.x{background:var(--input);color:var(--text)}
+.rb button.x[aria-label]{flex:none;width:44px;display:flex;align-items:center;justify-content:center}
+.recm .gt{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.recm .gt>span:not(.ic2){flex:1;display:flex;flex-direction:column} .recm .gt small{font-size:12px;color:var(--hint)}
+.recm.paused{opacity:.6}
+.recopt{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:4px}
+.recopt .mrow2 small{font-size:12px;color:var(--hint);font-weight:500}
+.recopt .mrow2{text-align:left;color:var(--text)}
+
+.shiftbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;color:var(--text)}
+.shiftbtn>span:not(.ic2){flex:1;display:flex;flex-direction:column} .shiftbtn b{font-weight:800} .shiftbtn small{font-size:12px;color:var(--hint)} .shiftbtn>svg{color:var(--hint)}
+.sht{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.sht label,.shr label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--hint);min-width:0}
+.sht input,.shr input,.shr select{border:1px solid var(--line);border-radius:12px;background:var(--input);padding:10px;font-weight:700;font-size:15px;outline:none;min-width:0;width:100%;color:var(--text)}
+.shr{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;align-items:end;margin-bottom:10px}
+.shr:has(select)~.shr:not(:has(select)), .shr:not(:has(select)){grid-template-columns:1fr}
+.fuelbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:4px}
+
+.bact{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.bact.two{grid-template-columns:1fr 1fr}
+.bact button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 4px;font-size:12px;font-weight:700;color:var(--text)}
+.bact.two button{flex-direction:row;justify-content:center;font-size:14px}
+.bact button svg{color:var(--inc)}
+.alr{padding:9px 0 9px 12px;border-left:3px solid var(--c-blue);margin:4px 0;font-size:13.5px;font-weight:600}
+.alr.warn{border-color:var(--warn)} .alr.over{border-color:var(--over)}
+.stb{font-style:normal;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.bzl{border-bottom:1px solid var(--div);padding:8px 0 10px}
+.bzl select,.bzl input{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--input);padding:10px;font-weight:700;outline:none;color:var(--text);margin-bottom:6px}
+.bzr{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.bzr:has(.bze){grid-template-columns:.8fr 1fr 1.2fr auto}
+.bzr label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:700;color:var(--hint);min-width:0}
+.bzr input{margin:0}
+.bzr .x{width:36px;height:40px;color:var(--hint)}
 </style>
 </head>
 <body>
@@ -644,6 +686,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
     <div class="quick"><input id="quick" autocomplete="off" enterkeyhint="send" placeholder="Nima uchun, qancha, qaysi hisobdan"><button data-act="quick" aria-label="Qo'shish"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div>
     <p class="qhint" id="qhint">Bir gap bilan yozing yoki 🎤 bilan ayting: <b>nima uchun · qancha · qaysi hisobdan</b>. Ilova o'zi to'ldiradi, siz faqat tekshirib saqlaysiz.</p>
     <div id="inboxBox"></div>
+    <div id="recBox"></div>
     <div id="dueBox"></div>
     <div id="lowBox"></div>
     <div class="actions">
@@ -666,6 +709,9 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
   <main id="budget" hidden></main>
   <main id="cats" hidden></main>
   <main id="acct" hidden></main>
+  <main id="recs" hidden></main>
+  <main id="shift" hidden></main>
+  <main id="biz" hidden></main>
   <main id="search" hidden></main>
 
   <main id="add" hidden>
@@ -769,6 +815,7 @@ const ICO = {
   wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
   tag: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
   receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   family: '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M19 8v6"/><path d="M22 11h-6"/>'
@@ -1162,9 +1209,10 @@ const ONE_TIME = new Set(["Litsenziya va ruxsatnoma", "Sug'urta", "Texosmotr", "
 const LEGACY = { "Benzin": "Yoqilg'i", "Litsenziya": "Litsenziya va ruxsatnoma", "Yandex (taksi/dostavka)": "Yandex Pro", "Yandex dostavka": "Yandex Pro", "Yandex taksi": "Yandex Pro", "Ehtiyot qism": "Ta'mir va ehtiyot qism" };
 const fixLegacy = e => { if (e.c === "🚗 Mashina" && LEGACY[e.s]) e.s = LEGACY[e.s]; return e; };
 const ITEM_IN = "Tovar xaridi", ITEM_CARGO = "Kargo/tamojnya", ITEM_SALE = "Sotuv", ITEM_OWN = "Shaxsiy foydalanish", ITEM_OPEN = "Boshlang'ich qoldiq";
-const ITEM_SUBS = [ITEM_IN, ITEM_CARGO, ITEM_SALE, ITEM_OWN, ITEM_OPEN];
-const BIZ_X = [ITEM_IN, ITEM_CARGO, "Reklama", "Yetkazish", "Xizmat haqi", "Komissiya", ITEM_OWN, ITEM_OPEN, "Boshqa"];
-const BIZ_T = [ITEM_SALE, "Boshqa"];
+const ITEM_GIFT = "Sovg'a/namuna", ITEM_LOSS = "Yo'qotish/brak", BIZ_DELIV = "Yetkazib berish haqi";
+const ITEM_SUBS = [ITEM_IN, ITEM_CARGO, ITEM_SALE, ITEM_OWN, ITEM_OPEN, ITEM_GIFT, ITEM_LOSS];
+const BIZ_X = [ITEM_IN, ITEM_CARGO, "Reklama", "Yetkazish", "Xizmat haqi", "Komissiya", ITEM_GIFT, ITEM_OWN, ITEM_OPEN, "Boshqa"];
+const BIZ_T = [ITEM_SALE, BIZ_DELIV, "Boshqa"];
 
 const PRESETS = { asosiy: "Umumiy", ayol: "Ayollar uchun" };
 /* ---- 1.2 Professional standart shablon ----
@@ -1180,7 +1228,7 @@ function treeBase(kind) {
   const L = a => a.slice();
   const dictOf = (names, fn) => { const o = {}; names.forEach(n => o[n] = fn(n)); return o; };
   const fam = dictOf(cfg.family, () => L(FAM2)); fam["Umumiy oila"] = ["Oilaviy sayr", "Sayohat", "Bayram"];
-  const biz = dictOf(cfg.biz, () => L(kind === "x" ? BIZ_X.filter(s => s !== "Boshqa") : [ITEM_SALE]));
+  const biz = dictOf(cfg.biz, () => L(kind === "x" ? BIZ_X.filter(s => s !== "Boshqa") : [ITEM_SALE, BIZ_DELIV]));
   const carsX = dictOf(cfg.cars, c => isTaxi(c) ? CAR_X2.concat(CAR_TAXI_X) : L(CAR_X2));
   const carsT = dictOf(cfg.cars.filter(isTaxi), () => L(CAR_T2));
   const T = {};
@@ -1326,7 +1374,8 @@ function stock(biz) {
   const P = {};
   for (const e of allEntries()) {
     if (!e.item || e.k === "o" || e.c !== CAT.BIZ || e.b !== biz) continue;
-    const p = P[e.item] || (P[e.item] = { inQ: 0, outQ: 0, cost: 0 });
+    const p = P[e.item] || (P[e.item] = { inQ: 0, outQ: 0, cost: 0, tq: 0, tc: 0 });
+    if (e.tr) { if (e.s === ITEM_IN) p.tq += +e.q || 0; p.tc += uzsOf(e); continue; }        // yo'ldagi tovar: puli to'langan, hali kelmagan
     if (e.k === "x" && (e.s === ITEM_IN || e.s === ITEM_OPEN)) { p.inQ += +e.q || 0; p.cost += uzsOf(e); }
     else if (e.k === "x" && e.s === ITEM_CARGO) p.cost += uzsOf(e);
     else if (e.q) p.outQ += +e.q;
@@ -1404,7 +1453,7 @@ let backTo = "home";
 function show(name) {
   if (NAV.includes(screen) && !NAV.includes(name)) backTo = screen;
   screen = name;
-  ["home", "dash", "report", "accounts", "gap", "settings", "add", "onb", "prem", "budget", "search", "cats", "acct"].forEach(id => $("#" + id).hidden = id !== name);
+  ["home", "dash", "report", "accounts", "gap", "settings", "add", "onb", "prem", "budget", "search", "cats", "acct", "recs", "shift", "biz"].forEach(id => $("#" + id).hidden = id !== name);
   $("#monthBar").hidden = true;
   $("#tabs").hidden = !NAV.includes(name);
   const tab = name === "report" ? "dash" : name;
@@ -1414,7 +1463,8 @@ function show(name) {
 }
 // Ekrandan chiqish: sozlamalardan saqlanmagan o'zgarish so'raladi, to'lov oynasidan sozlamalarga qaytiladi
 function goBack() {
-  if (screen === "prem" || screen === "cats") return show("settings");
+  if (screen === "biz" && BZ.mode) { BZ.mode = ""; return renderBiz(); }
+  if (screen === "prem" || screen === "cats" || (screen === "recs" && backTo !== "home")) return show("settings");
   if (screen === "settings") return leaveSettings().then(ok => ok && show(backTo));
   show(NAV.includes(backTo) ? backTo : "home");
 }
@@ -1423,7 +1473,7 @@ const statSeg = () => `<div class="seg"><button data-tab="dash" class="${screen 
 function render() {
   $("#monthTitle").textContent = `${MONTHS[view.m - 1]} ${view.y}`;
   applyTheme();
-  ({ home: renderHome, report: renderReport, accounts: renderAccounts, gap: renderGap, settings: renderSettings, add: renderAdd, onb: renderOnb, prem: renderPrem, dash: renderDash, budget: renderBudget, search: renderSearch, cats: renderCats, acct: renderAcct })[screen]();
+  ({ home: renderHome, report: renderReport, accounts: renderAccounts, gap: renderGap, settings: renderSettings, add: renderAdd, onb: renderOnb, prem: renderPrem, dash: renderDash, budget: renderBudget, search: renderSearch, cats: renderCats, acct: renderAcct, recs: renderRecs, shift: renderShift, biz: renderBiz })[screen]();
   if (screen === "dash" || screen === "report") $("#" + screen).insertAdjacentHTML("afterbegin", `<div class="ph"><h1>Statistika</h1></div>${statSeg()}${monthNav()}`);
   if (screen === "accounts") $("#accounts").insertAdjacentHTML("afterbegin", `<div class="ph"><h1>Hisoblar</h1></div>`);
   if (screen === "gap") $("#gap").insertAdjacentHTML("afterbegin", `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Gap</b><span class="ib ghost"></span></div>`);
@@ -1479,6 +1529,7 @@ function renderHome() {
   $("#famBox").innerHTML = cfg.preset === "ayol" && cfg.family.length
     ? `<section class="card"><h2>Bu oy kimga qancha</h2><div class="tiles">${cfg.family.map(n => `<div class="tile">${esc(n)}<b>${fmt(fam[n] || 0)}</b></div>`).join("")}<div class="tile">O'zimga<b>${fmt(me)}</b></div></div></section>` : "";
   $("#limBox").innerHTML = budgetCard(E);
+  $("#recBox").innerHTML = (isPremium() ? cfg.biz.map(b => `<button class="shiftbtn" data-act="openbiz" data-v="${esc(b)}"><span class="ic2 s c-orange">${ic("package", 17)}</span><span><b class="nt">${esc(b)}</b><small>Biznes paneli: buyurtma, xarid, foyda, mijozlar</small></span>${ic("chev", 18)}</button>`).join("") : "") + ((cfg.taxiCars || []).length ? `<button class="shiftbtn" data-act="openshift"><span class="ic2 s c-green">${ic("car", 17)}</span><span><b>Smena yakuni</b><small>Naqd, Yandex, karta va km bitta oynada</small></span>${ic("chev", 18)}</button>` : "") + recCardHtml();
   $("#inboxBox").innerHTML = inboxHtml();
   $("#dueBox").innerHTML = (isPremium() ? dueList() : []).map(d => `<div class="due${d.late ? " late" : ""}"><span><b>${esc(d.a.name)}: ${money(d.left, d.a.cur)}</b><small>${d.late ? "Muddati o'tgan" : "To'lov sanasi"}: ${d.date}</small></span><button data-act="pay" data-id="${esc(d.a.id)}">To'lash</button></div>`).join("");
   const head = `<div class="lhead"><button class="mnav" data-act="prev" aria-label="Oldingi oy">${ic("back", 17)}</button><b>${MONTHS[view.m - 1]} ${view.y}</b><button class="mnav" data-act="next" aria-label="Keyingi oy">${ic("chev", 17)}</button></div>`;
@@ -1560,7 +1611,7 @@ function renderReport() {
   if (Object.keys(xc).length) h += `<section class="card"><h2>Xarajatlar</h2><p class="hint" style="margin:-4px 0 10px">Tafsilotlarni ko'rish uchun kategoriyani bosing.</p>${dbars(xg, "exp", bySub, true)}</section>`;
   if (Object.keys(fam).length) h += `<section class="card"><h2>Oila a'zolari bo'yicha</h2>${dbars(famg, "exp", e => e.s)}</section>`;
   const carNames = [...new Set([...cfg.cars, ...Object.keys(cars)])];
-  for (const car of carNames) h += carPL(monthEntries(), car);
+  for (const car of carNames) h += carPL(monthEntries(), car) + (isTaxi(car) || allEntries().some(e => e.b === car && e.fl) ? carAnalytics(car) : "");
   if (Object.keys(tc).length) h += `<section class="card"><h2>Tushumlar</h2>${dbars(tgp, "inc", bySub, true)}</section>`;
   const bizNames = [...new Set([...cfg.biz, ...Object.keys(biz)])];
   if (isPremium()) for (const bn of bizNames) h += bizPL(monthEntries(), bn);
@@ -1748,7 +1799,7 @@ function renderSettings() {
       ${cfg.cars.length ? `<p class="hint" style="margin:8px 0 6px">Taksi / ish uchun mashina (Yandex tushumi, park komissiyasi, smena):</p><div class="chips" style="flex-wrap:wrap">${cfg.cars.map(c => `<button class="chip${isTaxi(c) ? " on" : ""}" data-act="taxi" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}</section>
     <section class="card"><h2>Uy-joylar</h2><p class="hint" style="margin:-4px 0 6px">Ikki yoki undan ko'p uy bo'lsa, Uy, Kommunal va Ijara daromadida «Qaysi uy?» so'raladi, hisobotda har bir uy alohida chiqadi.</p><div id="houseList">${(cfg.houses || []).map(rowInput).join("")}</div>
       <button class="link" data-act="addrow" data-to="houseList">+ Uy qo'shish</button></section>
-    <section class="card"><h2>Kategoriyalar</h2><p class="hint" style="margin:-4px 0 10px">O'z bo'limlaringizni qo'shing, keraksizini yashiring, botga yozganda tanilishi uchun kalit so'z bering.</p><button class="secondary" data-act="opencats">Kategoriyalarni sozlash</button></section>
+    <section class="card"><h2>Kategoriyalar</h2><p class="hint" style="margin:-4px 0 10px">O'z bo'limlaringizni qo'shing, keraksizini yashiring, botga yozganda tanilishi uchun kalit so'z bering.</p><button class="secondary" data-act="opencats">Kategoriyalarni sozlash</button><button class="secondary" data-act="openrecs" style="margin-top:8px">Doimiy to'lovlar</button></section>
     ${!P ? "" : `<section class="card"><h2>Bizneslar</h2><div id="bizList">${cfg.biz.map(rowInput).join("")}</div>
       <button class="link" data-act="addrow" data-to="bizList">+ Biznes qo'shish</button>
       <div class="kv" style="align-items:center;margin-top:8px"><span>Tovar kam qolganda ogohlantirish (dona)</span><input id="lowStock" class="limin" style="width:70px" inputmode="numeric" value="${cfg.lowStock ?? 3}"></div></section>`}
@@ -2001,7 +2052,7 @@ function renderDash() {
   const spent = daily.slice(0, today).reduce((a, b) => a + b, 0), avg = spent / Math.max(1, today);
   h += `<section class="card"><h2>Kunlik xarajat</h2>${dailySvg(daily, today)}
     <div class="kv"><span>O'rtacha kuniga</span><b>${fmt(avg)}</b></div>
-    ${isCur ? (isPremium() ? `<div class="kv"><span>Oy oxirigacha prognoz</span><b class="exp">≈ ${fmt(avg * nd)}</b></div>` : `<div class="kv"><span>Oy oxirigacha prognoz</span><b>🔒 Premium</b></div>`) : ""}</section>`;
+    ${isCur ? (isPremium() ? `<div class="kv"><span>Oy oxirigacha prognoz</span><b class="exp">≈ ${fmt(avg * nd + recLeftUzs())}</b></div>${recLeftUzs() ? `<p class="hint" style="margin:-2px 0 4px">Hali to'lanmagan doimiy to'lovlar ham qo'shilgan: ${fmt(recLeftUzs())}</p>` : ""}` : `<div class="kv"><span>Oy oxirigacha prognoz</span><b>🔒 Premium</b></div>`) : ""}</section>`;
   // 6 oylik dinamika
   if (isPremium()) {
     const rows = [];
@@ -2515,16 +2566,17 @@ function remindDays() {
   return {
     pays: sort(cfg.accounts.filter(a => a.type === "debt" && a.day && (-(b[a.id] || 0) > 0.001)).map(a => a.day)),
     gaps: sort((cfg.gaps || []).map(g => +g.day).filter(Boolean)),
+    recs: sort(recList().map(r => +r.day)),
     dues: [...new Set(debtors().filter(o => o.due && Object.values(o.sum).some(v => v > 0.009) && o.due >= todayStr()).map(o => o.due))].sort().slice(0, 40)
   };
 }
 async function sendRemind() {
   const h = +$("#remHour").value, pay = $("#remPay").checked;
-  const { pays, gaps, dues } = pay ? remindDays() : { pays: [], gaps: [], dues: [] };
+  const { pays, gaps, dues, recs } = pay ? remindDays() : { pays: [], gaps: [], dues: [], recs: [] };
   cfg.remind = { hour: h, pay }; saveCfgStore().catch(() => {});
   if (!inTg) return toast("Faqat Telegram ichida ishlaydi");
   try {
-    await api("/api/remind", { hour: h, pays, gaps, dues });
+    await api("/api/remind", { hour: h, pays, gaps, dues, recs });
     PLAN.remind = { hour: h, pays: pays.join(","), gaps: gaps.join(",") };   // ekranda eski vaqt qolib ketmasin
     haptic("success"); toast("Saqlandi. Bot tasdiq xabarini yubordi.");
   }
@@ -2535,10 +2587,10 @@ let remSyncing = false;
 async function syncRemindDays() {
   const R = PLAN.remind;
   if (!inTg || remSyncing || !PLAN.premium || !R || !(R.hour > 0) || cfg.remind?.pay === false) return;
-  const { pays, gaps, dues } = remindDays();
-  if (pays.join(",") === (R.pays || "") && gaps.join(",") === (R.gaps || "") && dues.join(",") === (R.dues || "")) return;
+  const { pays, gaps, dues, recs } = remindDays();
+  if (pays.join(",") === (R.pays || "") && gaps.join(",") === (R.gaps || "") && dues.join(",") === (R.dues || "") && recs.join(",") === (R.recs || "")) return;
   remSyncing = true;
-  try { await api("/api/remind", { hour: R.hour, pays, gaps, dues, quiet: true }); R.pays = pays.join(","); R.gaps = gaps.join(","); R.dues = dues.join(","); }
+  try { await api("/api/remind", { hour: R.hour, pays, gaps, dues, recs, quiet: true }); R.pays = pays.join(","); R.gaps = gaps.join(","); R.dues = dues.join(","); R.recs = recs.join(","); }
   catch (e) {} finally { remSyncing = false; }
 }
 async function resetAll() {
@@ -2670,7 +2722,21 @@ function renderAdd() {
     $("#freqBox").innerHTML = "";
     $("#grid").innerHTML = `<div class="rfl" style="grid-column:1/-1"><p class="hint" style="margin:0 0 6px">Qaysi xarajat qaytdi? Qaytgan pul tushum bo'lmaydi, o'sha xarajatni kamaytiradi.</p>${L.map(e => rowHtml(e, "data-rf").replace('class="row"', `class="row${e.id === d.rfOf ? " on" : ""}"`)).join("") || `<p class="empty">Oxirgi 3 oyda xarajat yo'q</p>`}</div>`;
   }
-  // 1.10 bo'lib yozish
+  // 3-D reklama qaysi kanal uchun (reklama samarasi hisoblanadi)
+  if (d.kind === "x" && d.path[0] === CAT.BIZ && d.path[2] === "Reklama") $("#grid").insertAdjacentHTML("beforeend", `<div class="fuelbox" style="grid-column:1/-1"><div class="lab" style="margin-top:0">Qaysi kanal uchun reklama?</div><div class="chips">${chans(d.path[1]).map(c => `<button class="chip${d.ch === c ? " on" : ""}" data-act="adch" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div></div>`);
+  // 2.4 yoqilg'i: litr, spidometr, to'liq bak, turi
+  if (d.kind === "x" && d.path[0] === CAT.CAR && d.path[2] === "Yoqilg'i") {
+    if (!d.ft) d.ft = (cfg.lastFt || {})[d.path[1]] || "";
+    $("#grid").insertAdjacentHTML("beforeend", `<div class="fuelbox" style="grid-column:1/-1"><div class="lab" style="margin-top:0">Yoqilg'i tahlili uchun (ixtiyoriy)</div>
+      <div class="sht"><label>Litr<input id="fl" inputmode="decimal" placeholder="0" value="${esc(d.fl || "")}"></label><label>Spidometr, km<input id="odo" inputmode="numeric" placeholder="${esc(lastOdo(d.path[1]) || "")}" value="${esc(d.odo || "")}"></label></div>
+      <div class="chips" style="margin-top:10px">${FUELS.map(f => `<button class="chip${d.ft === f ? " on" : ""}" data-act="ft" data-v="${f}">${f}</button>`).join("")}</div>
+      <button class="mrow2" data-act="full" style="width:100%;margin:8px 0 0;color:var(--text)"><span><b>To'liq bak</b><small style="display:block;font-size:12px;color:var(--hint)">100 km ga sarf to'liq bakdan to'liq bakkacha hisoblanadi</small></span><span class="sw${d.full ? " on" : ""}"><i></i></span></button></div>`);
+  }
+  // 2.1 «Har oy takrorlansin»
+  if ((d.kind === "x" || d.kind === "t") && leaf0(d) && !d.editId && !d.refund && !d.recId && !itemMode(d) && isPremium())
+    $("#grid").insertAdjacentHTML("beforeend", `<div class="recopt" style="grid-column:1/-1"><button class="mrow2" data-act="recent" style="width:100%;margin:0"><span><b>Har oy takrorlansin</b><small style="display:block">To'lov kuni shu sanadan olinadi, kuni kelganda eslatadi</small></span><span class="sw${d.rec ? " on" : ""}"><i></i></span></button>
+      ${d.rec ? `<button class="mrow2" data-act="recentauto" style="width:100%;margin:8px 0 0"><span><b>Avtomatik qo'shilsin</b><small style="display:block">Summasi har oy bir xil bo'lsa (ijara, obuna)</small></span><span class="sw${d.recAuto ? " on" : ""}"><i></i></span></button>` : ""}</div>`);
+  // 1.10 bo'lib yozish (forma)
   const leaf = r.leaf || (d.path.length && resolve(d.kind, d.path)?.leaf);
   if (d.kind === "x" && leaf && !d.editId && !d.refund && !itemMode(d)) {
     const opts = leafPaths("x").filter(p => p[0] !== CAT.BIZ);
@@ -2700,7 +2766,7 @@ function renderItem() {
   }
   if (mode === ITEM_SALE && p && d.q > p.left) hint += " Diqqat: omborda buncha tovar yo'q.";
   $("#itemHint").textContent = hint;
-  if (mode === ITEM_OWN && p && d.q > 0) $("#amt").value = cleanNum(String(Math.round(p.avg * d.q)), true);
+  if ((mode === ITEM_OWN || mode === ITEM_GIFT || mode === ITEM_LOSS) && p && d.q > 0) $("#amt").value = cleanNum(String(Math.round(p.avg * d.q)), true);
 }
 function updateSave() {
   const d = draft, a = amountVal(), btn = $("#save");
@@ -2743,6 +2809,8 @@ function openEdit(id) {
     d.acc = e.acc && accById(e.acc) ? e.acc : "";
     if (e.item) { d.item = e.item; d.q = +e.q || 0; $("#qty").value = e.q ? String(e.q) : ""; }
     if (e.h) d.house = e.h;
+    if (e.ch) d.ch = e.ch;
+    if (e.fl) d.fl = String(e.fl); if (e.odo) d.odo = String(e.odo); d.full = !!e.full; d.ft = e.ft || "";
   }
   $("#amt").value = cleanNum(String(Math.abs(e.a)), true);
   $("#note").value = e.n || ""; $("#date").value = e.d;
@@ -2770,6 +2838,8 @@ async function saveEntry() {
     const mode = itemMode(d);
     if (mode) { e.item = d.item; if (mode !== ITEM_CARGO) e.q = d.q; if (mode === ITEM_OPEN) e.acc = ""; }
     if (p.length && askHouse(p[0]) && d.house) e.h = d.house;
+    if (p[0] === CAT.BIZ && p[2] === "Reklama" && d.ch) e.ch = d.ch;
+    if (p[0] === CAT.CAR && p[2] === "Yoqilg'i") { if (parseNum(d.fl) > 0) e.fl = parseNum(d.fl); if (parseNum(d.odo) > 0) e.odo = parseNum(d.odo); if (d.full) e.full = 1; if (d.ft) { e.ft = d.ft; cfg.lastFt = cfg.lastFt || {}; cfg.lastFt[p[1]] = d.ft; } }
     else if (p.length && (cfg.houses || []).length === 1 && askHouseCat(p[0])) e.h = cfg.houses[0];
   }
   // dollar kursi: tahrirlashda yozuv kiritilgan kundagi kurs saqlanib qoladi
@@ -2781,6 +2851,9 @@ async function saveEntry() {
     else { DB[d.editMk] = (DB[d.editMk] || []).filter(x => x.id !== old.id); (DB[mk] = DB[mk] || []).push(e); }
   } else (DB[mk] = DB[mk] || []).push(e);
   const extra = [];
+  // 2.1 doimiy to'lov: forma kartochkadan ochilgan bo'lsa shu oyga bog'lanadi; belgi qo'yilgan bo'lsa yangi shablon yaratiladi
+  if (d.recId && !old) { const r = (cfg.rec || []).find(x => x.id === d.recId); if (r) { removeEntry(e.id); e.id = recEntryId(r, d.recm); e.rec = r.id; e.recm = d.recm; upsertEntry(e); } }
+  if (d.rec && !old && e.k !== "o") { const r = recSaveNew({ kind: e.k, c: e.c, b: e.b, s: e.s, a: Math.abs(e.a), cur: e.cur, acc: e.acc, day: +date.slice(8), auto: d.recAuto, n: e.n, start: ymOf(date), h: e.h }); removeEntry(e.id); e.id = recEntryId(r, ymOf(date)); e.rec = r.id; e.recm = ymOf(date); upsertEntry(e); }
   // 1.8 o'tkazma komissiyasi: alohida «Bank komissiyasi» xarajati, o'tkazmaga bog'langan
   if (e.k === "o") {
     const fee = parseNum(d.fee), prev = allEntries().find(x => x.fee === e.id);
@@ -3358,6 +3431,8 @@ function quickPairs() {
   for (const e of allEntries()) if (e.k === "o" && e.d >= from && accById(e.acc) && accById(e.to)) { const k = e.acc + "|" + e.to; c.set(k, (c.get(k) || 0) + 1); }
   return [...c.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k.split("|"));
 }
+const lastOdo = car => allEntries().filter(e => e.b === car && +e.odo > 0).reduce((m, e) => Math.max(m, +e.odo), 0);
+const leaf0 = d => { const r = resolve(d.kind, d.path); return !!(r && r.leaf); };
 function splitInfo() {
   const d = draft, el = $("#splitMain"); if (!el || !d.split) return;
   const others = d.split.reduce((s_, x) => s_ + parseNum(x.amt), 0), main = amountVal() - others;
@@ -3554,6 +3629,509 @@ async function doExport() {
     haptic("success"); toast(`${cnt} ta yozuv Excel faylda botga yuborildi`);
   } catch (e) { toast(e.message === "402" ? "Eksport Premium'da ishlaydi" : "Yuborib bo'lmadi. Internetni tekshiring."); }
 }
+
+/* ================= DOIMIY TO'LOVLAR (2.1) va AVTOMATIK ANIQLASH (2.2) ================= */
+const ymOf = d => d.slice(0, 7);
+const recDue = (r, ym) => `${ym}-${pad(Math.min(r.day, daysIn(+ym.slice(0, 4), +ym.slice(5, 7))))}`;   // 29–31-sana yo'q oyda oxirgi kun
+const recName = r => r.n || catLabel(r.s);
+const recEntryId = (r, ym) => `r${r.id}${ym.replace("-", "")}`;       // bir xil id: ikki qurilmada ikki marta qo'shilmaydi
+function recPaid(r, ym) {
+  const E = DB[ym.replace("-", "_")] || [];
+  if (E.some(e => e.rec === r.id && e.recm === ym)) return true;
+  if ((r.skip || []).includes(ym)) return true;
+  // qo'lda kiritilgan bo'lsa: shu oyda o'sha bo'limda summasi ±10% yozuv
+  return E.some(e => e.k === r.kind && e.c === r.c && (e.b || "") === (r.b || "") && e.s === r.s && Math.abs(uzsOf(e) - toUzs(r.a, r.cur)) <= toUzs(r.a, r.cur) * 0.1);
+}
+const recList = () => (cfg.rec || []).filter(r => !r.paused);
+const recLeftUzs = () => { const ym = ymOf(todayStr()); return recList().filter(r => r.kind === "x" && (r.start || ym) <= ym && !recPaid(r, ym)).reduce((s_, r) => s_ + toUzs(r.a, r.cur), 0); };
+function recEntry(r, ym, date, amount) {
+  const e = { id: recEntryId(r, ym), d: date, k: r.kind, c: r.c, b: r.b || "", s: r.s, a: amount ?? r.a, cur: r.cur, acc: r.acc && accById(r.acc) ? r.acc : "", n: r.n || "", rec: r.id, recm: ym };
+  if (r.h) e.h = r.h; if (e.cur === "USD") e.r = +cfg.rate;
+  return e;
+}
+// Avtomatik rejimdagi to'lovlar: ilova ochilganda to'g'ri sana bilan o'zi qo'shiladi (uzoq ochilmasa ham har oy uchun)
+function recAutoRun() {
+  if (!isPremium()) return 0;
+  const today = todayStr(), cur = ymOf(today); let n = 0;
+  for (const r of recList().filter(r => r.auto)) {
+    let ym = r.start || cur;
+    for (let i = 0; i < 36 && ym <= cur; i++, ym = monthAdd(ym, 1)) {
+      const due = recDue(r, ym);
+      if (due > today || recPaid(r, ym) || allEntries().some(e => e.id === recEntryId(r, ym))) continue;
+      putEntry(DB, recEntry(r, ym, due)); n++;
+    }
+  }
+  if (n) persist();
+  return n;
+}
+// Asosiy oynadagi kartochka: to'lov kunidan 3 kun oldin chiqadi, kuni o'tsa qizaradi; o'tgan va joriy oy so'raladi
+function recDueList() {
+  if (!isPremium()) return [];
+  const today = todayStr(), cur = ymOf(today), soon = dayShift(today, 3), out = [];
+  for (const r of recList().filter(r => !r.auto)) for (const ym of [monthAdd(cur, -1), cur]) {
+    if ((r.start || cur) > ym) continue;
+    const due = recDue(r, ym);
+    if (due > soon || recPaid(r, ym)) continue;
+    out.push({ r, ym, due, late: due < today });
+  }
+  return out.sort((a, b) => a.due < b.due ? -1 : 1);
+}
+function recCardHtml() {
+  const L = recDueList(); let h = "";
+  if (L.length) h += `<section class="card rcard2"><div class="gtitle"><h2>Doimiy to'lovlar</h2><button class="link" data-act="openrecs" style="padding:0">Hammasi</button></div>${L.map(x => `<div class="recrow${x.late ? " late" : ""}"><button class="rt" data-act="recopen" data-id="${esc(x.r.id)}" data-ym="${x.ym}">${icBox({ k: x.r.kind, c: x.r.c, s: x.r.s }, "s")}<span><b>${esc(recName(x.r))}</b><small>${x.late ? "Muddati o'tdi" : "To'lov kuni"}: ${dmy(x.due)}</small></span><em>${x.r.kind === "t" ? "+" : "−"}${money(x.r.a, x.r.cur)}</em></button>
+    <div class="rb"><button data-act="recpaid" data-id="${esc(x.r.id)}" data-ym="${x.ym}">${x.r.kind === "t" ? "Tushdi" : "To'landi"}</button><button class="x" data-act="recskip" data-id="${esc(x.r.id)}" data-ym="${x.ym}">O'tkazib yuborish</button></div></div>`).join("")}</section>`;
+  const D = recDetect();
+  if (D) h += `<section class="card"><p style="margin:0 0 10px;font-weight:700">${esc(catLabel(D.s))} har oy ~${fmt(D.a)} ${D.cur === "USD" ? "$" : "so'm"} (${D.day}-sana atrofida). Doimiy qilaymi?</p><div class="rb"><button data-act="recyes">Ha</button><button class="x" data-act="recno">Yo'q</button></div></section>`;
+  return h;
+}
+// 2.2: bir xil bo'lim 3 oy ketma-ket, har oy bir marta, summa ±15%, sana ±5 kun; kundalik kategoriyalar hisobga olinmaydi
+const DAILY = ["🛒 Oziq-ovqat", "🚕 Transport", "Kafe va restoran"];
+function recDetect() {
+  if (!isPremium()) return null;
+  const cur = ymOf(todayStr()), months = [monthAdd(cur, -3), monthAdd(cur, -2), monthAdd(cur, -1)], no = new Set(cfg.recNo || []);
+  const has = new Set((cfg.rec || []).map(r => [r.kind, r.c, r.b || "", r.s].join("|")));
+  const by = new Map();
+  for (const ym of months) for (const e of DB[ym.replace("-", "_")] || []) {
+    if ((e.k !== "x" && e.k !== "t") || e.rec || e.adj || e.rf || e.a < 0 || DAILY.includes(e.c) || (e.c === CAT.CAR && (e.k === "t" || e.s === "Yoqilg'i")) || e.c === CAT.BIZ) continue;
+    const key = [e.k, e.c, e.b || "", e.s].join("|");
+    if (has.has(key) || no.has(key)) continue;
+    const m = by.get(key) || by.set(key, {}).get(key); (m[ym] = m[ym] || []).push(e);
+  }
+  for (const [key, m] of by) {
+    if (!months.every(ym => (m[ym] || []).length === 1)) continue;
+    const L = months.map(ym => m[ym][0]), A = L.map(e => uzsOf(e)), D = L.map(e => +e.d.slice(8));
+    const med = [...A].sort((x, y) => x - y)[1], dm = [...D].sort((x, y) => x - y)[1];
+    if (!A.every(v => Math.abs(v - med) <= med * 0.15) || !D.every(d => Math.abs(d - dm) <= 5)) continue;
+    const last = L[2];
+    return { key, kind: last.k, c: last.c, b: last.b || "", s: last.s, a: Math.round(last.a), cur: last.cur, acc: last.acc, day: dm };
+  }
+  return null;
+}
+function recSaveNew(o) {
+  cfg.rec = cfg.rec || [];
+  const r = { id: uid().slice(-6), kind: o.kind, c: o.c, b: o.b || "", s: o.s, a: o.a, cur: o.cur || "UZS", acc: o.acc || "", day: o.day, auto: !!o.auto, n: o.n || "", start: o.start || ymOf(todayStr()) };
+  if (o.h) r.h = o.h;
+  cfg.rec.push(r); saveCfgStore().catch(() => {}); syncRemindDays();
+  return r;
+}
+async function recAct(a, id, ym) {
+  if (a === "recyes" || a === "recno") {
+    const D = recDetect(); if (!D) return;
+    if (a === "recno") { cfg.recNo = [...(cfg.recNo || []), D.key]; saveCfgStore().catch(() => {}); }
+    else { recSaveNew({ ...D, start: ymOf(todayStr()) }); toast("Doimiy to'lov qo'shildi"); }
+    return render();
+  }
+  if (a === "openrecs") return leaveSettings().then(ok => ok && show("recs"));
+  const r = (cfg.rec || []).find(x => x.id === id); if (!r) return;
+  if (a === "recpaid") { const today = todayStr(), due = recDue(r, ym); putEntry(DB, recEntry(r, ym, due < today ? due : today)); persist(); haptic("success"); toast("Saqlandi"); return render(); }
+  if (a === "recskip") { r.skip = [...(r.skip || []), ym].slice(-24); saveCfgStore().catch(() => {}); return render(); }
+  if (a === "recopen") {        // summasi o'zgaradigan to'lov: to'ldirilgan forma
+    openAdd(r.kind, true); const d = draft;
+    d.path = r.b ? [r.c, r.b, r.s] : [r.c, r.s]; d.acc = accById(r.acc) ? r.acc : d.acc; d.cur = r.cur; d.recId = r.id; d.recm = ym; if (r.h) d.house = r.h;
+    $("#amt").value = cleanNum(String(r.a), true); d.amtTouched = true; $("#note").value = r.n || ""; const due = recDue(r, ym); $("#date").value = due < todayStr() ? due : todayStr();
+    return renderAdd();
+  }
+  if (a === "recpause") { r.paused = !r.paused; saveCfgStore().catch(() => {}); syncRemindDays(); return renderRecs(); }
+  if (a === "recauto") { r.auto = !r.auto; saveCfgStore().catch(() => {}); return renderRecs(); }
+  if (a === "recdel") { if (!await ask(`«${recName(r)}» doimiy to'lovi o'chirilsinmi? Eski yozuvlar qoladi.`, "O'chirish", true)) return; cfg.rec = cfg.rec.filter(x => x.id !== id); saveCfgStore().catch(() => {}); syncRemindDays(); return renderRecs(); }
+  if (a === "recsave") {        // summa va kun o'zgarsa, faqat keyingi oylar o'zgaradi
+    const v = parseNum($(`[data-reca="${id}"]`).value), dd = parseInt($(`[data-recd="${id}"]`).value, 10);
+    if (v > 0) r.a = v; if (dd >= 1 && dd <= 31) r.day = dd;
+    saveCfgStore().catch(() => {}); syncRemindDays(); toast("Saqlandi"); return renderRecs();
+  }
+}
+function renderRecs() {
+  const R = cfg.rec || [];
+  let h = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Doimiy to'lovlar</b><span class="ib ghost"></span></div>`;
+  if (!isPremium()) { $("#recs").innerHTML = h + lockCard("Doimiy to'lovlar", "Har oy takrorlanadigan to'lovlar va tushumlar Premium'da: ilova to'lov kunini eslatadi va bir bosishda yozadi."); return; }
+  h += `<p class="hint" style="margin:-4px 4px 12px">Yangi doimiy to'lov: xarajat yoki tushum kiritayotganda «Har oy takrorlansin» belgisini qo'ying. Nasiya va kreditlar bu yerga kirmaydi, ular Hisoblar bo'limida.</p>`;
+  h += R.length ? R.map(r => `<section class="card recm${r.paused ? " paused" : ""}"><div class="gt">${icBox({ k: r.kind, c: r.c, s: r.s }, "s")}<span><b>${esc(recName(r))}</b><small>${esc(catLabel(r.c))}${r.b ? " · " + esc(r.b) : ""} · ${r.kind === "t" ? "tushum" : "xarajat"}${r.paused ? " · to'xtatilgan" : ""}</small></span></div>
+      <div class="bedit"><span>Summa</span><input data-reca="${esc(r.id)}" inputmode="decimal" value="${cleanNum(String(r.a), true)}"></div>
+      <div class="bedit"><span>Har oy, sana</span><input data-recd="${esc(r.id)}" inputmode="numeric" value="${r.day}" style="width:80px"></div>
+      <div class="mrow2" style="margin:10px 0"><span><b>Avtomatik qo'shilsin</b><small style="display:block">Summasi doim bir xil bo'lsa (ijara, obuna)</small></span><button class="sw${r.auto ? " on" : ""}" role="switch" data-act="recauto" data-id="${esc(r.id)}"><i></i></button></div>
+      <div class="rb"><button data-act="recsave" data-id="${esc(r.id)}">Saqlash</button><button class="x" data-act="recpause" data-id="${esc(r.id)}">${r.paused ? "Davom ettirish" : "To'xtatish"}</button><button class="x" data-act="recdel" data-id="${esc(r.id)}" aria-label="O'chirish">${ic("trash", 16)}</button></div></section>`).join("")
+    : `<section class="card"><p class="empty">Hali doimiy to'lov yo'q</p></section>`;
+  $("#recs").innerHTML = h;
+}
+
+/* ================= TAKSI: SMENA YAKUNI (2.3) ================= */
+const SH = {};
+const tmin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
+const shiftHours = (st, en) => { const a = tmin(st), b = tmin(en); if (a === null || b === null) return 0; let d = b - a; if (d <= 0) d += 24 * 60; return d / 60; };   // yarim tundan o'tgan smena
+function renderShift() {
+  const cars = cfg.taxiCars || [];
+  if (!SH.car || !cars.includes(SH.car)) Object.assign(SH, { car: cars[0], date: new Date().getHours() < 6 ? dayShift(todayStr(), -1) : todayStr(), st: "", en: "" });
+  const accs = cfg.accounts.filter(a => ["card", "cash"].includes(a.type));
+  const cash = accs.find(a => a.type === "cash") || accs[0], yb = accs.find(a => /yandex/i.test(a.name)) || accs.find(a => a.type === "card") || accs[0], card = accs.find(a => a.type === "card" && a !== yb) || yb;
+  const sel = (id, def) => `<select id="${id}">${accs.map(a => `<option value="${esc(a.id)}"${(SH[id] || def?.id) === a.id ? " selected" : ""}>${esc(a.name)}</option>`).join("")}</select>`;
+  const row = (id, label, accId, def) => `<div class="shr"><label>${label}<input id="${id}" inputmode="decimal" placeholder="0" value="${esc(SH[id] || "")}"></label>${accId ? sel(accId, def) : ""}</div>`;
+  let h = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Smena yakuni</b><span class="ib ghost"></span></div>`;
+  if (!cars.length) { $("#shift").innerHTML = h + `<section class="card"><p class="hint" style="margin:0">Sozlamalar → Mashinalar bo'limida mashinani «Taksi / ish uchun» deb belgilang.</p></section>`; return; }
+  h += `${cars.length > 1 ? `<div class="chips">${cars.map(c => `<button class="chip${c === SH.car ? " on" : ""}" data-act="shcar" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+    <section class="card"><div class="sht"><label>Sana<input id="shDate" type="date" value="${SH.date}"></label><label>Boshlandi<input id="shSt" type="time" value="${esc(SH.st)}"></label><label>Tugadi<input id="shEn" type="time" value="${esc(SH.en)}"></label></div>
+      <p class="hint" style="margin:8px 0 0">Yarim tundan o'tsa ham (masalan 22:00 – 01:35) to'g'ri hisoblanadi.</p></section>
+    <section class="card"><h2>Tushum</h2>${row("shCash", "Naqd", "shCashAcc", cash)}${row("shYb", "Yandex balans", "shYbAcc", yb)}${row("shCard", "Kartaga tushgan", "shCardAcc", card)}${row("shDel", "Yetkazib berish (alohida)", "shDelAcc", cash)}</section>
+    <section class="card"><h2>Yo'l va yoqilg'i (ixtiyoriy)</h2>${row("shKm", "Yurilgan km")}${row("shFuel", "Yoqilg'i, so'm", "shFuelAcc", cash)}${row("shL", "Yoqilg'i, litr")}</section>
+    <div id="shRes"></div><button class="primary" data-act="shsave">Saqlash</button>`;
+  $("#shift").innerHTML = h; shiftCalc();
+}
+function shiftRead() { for (const id of ["shDate", "shSt", "shEn", "shCash", "shYb", "shCard", "shDel", "shKm", "shFuel", "shL", "shCashAcc", "shYbAcc", "shCardAcc", "shDelAcc", "shFuelAcc"]) { const el = $("#" + id); if (el) SH[id === "shDate" ? "date" : id === "shSt" ? "st" : id === "shEn" ? "en" : id] = el.value; } }
+function shiftCalc() {
+  shiftRead(); const box = $("#shRes"); if (!box) return;
+  const inc = ["shCash", "shYb", "shCard"].reduce((s_, k) => s_ + parseNum(SH[k]), 0), del = parseNum(SH.shDel), fuel = parseNum(SH.shFuel), hrs = shiftHours(SH.st, SH.en), km = parseNum(SH.shKm);
+  if (!inc && !del) { box.innerHTML = ""; return; }
+  box.innerHTML = `<section class="balcard"><div class="bt"><span>Smena natijasi${hrs ? ` · ${SH.st}→${SH.en} (${hrs.toFixed(1).replace(".", ",")} soat)` : ""}</span></div><div class="bv"><b>${fmt(inc + del - fuel)}</b><span>so'm sof</span></div>
+    <div class="bsplit"><div><span>Soatiga</span><b>${hrs ? "~" + fmt((inc - fuel) / hrs) : "—"}</b></div><div><span>1 km ga</span><b>${km ? "~" + fmt(inc / km) : "—"}</b></div></div></section>`;
+}
+async function shiftSave() {
+  shiftRead();
+  const car = SH.car, date = SH.date || todayStr(), sid = "sh" + uid(), sh = { st: SH.st || "", en: SH.en || "", km: parseNum(SH.shKm) || 0 };
+  const mk = (s_, a, acc) => ({ id: uid() + Math.random().toString(36).slice(2, 4), d: date, k: "t", c: CAT.CAR, b: car, s: s_, a, cur: "UZS", acc, n: "Smena", sid, sh });
+  const L = [];
+  if (parseNum(SH.shCash) > 0) L.push(mk("Shaxsiy yo'lovchi (naqd)", parseNum(SH.shCash), SH.shCashAcc));
+  if (parseNum(SH.shYb) > 0) L.push(mk("Yandex Pro", parseNum(SH.shYb), SH.shYbAcc));
+  if (parseNum(SH.shCard) > 0) L.push(mk("Yandex Pro", parseNum(SH.shCard), SH.shCardAcc));
+  if (parseNum(SH.shDel) > 0) L.push(mk("Yetkazib berish xizmati", parseNum(SH.shDel), SH.shDelAcc));
+  if (!L.length) return toast("Kamida bitta tushumni yozing");
+  if (parseNum(SH.shFuel) > 0) L.push({ ...mk("Yoqilg'i", parseNum(SH.shFuel), SH.shFuelAcc), k: "x", fl: parseNum(SH.shL) || undefined });
+  L.forEach(e => putEntry(DB, e)); await enqueue(() => saveMonth()); haptic("success"); toast("Smena saqlandi");
+  for (const k of Object.keys(SH)) delete SH[k];
+  view = { y: +date.slice(0, 4), m: +date.slice(5, 7) }; show("home");
+}
+/* ================= YOQILG'I VA MASHINA TAHLILI (2.4) ================= */
+const FUELS = ["AI-80", "AI-92", "AI-95", "Propan", "Metan"];
+function fuelStats(car) {
+  const F = allEntries().filter(e => e.k === "x" && e.c === CAT.CAR && e.b === car && e.s === "Yoqilg'i").sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : (+a.odo || 0) - (+b.odo || 0));
+  const seg = []; let last = null, acc = [];
+  for (const e of F) {                       // to'liq bakdan to'liq bakkacha
+    if (!(+e.odo > 0)) { if (last) acc.push(e); continue; }
+    if (last) acc.push(e);
+    if (e.full) {
+      if (last && +e.odo > +last.odo) seg.push({ km: +e.odo - +last.odo, l: acc.reduce((s_, x) => s_ + (+x.fl || 0), 0), lok: acc.every(x => +x.fl > 0), cost: acc.reduce((s_, x) => s_ + uzsOf(x), 0), end: e.d, types: new Set(acc.map(x => x.ft).filter(Boolean)) });
+      last = e; acc = [];
+    }
+  }
+  // litrsiz quyilgan yoqilg'i bo'lgan oraliq 100 km sarfiga kirmaydi (narxga kiradi)
+  const tot = seg.reduce((o, x) => ({ km: o.km + x.km, l: o.l + (x.lok ? x.l : 0), lkm: o.lkm + (x.lok ? x.km : 0), cost: o.cost + x.cost }), { km: 0, l: 0, lkm: 0, cost: 0 });
+  const byMonth = {}, byType = {};
+  for (const x of seg) { const m = x.end.slice(0, 7); const o = byMonth[m] = byMonth[m] || { km: 0, cost: 0 }; o.km += x.km; o.cost += x.cost; if (x.types.size === 1) { const t = [...x.types][0]; const q = byType[t] = byType[t] || { km: 0, cost: 0, l: 0 }; q.km += x.km; q.cost += x.cost; q.l += x.l; } }
+  return { seg, tot, byMonth, byType, n: F.length };
+}
+function shiftStats(car, from) {
+  const S = {};
+  for (const e of allEntries()) if (e.sid && e.c === CAT.CAR && e.b === car && e.d >= from) {
+    const o = S[e.sid] = S[e.sid] || { d: e.d, st: e.sh?.st, en: e.sh?.en, km: e.sh?.km || 0, inc: 0, del: 0, fuel: 0 };
+    if (e.k === "t") e.s === "Yetkazib berish xizmati" ? o.del += uzsOf(e) : o.inc += uzsOf(e); else o.fuel += uzsOf(e);
+  }
+  const L = Object.values(S).map(o => ({ ...o, hrs: shiftHours(o.st, o.en) }));
+  const wd = {}, hr = {};
+  L.filter(o => o.hrs).forEach(o => { const w = new Date(o.d).getDay(), sh = (tmin(o.st) / 60) | 0; (wd[w] = wd[w] || []).push((o.inc - o.fuel) / o.hrs); (hr[sh] = hr[sh] || []).push((o.inc - o.fuel) / o.hrs); });
+  const avg = a => a.reduce((s_, x) => s_ + x, 0) / a.length, best = m => Object.entries(m).map(([k, a]) => [k, avg(a)]).sort((a, b) => b[1] - a[1])[0];
+  return { L, best: { wd: best(wd), hr: best(hr) } };
+}
+const WD = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
+function carAnalytics(car) {
+  const f = fuelStats(car), s = shiftStats(car, dayShift(todayStr(), -90)), mk = `${view.y}-${pad(view.m)}`;
+  const S = s.L.filter(o => o.d.slice(0, 7) === mk);
+  if (!f.seg.length && !s.L.length && !f.n) return "";
+  let h = `<section class="card"><h2>${esc(car)}: tahlil</h2>`;
+  if (f.tot.km) {
+    h += `<div class="kv"><span>100 km ga yoqilg'i</span><b>${f.tot.lkm ? (f.tot.l / f.tot.lkm * 100).toFixed(1).replace(".", ",") + " l" : "—"}</b></div>
+      <div class="kv"><span>1 km narxi (o'rtacha)</span><b>${fmt(f.tot.cost / f.tot.km)} so'm</b></div>`;
+    const months = Object.entries(f.byMonth).sort().slice(-4);
+    if (months.length > 1) h += `<div class="kv sub" style="flex-wrap:wrap"><span>Oyma-oy, 1 km:</span><b>${months.map(([m, o]) => `${MONTHS[+m.slice(5) - 1].slice(0, 3)} ${fmt(o.cost / o.km)}`).join(" · ")}</b></div>`;
+    const types = Object.entries(f.byType).filter(([t]) => t !== "?");
+    if (types.length > 1) h += `<div class="sec" style="margin:10px 0 4px">Yoqilg'i turlari bo'yicha 1 km narxi</div>${types.sort((a, b) => a[1].cost / a[1].km - b[1].cost / b[1].km).map(([t, o]) => `<div class="kv sub"><span>${esc(t)}</span><b>${fmt(o.cost / o.km)} so'm</b></div>`).join("")}`;
+  } else if (f.n) h += `<p class="hint" style="margin:0 0 8px">100 km ga sarfni hisoblash uchun yoqilg'i quyganda litr, spidometr va «To'liq bak» belgisini kiriting (kamida 2 marta to'liq bak).</p>`;
+  if (S.length) {
+    const inc = S.reduce((a, o) => a + o.inc, 0), del = S.reduce((a, o) => a + o.del, 0), fuel = S.reduce((a, o) => a + o.fuel, 0), hrs = S.reduce((a, o) => a + o.hrs, 0);
+    h += `<div class="sec" style="margin:10px 0 4px">Smenalar (${S.length} ta, ${hrs.toFixed(0)} soat)</div>
+      <div class="kv"><span>Taksi tushumi</span><b>${fmt(inc)}</b></div>${del ? `<div class="kv"><span>Yetkazib berish (alohida)</span><b>${fmt(del)}</b></div>` : ""}
+      ${fuel ? `<div class="kv"><span>Smenadagi yoqilg'i</span><b class="exp">−${fmt(fuel)}</b></div>` : ""}
+      ${hrs ? `<div class="kv"><span>Soatiga sof (yoqilg'idan keyin)</span><b class="inc">~${fmt((inc - fuel) / hrs)}</b></div>` : ""}`;
+    if (s.best.wd) h += `<p class="hint" style="margin:6px 0 0">Oxirgi 3 oyda eng foydali kun: <b>${WD[+s.best.wd[0]]}</b> (~${fmt(s.best.wd[1])}/soat)${s.best.hr ? `, eng foydali boshlanish vaqti: <b>${pad(s.best.hr[0])}:00</b>` : ""}.</p>`;
+    h += `<div class="its">${S.sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 8).map(o => `<div class="it"><span>${dmy(o.d)} ${o.st || ""}${o.en ? "→" + o.en : ""}${o.km ? " · " + o.km + " km" : ""}</span><b>${fmt(o.inc + o.del - o.fuel)}${o.hrs ? ` · ${fmt((o.inc - o.fuel) / o.hrs)}/soat` : ""}</b></div>`).join("")}</div>`;
+  }
+  return h + `</section>`;
+}
+
+/* ================= BIZNES MODULI (3-bosqich) ================= */
+// Mijozlar (ism, telefon) faqat Telegram bulutida saqlanadi, serverga bormaydi. Buyurtmalarda faqat mijoz id si turadi.
+let CUST = [], custReady = false;
+const splitSafe = (str, n) => { const out = []; let i = 0; while (i < str.length) { let j = Math.min(i + n, str.length); if (j < str.length) { const c = str.charCodeAt(j - 1); if (c >= 0xD800 && c <= 0xDBFF) j--; } out.push(str.slice(i, j)); i = j; } return out; };
+async function loadCust() {
+  try {
+    const v = await store.get(["cu_n"]), n = +v.cu_n || 0;
+    if (!n) { CUST = []; custReady = true; return; }
+    const keys = Array.from({ length: n }, (_, i) => "cu_" + i), vals = await store.get(keys);
+    CUST = JSON.parse(keys.map(k => vals[k] || "").join("")) || [];
+  } catch (e) { CUST = CUST || []; }
+  custReady = true;
+}
+async function saveCust() {
+  const parts = splitSafe(JSON.stringify(CUST), 3500), old = +(await store.get(["cu_n"])).cu_n || 0;
+  for (let i = 0; i < parts.length; i++) await store.set("cu_" + i, parts[i]);
+  await store.set("cu_n", String(parts.length));
+  if (old > parts.length) await store.del(Array.from({ length: old - parts.length }, (_, i) => "cu_" + (parts.length + i)));
+}
+const custById = id => CUST.find(c => c.id === id);
+const custName = id => (custById(id) || {}).n || "Mijoz";
+const BZ = { biz: "", tab: "panel", mode: "", lines: [], o: {} };
+const CHANS0 = ["Telegram", "Instagram", "Tanishlar", "Uzum Market", "Boshqa"];
+const chans = b => (cfg.chans && cfg.chans[b]) || CHANS0;
+const catOf = b => ((cfg.cat2 || {})[b] || {});
+const bizEntries = (b, from = "0", to = "9999") => allEntries().filter(e => e.c === CAT.BIZ && e.b === b && e.d >= from && e.d <= to);
+const bizAccs = b => cfg.accounts.filter(a => a.biz === b && (a.type === "card" || a.type === "cash"));
+function salesVel(b, item, days = 60) {           // kuniga o'rtacha sotuv (dona)
+  const from = dayShift(todayStr(), -days);
+  return bizEntries(b, from).filter(e => e.k === "t" && e.s === ITEM_SALE && e.item === item).reduce((s_, e) => s_ + (+e.q || 0), 0) / days;
+}
+function batchesLeft(b, item) {                    // FIFO: avval eski partiya sotiladi; qolgani yangi partiyalarda
+  const S = stock(b)[item]; let left = S ? S.left : 0;
+  const B = bizEntries(b).filter(e => e.item === item && e.k === "x" && (e.s === ITEM_IN || e.s === ITEM_OPEN) && !e.tr).sort((x, y) => x.d < y.d ? 1 : -1);
+  return B.map(e => { const q = Math.max(0, Math.min(+e.q || 0, left)); left -= q; return { e, left: q }; }).filter(x => x.left > 0);
+}
+function bizAlerts(b) {
+  const out = [], S = stock(b), today = todayStr(), C = catOf(b), lead = (cfg.lead || {})[b] || 20;
+  for (const [item, p] of Object.entries(S)) {
+    for (const x of batchesLeft(b, item)) if (x.e.exp && x.e.exp <= dayShift(today, 60)) out.push({ t: x.e.exp < today ? "over" : "warn", m: `${item}: ${fmtN(x.left)} dona partiyaning muddati ${x.e.exp < today ? "o'tgan" : "tugaydi"} (${dmy(x.e.exp)})` });
+    const v = salesVel(b, item), min = (C[item] || {}).min ?? cfg.lowStock ?? 3;
+    if (p.left <= min && p.inQ > 0) out.push({ t: "warn", m: `${item}: ${p.left <= 0 ? "tugadi" : fmtN(p.left) + " dona qoldi"}` });
+    else if (v > 0) { const days = p.left / v; if (days < lead + 7) out.push({ t: "info", m: `${item} qoldig'i ~${Math.round(days)} kunga yetadi, yetkazib kelish ${lead} kun. Hozir ~${Math.max(1, Math.ceil(v * (lead + 30) - p.left - p.tq))} dona buyurtma bering` }); }
+  }
+  // kurs tugashi: mijoz oxirgi marta olgan kursi tugayapti
+  for (const [item, m] of Object.entries(C)) if (+m.days > 0) {
+    const last = {};
+    for (const e of bizEntries(b)) if (e.k === "t" && e.s === ITEM_SALE && e.item === item && e.cid && +e.q > 0) if (!last[e.cid] || last[e.cid] < e.d) last[e.cid] = e.d;
+    for (const [cid, d] of Object.entries(last)) { const ago = Math.round((Date.parse(today) - Date.parse(d)) / 864e5); if (ago >= +m.days - 5 && ago <= +m.days + 20) out.push({ t: "info", m: `${item} ${m.days} kunlik. ${custName(cid)} ${ago} kun oldin olgan, unga qayta taklif qiling` }); }
+  }
+  // dollar kursi o'zgarsa tannarx qayta hisoblanadi
+  const usd = bizEntries(b).filter(e => e.s === ITEM_IN && e.cur === "USD" && +e.r > 0 && !e.tr);
+  const moved = [...new Set(usd.filter(e => Math.abs(+cfg.rate - +e.r) / +e.r > 0.03 && (S[e.item] || {}).left > 0).map(e => e.item))];
+  if (moved.length) out.push({ t: "warn", m: `Dollar kursi o'zgardi (${fmt(cfg.rate)}): ${moved.slice(0, 4).join(", ")} tannarxi joriy kurs bilan boshqacha. Narxlarni ko'rib chiqing` });
+  return out;
+}
+function bizKpi(b, from, to) {
+  const E = bizEntries(b, from, to), S = stock(b);
+  let rev = 0, cogs = 0, opx = 0; const orders = new Set(), cust = {}, sold = {};
+  for (const e of E) {
+    const v = uzsOf(e);
+    if (e.k === "t") { rev += v; if (e.item && e.q && S[e.item]) cogs += S[e.item].avg * e.q; if (e.ord) orders.add(e.ord); else if (e.s === ITEM_SALE) orders.add(e.id); if (e.cid && e.s === ITEM_SALE) cust[e.cid] = (cust[e.cid] || 0) + 1; if (e.item) { const o = sold[e.item] = sold[e.item] || { q: 0, rev: 0 }; o.q += +e.q || 0; o.rev += v; } }
+    else if (![ITEM_IN, ITEM_CARGO, ITEM_OPEN, ITEM_OWN].includes(e.s)) opx += v;
+  }
+  const all = bizEntries(b).filter(e => e.cid && e.s === ITEM_SALE), byC = {};
+  all.forEach(e => { (byC[e.cid] = byC[e.cid] || new Set()).add(e.ord || e.id); });
+  const cids = Object.keys(cust), rep = cids.filter(c => (byC[c] || new Set()).size > 1).length;
+  return { rev, cogs, gp: rev - cogs, np: rev - cogs - opx, opx, margin: rev ? (rev - cogs) / rev * 100 : 0, orders: orders.size, avg: orders.size ? rev / orders.size : 0, cust: cids.length, repeat: cids.length ? rep / cids.length * 100 : 0, sold };
+}
+function prodRows(b) {
+  const S = stock(b), C = catOf(b), today = todayStr(), from60 = dayShift(today, -60);
+  const lastSale = {}; bizEntries(b).forEach(e => { if (e.k === "t" && e.s === ITEM_SALE && e.item && (!lastSale[e.item] || lastSale[e.item] < e.d)) lastSale[e.item] = e.d; });
+  const k = bizKpi(b, dayShift(today, -90), today).sold;
+  return [...new Set([...Object.keys(S), ...Object.keys(C)])].map(item => {
+    const p = S[item] || { left: 0, avg: 0, inQ: 0, tq: 0 }, v = salesVel(b, item), price = (C[item] || {}).price || (cfg.prices?.[b] || {})[item] || 0;
+    const st = !lastSale[item] || lastSale[item] < from60 ? (p.left > 0 ? "stale" : "none") : v * 30 >= Math.max(3, p.left / 2) ? "fast" : "slow";
+    return { item, left: p.left, avg: p.avg, tq: p.tq, price, margin: price && p.avg ? (price - p.avg) / price * 100 : null, days: v ? p.left / v : null, st, sold: (k[item] || {}).q || 0, profit: (k[item] || {}).rev ? (k[item].rev - p.avg * k[item].q) : 0 };
+  }).sort((a, b_) => b_.sold - a.sold || b_.left - a.left);
+}
+const ST_LBL = { fast: ["Tez sotiladi", "c-green"], slow: ["Sekin sotiladi", "c-orange"], stale: ["60 kun sotilmagan", "c-red"], none: ["Sotuv yo'q", "c-gray"] };
+function renderBiz() {
+  if (!isPremium()) { $("#biz").innerHTML = `<div class="ph"><h1>Biznes</h1></div>` + lockCard("Biznes va ombor", "Mahsulotlar, buyurtmalar, mijozlar va foyda tahlili Premium'da."); return; }
+  if (!cfg.biz.length) { $("#biz").innerHTML = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Biznes</b><span class="ib ghost"></span></div><section class="card"><p class="hint" style="margin:0 0 10px">Sozlamalarda biznes qo'shing (masalan «Vitamin do'kon»).</p><button class="secondary" data-act="opensettings">Sozlamalarga o'tish</button></section>`; return; }
+  if (!cfg.biz.includes(BZ.biz)) BZ.biz = cfg.biz[0];
+  if (BZ.mode) return renderBizForm();
+  const b = BZ.biz;
+  let h = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>${esc(b)}</b><span class="ib ghost"></span></div>`;
+  if (cfg.biz.length > 1) h += `<div class="chips">${cfg.biz.map(x => `<button class="chip${x === b ? " on" : ""}" data-act="bzsel" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+  h += `<div class="seg">${[["panel", "Panel"], ["prod", "Mahsulotlar"], ["cust", "Mijozlar"]].map(([k, l]) => `<button data-act="bztab" data-v="${k}" class="${BZ.tab === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  if (BZ.tab === "panel") h += bizPanel(b); else if (BZ.tab === "prod") h += bizProducts(b); else h += bizCustomers(b);
+  $("#biz").innerHTML = h;
+}
+function bizPanel(b) {
+  const from = `${view.y}-${pad(view.m)}-01`, to = `${view.y}-${pad(view.m)}-31`, K = bizKpi(b, from, to), S = stock(b);
+  const cash = bizAccs(b).reduce((s_, a) => s_ + toUzs(balances()[a.id] || 0, a.cur), 0);
+  const goods = Object.values(S).reduce((s_, p) => s_ + Math.max(0, p.value), 0), transit = Object.values(S).reduce((s_, p) => s_ + p.tc, 0);
+  const owed = bizEntries(b).filter(e => e.debt).reduce((s_, e) => s_ + uzsOf(e), 0);
+  let h = monthNav() + `<section class="balcard"><div class="bt"><span>${MONTHS[view.m - 1]} · sof foyda</span></div><div class="bv"><b class="${K.np < 0 ? "neg" : ""}">${sfmt(K.np)}</b><span>so'm</span></div>
+    <div class="bsplit"><div><span>Tushum</span><b>${fmt(K.rev)}</b></div><div><span>Marja</span><b>${Math.round(K.margin)}%</b></div></div>
+    <div class="bsplit"><div><span>Buyurtmalar</span><b>${K.orders} · ~${fmt(K.avg)}</b></div><div><span>Mijozlar</span><b>${K.cust}${K.cust ? ` · ${Math.round(K.repeat)}% qayta` : ""}</b></div></div></section>
+    <div class="bact"><button data-act="bzorder">${ic("plus", 18)}Buyurtma</button><button data-act="bzbuy">${ic("package", 18)}Xarid</button><button data-act="bzinv">${ic("edit", 18)}Inventar</button><button data-act="bzdraw">${ic("swap", 18)}Egasiga</button></div>
+    <div class="sh">Pul qayerda turibdi</div><section class="card">
+      <div class="kv"><span>Kassada (biznes hisoblari)</span><b>${bizAccs(b).length ? fmt(cash) : "—"}</b></div>
+      <div class="kv"><span>Tovarda (tannarx bo'yicha)</span><b>${fmt(goods)}</b></div>
+      <div class="kv"><span>Mijozlar qarzida</span><b>${fmt(owed)}</b></div>
+      <div class="kv"><span>Yo'lda (to'langan, kelmagan)</span><b>${fmt(transit)}</b></div>
+      <div class="kv total"><span>Jami</span><b>${fmt(cash + goods + owed + transit)}</b></div>
+      ${bizAccs(b).length ? "" : `<p class="hint" style="margin:6px 0 0">Oila va biznes puli aralashmasligi uchun biznesga alohida hisob oching.</p><button class="secondary" data-act="bzacc">Biznes hisobi ochish</button>`}</section>`;
+  const A = bizAlerts(b);
+  if (A.length) h += `<div class="sh">Ogohlantirishlar</div><section class="card">${A.slice(0, 8).map(x => `<div class="alr ${x.t}">${esc(x.m)}</div>`).join("")}</section>`;
+  const T = bizEntries(b).filter(e => e.tr && e.s === ITEM_IN), TB = [...new Set(T.map(e => e.bt || e.id))];
+  if (TB.length) h += `<div class="sh">Yo'ldagi partiyalar</div><section class="card">${TB.map(bt => { const L = T.filter(e => (e.bt || e.id) === bt); return `<div class="dup"><span>${L.map(e => esc(e.item) + " × " + fmtN(e.q)).join(", ")}<small>${dmy(L[0].d)} · ${fmt(L.reduce((s_, e) => s_ + uzsOf(e), 0))} so'm</small></span><button data-act="bzarrive" data-v="${esc(bt)}">Keldi</button></div>`; }).join("")}</section>`;
+  // partiya qanchasi qaytdi
+  const BT = [...new Set(bizEntries(b).filter(e => e.s === ITEM_IN && e.bt && !e.tr).map(e => e.bt))].slice(-4);
+  if (BT.length) h += `<div class="sh">Partiyalar: puli qanchasi qaytdi</div><section class="card">${BT.map(bt => {
+    const L = bizEntries(b).filter(e => e.bt === bt && (e.s === ITEM_IN || e.s === ITEM_CARGO)), cost = L.reduce((s_, e) => s_ + uzsOf(e), 0);
+    let back = 0; L.filter(e => e.s === ITEM_IN).forEach(e => { const left = (batchesLeft(b, e.item).find(x => x.e.id === e.id) || { left: 0 }).left, soldQ = (+e.q || 0) - left; const pr = catOf(b)[e.item]?.price || cfg.prices?.[b]?.[e.item] || 0; back += soldQ * pr; });
+    const pc = cost ? back / cost * 100 : 0;
+    return `<div class="blim"><div class="bt"><span><b>${dmy(L[0].d)} partiyasi</b><small>${fmt(cost)} so'm</small></span><em>${Math.round(pc)}%</em></div><div class="track"><i class="${pc >= 100 ? "inc" : "warn"}" style="width:${Math.min(100, Math.max(2, pc))}%"></i></div></div>`;
+  }).join("")}</section>`;
+  // kanallar va reklama samarasi
+  const ch = {}; for (const e of bizEntries(b, from, to)) { if (e.k === "t" && e.s === ITEM_SALE) { const k = e.ch || "Belgilanmagan", o = ch[k] = ch[k] || { rev: 0, gp: 0, ad: 0 }; o.rev += uzsOf(e); o.gp += uzsOf(e) - ((S[e.item] || {}).avg || 0) * (+e.q || 0); } if (e.k === "x" && e.s === "Reklama") { const k = e.ch || "Belgilanmagan", o = ch[k] = ch[k] || { rev: 0, gp: 0, ad: 0 }; o.ad += uzsOf(e); } }
+  if (Object.keys(ch).length) h += `<div class="sh">Sotuv kanallari</div><section class="card"><div class="tbl"><table><thead><tr><th></th><th>Tushum</th><th>Reklama</th><th>1 so'm → foyda</th></tr></thead><tbody>${Object.entries(ch).sort((a, b_) => b_[1].rev - a[1].rev).map(([k, o]) => `<tr><td>${esc(k)}</td><td>${fmt(o.rev)}</td><td>${fmt(o.ad)}</td><td><b>${o.ad ? (o.gp / o.ad).toFixed(1).replace(".", ",") : "—"}</b></td></tr>`).join("")}</tbody></table></div></section>`;
+  const P = prodRows(b).slice(0, 8);
+  if (P.length) h += `<div class="sh">Mahsulotlar holati</div><section class="card" style="padding:2px 14px">${P.map(r => `<div class="blim"><div class="bt"><span><b>${esc(r.item)}</b><small>${fmtN(r.left)} dona${r.days !== null ? ` · ~${Math.round(r.days)} kunga yetadi` : ""}</small></span><em><span class="stb ${ST_LBL[r.st][1]}">${ST_LBL[r.st][0]}</span></em></div></div>`).join("")}</section>`;
+  h += `<button class="mrow2" data-act="bzhome" style="width:100%;margin:6px 0 12px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px"><span><b>Ilova shu panel bilan ochilsin</b><small style="display:block;font-size:12px;color:var(--hint)">Ilovani asosan biznes uchun ishlatsangiz</small></span><span class="sw${cfg.bizHome === b ? " on" : ""}"><i></i></span></button>`;
+  return h;
+}
+function bizProducts(b) {
+  const R = prodRows(b);
+  return `<div class="bact two"><button data-act="bzprod" data-v="">${ic("plus", 18)}Mahsulot</button><button data-act="bzbulk">${ic("upload", 18)}Ommaviy kiritish</button></div>
+    ${R.length ? `<section class="card" style="padding:2px 14px">${R.map(r => `<button class="crow" data-act="bzprod" data-v="${esc(r.item)}"><span><b>${esc(r.item)}</b><small>${fmtN(r.left)} dona${r.tq ? ` (+${fmtN(r.tq)} yo'lda)` : ""} · tannarx ${fmt(r.avg)}${r.price ? ` · narx ${fmt(r.price)}` : ""}${r.margin !== null ? ` · marja ${Math.round(r.margin)}%` : ""}${r.days !== null ? ` · ~${Math.round(r.days)} kun` : ""}</small></span><span class="stb ${ST_LBL[r.st][1]}">${ST_LBL[r.st][0]}</span></button>`).join("")}</section>` : `<section class="card"><p class="empty">Hali mahsulot yo'q</p></section>`}`;
+}
+function bizCustomers(b) {
+  if (!custReady) { loadCust().then(() => screen === "biz" && renderBiz()); return `<p class="empty">Yuklanmoqda…</p>`; }
+  const C = CUST.filter(c => c.b === b), E = bizEntries(b).filter(e => e.cid && e.k === "t");
+  return `<div class="bact two"><button data-act="bzcust" data-v="">${ic("plus", 18)}Mijoz</button><button data-act="bzorder">${ic("cart", 18)}Buyurtma</button></div>
+    <p class="hint" style="margin:-4px 4px 10px">Mijozlar ismi va telefoni faqat sizning Telegram bulutingizda saqlanadi, serverga bormaydi.</p>
+    ${C.length ? `<section class="card" style="padding:2px 14px">${C.map(c => { const L = E.filter(e => e.cid === c.id), sum = L.reduce((s_, e) => s_ + uzsOf(e), 0), n = new Set(L.map(e => e.ord || e.id)).size, debt = L.filter(e => e.debt).reduce((s_, e) => s_ + uzsOf(e), 0);
+      return `<button class="crow" data-act="bzcust" data-v="${esc(c.id)}"><span class="ic2 s c-cyan">${ic("users", 17)}</span><span><b class="nt">${esc(c.n)}</b><small>${c.ph ? esc(c.ph) + " · " : ""}${n} ta xarid · ${fmt(sum)} so'm${debt ? ` · <span style="color:var(--over)">qarz ${fmt(debt)}</span>` : ""}</small></span>${ic("chev", 18)}</button>`; }).join("")}</section>` : `<section class="card"><p class="empty">Hali mijoz yo'q</p></section>`}`;
+}
+
+/* --- Biznes formalari: buyurtma, xarid (partiya), inventarizatsiya, ommaviy kiritish, mahsulot, mijoz --- */
+function bzLine(i, l, kind) {
+  const S = stock(BZ.biz), names = [...new Set([...Object.keys(S), ...Object.keys(catOf(BZ.biz))])];
+  return `<div class="bzl"><select class="bzi" data-i="${i}"><option value="">Mahsulot</option>${names.map(n => `<option${n === l.item ? " selected" : ""}>${esc(n)}</option>`).join("")}<option value="__new"${l.item === "__new" ? " selected" : ""}>+ Yangi mahsulot</option></select>
+    ${l.item === "__new" ? `<input class="bzn" data-i="${i}" placeholder="Yangi nomi" value="${esc(l.nn || "")}">` : ""}
+    <div class="bzr"><label>Soni<input class="bzq" data-i="${i}" inputmode="decimal" value="${esc(l.q || "")}"></label><label>${kind === "order" ? "Narxi (dona)" : "Jami summa"}<input class="bzp" data-i="${i}" inputmode="decimal" value="${esc(l.p || "")}"></label>
+    ${kind === "buy" ? `<label>Yaroqlilik<input class="bze" data-i="${i}" type="date" value="${esc(l.exp || "")}"></label>` : ""}<button class="x" data-act="bzldel" data-i="${i}" aria-label="Olib tashlash">✕</button></div>
+    ${kind === "order" && l.item && S[l.item] ? `<small class="hint" style="margin:0">Omborda ${fmtN(S[l.item].left)} dona · tannarx ${fmt(S[l.item].avg)}</small>` : ""}</div>`;
+}
+function renderBizForm() {
+  const b = BZ.biz, o = BZ.o, m = BZ.mode, accs = cfg.accounts.filter(a => ["card", "cash"].includes(a.type)), A = bizAccs(b).length ? bizAccs(b) : accs;
+  const top = t => `<div class="topbar"><button class="ib" data-act="bzclose" aria-label="Yopish">${ic("x")}</button><b>${t}</b><span class="ib ghost"></span></div>`;
+  const accChips = (key, extra = "") => `<div class="chips">${A.map(a => `<button class="chip${o[key] === a.id ? " on" : ""}" data-act="bzo" data-k="${key}" data-v="${esc(a.id)}">${esc(a.name)}</button>`).join("")}${extra}</div>`;
+  let h = "";
+  if (m === "order") {
+    if (!custReady) loadCust().then(() => screen === "biz" && BZ.mode === "order" && renderBizForm());
+    const sub = BZ.lines.reduce((s_, l) => s_ + parseNum(l.q) * parseNum(l.p), 0), tot = sub - parseNum(o.disc) + parseNum(o.del);
+    h = top("Yangi buyurtma") + `<div class="lab">Mijoz</div><div class="chips">${CUST.filter(c => c.b === b).slice(-12).reverse().map(c => `<button class="chip nt${o.cid === c.id ? " on" : ""}" data-act="bzo" data-k="cid" data-v="${esc(c.id)}">${esc(c.n)}</button>`).join("")}<button class="chip${o.cid === "__new" ? " on" : ""}" data-act="bzo" data-k="cid" data-v="__new">+ Yangi</button></div>
+      ${o.cid === "__new" ? `<div class="sht" style="margin-bottom:8px"><label>Ismi<input id="bzCn" value="${esc(o.cn || "")}"></label><label>Telefon<input id="bzCp" inputmode="tel" value="${esc(o.cp || "")}"></label></div>` : ""}
+      <div class="lab">Sotuv kanali</div><div class="chips">${chans(b).map(c => `<button class="chip${o.ch === c ? " on" : ""}" data-act="bzo" data-k="ch" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <div class="lab">Mahsulotlar</div><section class="card">${BZ.lines.map((l, i) => bzLine(i, l, "order")).join("")}<button class="link" data-act="bzladd">+ Yana mahsulot</button></section>
+      <section class="card"><div class="sht"><label>Chegirma, so'm<input id="bzDisc" inputmode="decimal" value="${esc(o.disc || "")}"></label><label>Yetkazib berish haqi<input id="bzDel" inputmode="decimal" value="${esc(o.del || "")}"></label><label>Sana<input id="bzDate" type="date" value="${esc(o.d || todayStr())}"></label></div>
+      <div class="kv total"><span>Jami</span><b>${fmt(tot)} so'm</b></div></section>
+      <div class="lab">To'lov</div>${accChips("acc", `<button class="chip${o.acc === "__debt" ? " on" : ""}" data-act="bzo" data-k="acc" data-v="__debt">Qarzga</button>`)}
+      <button class="primary" data-act="bzsave" style="margin-top:12px">Buyurtmani saqlash</button>`;
+  } else if (m === "buy") {
+    const sub = BZ.lines.reduce((s_, l) => s_ + parseNum(l.p), 0);
+    h = top("Yangi xarid (partiya)") + `<div class="seg"><button data-act="bzo" data-k="cur" data-v="UZS" class="${o.cur !== "USD" ? "on" : ""}">so'm</button><button data-act="bzo" data-k="cur" data-v="USD" class="${o.cur === "USD" ? "on" : ""}">$ dollar</button></div>
+      <section class="card">${BZ.lines.map((l, i) => bzLine(i, l, "buy")).join("")}<button class="link" data-act="bzladd">+ Yana mahsulot</button></section>
+      <section class="card"><div class="sht"><label>Kargo va tamojnya (jami)<input id="bzCargo" inputmode="decimal" value="${esc(o.cargo || "")}"></label><label>Sana<input id="bzDate" type="date" value="${esc(o.d || todayStr())}"></label></div>
+      <div class="lab">Kargo qanday bo'linsin</div><div class="chips"><button class="chip${o.split !== "cost" ? " on" : ""}" data-act="bzo" data-k="split" data-v="qty">Soni bo'yicha</button><button class="chip${o.split === "cost" ? " on" : ""}" data-act="bzo" data-k="split" data-v="cost">Tannarx bo'yicha</button></div>
+      <div class="kv total"><span>Jami</span><b>${o.cur === "USD" ? "$" + fmtN(sub + parseNum(o.cargo)) : fmt(sub + parseNum(o.cargo)) + " so'm"}</b></div></section>
+      <div class="lab">Qaysi hisobdan</div>${accChips("acc")}
+      <div class="lab">Holati</div><div class="chips"><button class="chip${!o.tr ? " on" : ""}" data-act="bzo" data-k="tr" data-v="">Keldi</button><button class="chip${o.tr ? " on" : ""}" data-act="bzo" data-k="tr" data-v="1">Yo'lda</button></div>
+      <button class="primary" data-act="bzsave" style="margin-top:12px">Xaridni saqlash</button>`;
+  } else if (m === "inv") {
+    const S = stock(b);
+    h = top("Inventarizatsiya") + `<p class="hint" style="margin:-4px 4px 10px">Ombordagi haqiqiy sonni yozing. Farq «Yo'qotish/brak» bo'lib yoziladi.</p><section class="card">${Object.entries(S).filter(([, p]) => p.inQ > 0).map(([n, p]) => `<div class="bedit"><span>${esc(n)}<small style="display:block;font-weight:500;color:var(--hint)">ilovada ${fmtN(p.left)} dona</small></span><input class="bzinv" data-n="${esc(n)}" inputmode="decimal" placeholder="${fmtN(p.left)}"></div>`).join("")}</section><button class="primary" data-act="bzsave">Saqlash</button>`;
+  } else if (m === "bulk") {
+    h = top("Ommaviy kiritish") + `<p class="hint" style="margin:-4px 4px 10px">Excel'dan ustunlarni nusxalab joylang: <b>nomi; soni; tannarx (1 dona); narx</b>. Har qator bitta mahsulot. Qoldiq «Boshlang'ich qoldiq» bo'lib kiradi.</p>
+      <textarea id="bzBulk" placeholder="Omega-3\t12\t200000\t280000\nD3K2\t20\t52000\t95000"></textarea><button class="primary" data-act="bzsave">Kiritish</button>`;
+  } else if (m === "prod") {
+    const it = o.item, c = catOf(b)[it] || {};
+    h = top(it ? esc(it) : "Yangi mahsulot") + `<section class="card"><div class="gform">${it ? "" : `<input id="bzPn" placeholder="Nomi">`}
+      <div class="two"><input id="bzPp" inputmode="decimal" placeholder="Sotuv narxi" value="${esc(c.price || cfg.prices?.[b]?.[it] || "")}"><input id="bzPm" inputmode="numeric" placeholder="Minimal qoldiq" value="${esc(c.min ?? "")}"></div>
+      <div class="two"><input id="bzPd" inputmode="numeric" placeholder="Kurs davomiyligi (kun)" value="${esc(c.days || "")}"><input id="bzPl" inputmode="numeric" placeholder="Yetkazib kelish (kun)" value="${esc((cfg.lead || {})[b] || "")}"></div></div>
+      <p class="hint" style="margin:0">Kurs davomiyligi bo'lsa, mijozning kursi tugashiga yaqin ilova eslatadi. Yetkazib kelish muddati buyurtma maslahati uchun.</p></section>
+      ${it ? `<section class="card">${batchesLeft(b, it).map(x => `<div class="kv"><span>${dmy(x.e.d)} partiyasi${x.e.exp ? " · muddati " + dmy(x.e.exp) : ""}</span><b>${fmtN(x.left)} dona</b></div>`).join("") || `<p class="hint" style="margin:0">Omborda yo'q</p>`}</section>` : ""}
+      <button class="primary" data-act="bzsave">Saqlash</button>`;
+  } else if (m === "cust") {
+    const c = custById(o.id) || {}, L = o.id ? bizEntries(b).filter(e => e.cid === o.id && e.k === "t").sort((x, y) => x.d < y.d ? 1 : -1) : [];
+    h = top(o.id ? esc(c.n || "Mijoz") : "Yangi mijoz") + `<section class="card"><div class="gform"><input id="bzCn" placeholder="Ismi" value="${esc(c.n || "")}"><input id="bzCp" inputmode="tel" placeholder="Telefon" value="${esc(c.ph || "")}"></div></section>
+      <button class="primary" data-act="bzsave">Saqlash</button>
+      ${L.length ? `<div class="sh">Xaridlar tarixi</div><section class="card list">${L.map(e => rowHtml(e, "data-edit2") + (e.debt ? `<div class="rb" style="margin:0 0 8px"><button data-act="bzpaid" data-v="${esc(e.id)}">To'landi</button></div>` : "") + (e.s === ITEM_SALE && +e.q > 0 ? `<button class="link" data-act="bzret" data-v="${esc(e.id)}" style="margin:-6px 0 6px">↩ Vozvrat (omborga qaytadi)</button>` : "")).join("")}</section>` : ""}`;
+  }
+  $("#biz").innerHTML = h;
+}
+function bzReadLines() {
+  $$(".bzi").forEach(el => BZ.lines[+el.dataset.i].item = el.value);
+  for (const [cls, k] of [["bzn", "nn"], ["bzq", "q"], ["bzp", "p"], ["bze", "exp"]]) $$("." + cls).forEach(el => BZ.lines[+el.dataset.i][k] = el.value);
+  for (const [id, k] of [["bzDisc", "disc"], ["bzDel", "del"], ["bzDate", "d"], ["bzCargo", "cargo"], ["bzCn", "cn"], ["bzCp", "cp"]]) { const el = $("#" + id); if (el) BZ.o[k] = el.value; }
+}
+const lineItem = l => (l.item === "__new" ? (l.nn || "").trim() : l.item);
+async function bzSave() {
+  const b = BZ.biz, o = BZ.o, m = BZ.mode; bzReadLines();
+  const base = { c: CAT.BIZ, b, n: "" }, date = o.d || todayStr(), L = [];
+  if (m === "order") {
+    const lines = BZ.lines.filter(l => lineItem(l) && parseNum(l.q) > 0 && parseNum(l.p) >= 0);
+    if (!lines.length) return toast("Mahsulot va sonini kiriting");
+    if (!o.acc) return toast("To'lov usulini tanlang");
+    let cid = o.cid && o.cid !== "__new" ? o.cid : "";
+    if (o.cid === "__new" && (o.cn || "").trim()) { cid = uid(); CUST.push({ id: cid, n: o.cn.trim(), ph: (o.cp || "").trim(), b }); saveCust().catch(() => toast("Mijozni Telegram bulutiga saqlab bo'lmadi")); }
+    const ord = "o" + uid(), sub = lines.reduce((s_, l) => s_ + parseNum(l.q) * parseNum(l.p), 0), disc = parseNum(o.disc), debt = o.acc === "__debt";
+    lines.forEach((l, i) => { const gross = parseNum(l.q) * parseNum(l.p), a = Math.round(gross - (sub ? disc * gross / sub : 0)); const e = { ...base, id: ord + i, d: date, k: "t", s: ITEM_SALE, item: lineItem(l), q: parseNum(l.q), a, cur: "UZS", acc: debt ? "" : o.acc, ord, ch: o.ch || "" }; if (cid) e.cid = cid; if (debt) e.debt = 1; L.push(e); (cfg.prices = cfg.prices || {})[b] = Object.assign({}, cfg.prices[b], { [e.item]: parseNum(l.p) }); });
+    if (parseNum(o.del) > 0) L.push({ ...base, id: ord + "d", d: date, k: "t", s: BIZ_DELIV, a: parseNum(o.del), cur: "UZS", acc: debt ? "" : o.acc, ord, ...(debt ? { debt: 1 } : {}), ...(cid ? { cid } : {}) });
+  } else if (m === "buy") {
+    const lines = BZ.lines.filter(l => lineItem(l) && parseNum(l.q) > 0 && parseNum(l.p) > 0);
+    if (!lines.length) return toast("Mahsulot, soni va summasini kiriting");
+    if (!o.acc) return toast("Qaysi hisobdan to'langanini tanlang");
+    const bt = "b" + uid(), cur = o.cur === "USD" ? "USD" : "UZS", cargo = parseNum(o.cargo), byQ = o.split !== "cost";
+    const wsum = lines.reduce((s_, l) => s_ + (byQ ? parseNum(l.q) : parseNum(l.p)), 0);
+    lines.forEach((l, i) => {
+      const e = { ...base, id: bt + i, d: date, k: "x", s: ITEM_IN, item: lineItem(l), q: parseNum(l.q), a: parseNum(l.p), cur, acc: o.acc, bt };
+      if (l.exp) e.exp = l.exp; if (o.tr) e.tr = 1; if (cur === "USD") e.r = +cfg.rate; L.push(e);
+      if (cargo > 0) { const c = { ...base, id: bt + "c" + i, d: date, k: "x", s: ITEM_CARGO, item: e.item, a: Math.round(cargo * (byQ ? parseNum(l.q) : parseNum(l.p)) / wsum * 100) / 100, cur, acc: o.acc, bt }; if (o.tr) c.tr = 1; if (cur === "USD") c.r = +cfg.rate; L.push(c); }
+    });
+  } else if (m === "inv") {
+    const S = stock(b);
+    for (const el of $$(".bzinv")) { if (el.value.trim() === "") continue; const n = el.dataset.n, p = S[n], real = parseNum(el.value), diff = +(p.left - real).toFixed(3); if (!diff) continue;
+      L.push({ ...base, id: uid() + L.length, d: todayStr(), k: "x", s: ITEM_LOSS, item: n, q: diff, a: Math.round(p.avg * diff), cur: "UZS", acc: "", n: diff > 0 ? "Inventarizatsiya: kam chiqdi" : "Inventarizatsiya: ortiqcha chiqdi" }); }
+    if (!L.length) return toast("Farq yo'q");
+  } else if (m === "bulk") {
+    const rows = ($("#bzBulk").value || "").split(/\n/).map(r => r.split(/[;\t]/).map(x => x.trim())).filter(r => r[0]);
+    cfg.cat2 = cfg.cat2 || {}; const C = cfg.cat2[b] = cfg.cat2[b] || {};
+    for (const r of rows) { const [n, q, cost, price] = [r[0], parseNum(r[1]), parseNum(r[2]), parseNum(r[3])]; if (q > 0) L.push({ ...base, id: uid() + L.length, d: todayStr(), k: "x", s: ITEM_OPEN, item: n, q, a: Math.round(cost * q), cur: "UZS", acc: "" }); if (price > 0) C[n] = Object.assign({}, C[n], { price }); }
+    if (!rows.length) return toast("Ro'yxatni joylang");
+    toast(`${rows.length} ta mahsulot kiritildi`);
+  } else if (m === "prod") {
+    const it = o.item || ($("#bzPn").value || "").trim(); if (!it) return toast("Nomini yozing");
+    cfg.cat2 = cfg.cat2 || {}; const C = cfg.cat2[b] = cfg.cat2[b] || {}, pr = parseNum($("#bzPp").value);
+    C[it] = Object.assign({}, C[it], { price: pr || undefined, min: $("#bzPm").value.trim() === "" ? undefined : parseNum($("#bzPm").value), days: parseNum($("#bzPd").value) || undefined });
+    if (pr) (cfg.prices = cfg.prices || {})[b] = Object.assign({}, cfg.prices[b], { [it]: pr });
+    if (parseNum($("#bzPl").value) > 0) (cfg.lead = cfg.lead || {})[b] = parseNum($("#bzPl").value);
+  } else if (m === "cust") {
+    const n = (o.cn || "").trim(); if (!n) return toast("Ismini yozing");
+    if (o.id) Object.assign(custById(o.id), { n, ph: (o.cp || "").trim() }); else CUST.push({ id: uid(), n, ph: (o.cp || "").trim(), b });
+    try { await saveCust(); } catch (e) { return toast("Telegram bulutiga saqlab bo'lmadi"); }
+  }
+  if (L.length) { L.forEach(e => putEntry(DB, e)); await enqueue(() => saveMonth()); }
+  saveCfgStore().catch(() => {}); haptic("success"); if (m !== "bulk") toast("Saqlandi");
+  BZ.mode = ""; BZ.lines = []; BZ.o = {}; renderBiz();
+}
+async function bizAct(a, t) {
+  const v = t.dataset.v, b = BZ.biz;
+  if (a === "openbiz") { BZ.biz = v || cfg.biz[0]; BZ.mode = ""; return show("biz"); }
+  if (a === "bzsel") { BZ.biz = v; return renderBiz(); }
+  if (a === "bztab") { BZ.tab = v; return renderBiz(); }
+  if (a === "bzclose") { BZ.mode = ""; BZ.lines = []; BZ.o = {}; return renderBiz(); }
+  if (a === "bzorder") { BZ.mode = "order"; BZ.lines = [{}]; BZ.o = { acc: (bizAccs(b)[0] || {}).id || cfg.lastAcc }; return renderBizForm(); }
+  if (a === "bzbuy") { BZ.mode = "buy"; BZ.lines = [{}]; BZ.o = { acc: (bizAccs(b)[0] || {}).id || cfg.lastAcc, cur: "UZS" }; return renderBizForm(); }
+  if (a === "bzinv") { BZ.mode = "inv"; return renderBizForm(); }
+  if (a === "bzbulk") { BZ.mode = "bulk"; return renderBizForm(); }
+  if (a === "bzprod") { BZ.mode = "prod"; BZ.o = { item: v }; return renderBizForm(); }
+  if (a === "bzcust") { if (!custReady) await loadCust(); BZ.mode = "cust"; const c = custById(v) || {}; BZ.o = { id: v, cn: c.n, cp: c.ph }; return renderBizForm(); }
+  if (a === "bzo") { bzReadLines(); BZ.o[t.dataset.k] = v; return renderBizForm(); }
+  if (a === "bzladd") { bzReadLines(); BZ.lines.push({}); return renderBizForm(); }
+  if (a === "bzldel") { bzReadLines(); BZ.lines.splice(+t.dataset.i, 1); if (!BZ.lines.length) BZ.lines.push({}); return renderBizForm(); }
+  if (a === "bzsave") return bzSave();
+  if (a === "bzhome") { cfg.bizHome = cfg.bizHome === b ? "" : b; saveCfgStore().catch(() => {}); return renderBiz(); }
+  if (a === "bzarrive") { allEntries().filter(e => (e.bt || e.id) === v && e.tr).forEach(e => delete e.tr); persist(); toast("Omborga qo'shildi"); return renderBiz(); }
+  if (a === "bzacc") { const acc = { id: uid(), name: `${b} kassasi`, cur: "UZS", type: "cash", open: 0, biz: b }; cfg.accounts.push(acc); saveCfgStore().catch(() => {}); toast("Biznes hisobi ochildi"); return renderBiz(); }
+  if (a === "bzdraw") { const from = bizAccs(b)[0]; openAdd("o", true); if (from) draft.from = from.id; draft.to = (cfg.accounts.find(x => !x.biz && (x.type === "cash" || x.type === "card")) || {}).id || ""; $("#note").value = "Egasiga (foydadan)"; renderAdd(); return; }
+  if (a === "bzpaid") { const e = allEntries().find(x => x.id === v); if (!e) return; const acc = (bizAccs(b)[0] || cfg.accounts.find(x => x.type === "cash") || {}).id; allEntries().filter(x => x.ord && x.ord === e.ord && x.debt).forEach(x => { delete x.debt; x.acc = acc; }); delete e.debt; e.acc = e.acc || acc; persist(); toast("To'landi"); return renderBizForm(); }
+  if (a === "bzret") { const e = allEntries().find(x => x.id === v); if (!e || !await ask(`${e.item} × ${fmtN(e.q)} qaytarilsinmi? Tovar omborga qaytadi, pul ${accName(e.acc) || "hisob"}dan qaytariladi.`, "Qaytarish")) return; putEntry(DB, { ...e, id: uid(), d: todayStr(), q: -e.q, a: -e.a, n: "Mijoz vozvrati", ord: "", debt: undefined }); persist(); toast("Vozvrat yozildi"); return renderBizForm(); }
+}
 /* ================= HODISALAR ================= */
 document.addEventListener("click", ev => {
   const t = ev.target.closest("button"); if (!t) return;
@@ -3573,6 +4151,10 @@ document.addEventListener("click", ev => {
   if (t.dataset.acct) { ACCT = t.dataset.acct; return show("acct"); }
   if (t.dataset.scat) { Object.assign(SQ, { q: "", k: "", per: "all", acc: "", cat: t.dataset.scat, min: "", max: "", page: 1 }); if ($("#sq")) $("#sq").value = ""; return show("search"); }
   if (a === "fixbal") return fixBalance();
+  if (a === "openshift") return show("shift");
+  if (a === "openbiz" || (a && a.startsWith("bz"))) return bizAct(a, t);
+  if (a === "shcar") { SH.car = t.dataset.v; return renderShift(); }
+  if (a === "shsave") return shiftSave();
   if (a === "export") return doExport();
   if (a === "rateauto") { cfg.rateAuto = cfg.rateAuto === false; t.classList.toggle("on", cfg.rateAuto); $("#rate").readOnly = cfg.rateAuto; if (cfg.rateAuto) applyAutoRate(true); saveCfgStore().catch(() => {}); return; }
   if (a === "dupyes" || a === "dupno") return mergeDupe(+t.dataset.i, a === "dupyes");
@@ -3591,6 +4173,7 @@ document.addEventListener("click", ev => {
   if (a === "budcancel") { budEdit = false; return renderBudget(); }
   if (a === "budsave") return saveBudget();
   if (a && a.startsWith("goal")) return goalAct(a, t.dataset.id);
+  if (a && /^rec(yes|no|paid|skip|open|pause|auto|del|save)$|^openrecs$/.test(a)) return recAct(a, t.dataset.id, t.dataset.ym);
   if (a === "sk") { SQ.k = t.dataset.v; SQ.page = 1; return searchResults(); }
   if (a === "sfil") { SQ.open = !SQ.open; return searchResults(); }
   if (a === "smore") { SQ.page++; return searchResults(); }
@@ -3618,6 +4201,11 @@ document.addEventListener("click", ev => {
     if (t.dataset.pair) { const [f_, t_] = t.dataset.pair.split("|"); d.from = f_; d.to = t_; d.cur = accById(f_)?.cur || d.cur; haptic("select"); return renderAdd(); }
     if (a === "refund") { d.refund = true; d.rfOf = ""; d.path = []; return renderAdd(); }
     if (t.dataset.rf) { const o = allEntries().find(x => x.id === t.dataset.rf); if (o) { d.rfOf = o.id; d.acc = accById(o.acc) ? o.acc : d.acc; d.cur = o.cur; if (!amountVal()) $("#amt").value = cleanNum(String(o.a), true); } haptic("select"); return renderAdd(); }
+    if (a === "recent") { d.rec = !d.rec; return renderAdd(); }
+    if (a === "ft") { d.ft = d.ft === t.dataset.v ? "" : t.dataset.v; return renderAdd(); }
+    if (a === "full") { d.full = !d.full; return renderAdd(); }
+    if (a === "adch") { d.ch = d.ch === t.dataset.v ? "" : t.dataset.v; return renderAdd(); }
+    if (a === "recentauto") { d.recAuto = !d.recAuto; return renderAdd(); }
     if (a === "split") { d.split = d.split || []; d.split.push({ path: [], amt: "" }); return renderAdd(); }
     if (a === "splitdel") { d.split.splice(+t.dataset.i, 1); return renderAdd(); }
     if (a === "spliteq") { const n = d.split.length + 1, each = Math.floor(amountVal() / n); d.split.forEach(x => x.amt = cleanNum(String(each), true)); return renderAdd(); }
@@ -3717,6 +4305,8 @@ document.addEventListener("click", ev => {
   if (a === "ibclear") { ask("Botdan kelgan barcha yozuvlarni o'chiraymi?").then(ok => { if (ok) { inboxDone([], true); render(); } }); return; }
 });
 document.addEventListener("input", ev => {
+  if (screen === "shift") return shiftCalc();
+  if (screen === "biz" && BZ.mode === "order" && /bz[qp]|bzDisc|bzDel/.test(ev.target.className + " " + ev.target.id)) { bzReadLines(); const sub = BZ.lines.reduce((s_, l) => s_ + parseNum(l.q) * parseNum(l.p), 0), tot = sub - parseNum(BZ.o.disc) + parseNum(BZ.o.del); const el = document.querySelector("#biz .kv.total b"); if (el) el.textContent = fmt(tot) + " so'm"; return; }
   if (screen === "settings" && ev.target.closest && ev.target.closest("#settings") && !SET_SKIP.has(ev.target.id)) {
     if (ev.target.classList.contains("num")) ev.target.value = cleanNum(ev.target.value, true);
     setDirty(true);
@@ -3726,6 +4316,7 @@ document.addEventListener("input", ev => {
   if (ev.target.id === "qty") { draft.q = parseNum(ev.target.value); renderItem(); updateSave(); }
   if (ev.target.id === "pname") { draft.p = ev.target.value; $$("[data-person]").forEach(c => c.classList.toggle("on", c.dataset.person === draft.p.trim())); updateSave(); }
   if (ev.target.id === "due") { draft.due = ev.target.value; }
+  if (ev.target.id === "fl" || ev.target.id === "odo") { draft[ev.target.id] = cleanNum(ev.target.value, ev.target.id === "fl"); ev.target.value = draft[ev.target.id]; }
   if (ev.target.id === "fee") { draft.fee = cleanNum(ev.target.value, true); ev.target.value = draft.fee; updateSave(); }
   if (ev.target.classList && ev.target.classList.contains("spa")) { const i = +ev.target.dataset.i; draft.split[i].amt = cleanNum(ev.target.value, true); ev.target.value = draft.split[i].amt; splitInfo(); updateSave(); }
   if (ev.target.id === "amt2") {
@@ -3735,6 +4326,7 @@ document.addEventListener("input", ev => {
   }
 });
 document.addEventListener("change", ev => {
+  if (ev.target.classList && ev.target.classList.contains("bzi")) { bzReadLines(); const l = BZ.lines[+ev.target.dataset.i]; if (BZ.mode === "order" && l.item && !l.p) l.p = String(catOf(BZ.biz)[l.item]?.price || cfg.prices?.[BZ.biz]?.[l.item] || ""); return renderBizForm(); }
   if (ev.target.id === "expPer") { const own = ev.target.value === "own"; $("#expFrom").hidden = $("#expTo").hidden = !own; return; }
   const sm = { sPer: "per", sAcc: "acc", sCat: "cat", sMin: "min", sMax: "max" }[ev.target.id];
   if (sm) { SQ[sm] = ev.target.value; SQ.page = 1; return searchResults(); }
@@ -3779,6 +4371,7 @@ setInterval(() => { if (document.visibilityState === "visible") sync(); }, 90000
   setLang(cfg.lang || defaultLang(), false);
   migrateCfg();
   applyAutoRate();
+  recAutoRun();
   $("#loading").remove();
   applyTheme();
   if (!cfg.onboarded) {
@@ -3788,6 +4381,7 @@ setInterval(() => { if (document.visibilityState === "visible") sync(); }, 90000
   pingSoon(1500);
   const rh = location.hash.match(/report=(\d{4})-(\d{2})/);
   if (rh) { view = { y: +rh[1], m: +rh[2] }; return show("report"); }
+  if (cfg.bizHome && cfg.biz.includes(cfg.bizHome) && !/gap=/.test(location.hash)) { BZ.biz = cfg.bizHome; return show("biz"); }
   show(/gap=/.test(location.hash) ? "gap" : "home");
 })();
 </script>
