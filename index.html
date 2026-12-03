@@ -697,6 +697,127 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
 .refrow>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
 .refrow small{color:var(--hint);font-size:12.5px}
 .refrow svg{color:var(--hint)}
+
+/* ===== Statistika 2.0 ===== */
+.ins .insr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--div);animation:fadeUp .45s ease both}
+.ins .insr:last-of-type{border-bottom:0}
+.ins .insr>span{font-size:19px;line-height:1.25;flex:none;width:26px;text-align:center}
+.ins .insr p{margin:0;font-size:14px;line-height:1.45}
+.ins .insr.blur p{filter:blur(5px);user-select:none;pointer-events:none}
+.pacebox{position:relative}
+svg.pace{touch-action:pan-y;display:block;width:100%;height:auto;overflow:visible;cursor:crosshair}
+svg.chart .gl{stroke:var(--div);stroke-width:1}
+svg.chart .gt{font-size:9.5px;fill:var(--hint)}
+svg.chart .gt.lim{fill:var(--over);font-weight:600}
+svg.pace .limline{stroke:var(--over);stroke-width:1.3;stroke-dasharray:4 4}
+svg.pace .ln{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+svg.pace .ln.cur{stroke:var(--accent)}
+svg.pace .ln.prev{stroke:var(--hint);stroke-width:1.8;opacity:.55}
+svg.pace .ln.fc{stroke:var(--accent);stroke-dasharray:5 5;opacity:.75}
+svg.pace .area{fill:var(--accent);opacity:.1}
+svg.pace .nowdot{fill:var(--accent);stroke:var(--bg);stroke-width:2.5}
+svg.pace .fcdot{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+svg.pace .sl{stroke:var(--text);stroke-width:1;opacity:.35}
+svg.pace .sd{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.ptip{position:absolute;top:-8px;width:140px;background:var(--text);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:12px;pointer-events:none;box-shadow:0 6px 16px var(--shadow);z-index:2}
+.ptip b,.ptip span,.ptip small{display:block}
+.ptip span{font-weight:700;font-size:13.5px}
+.ptip small{opacity:.7}
+.plg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--hint);margin-top:6px}
+.plg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.plg .c1{background:var(--accent)} .plg .c2{background:var(--hint);opacity:.6} .plg .c3{background:var(--over)} .plg .c4{background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 7px)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .wd{font-style:normal;font-size:11px;color:var(--hint);text-align:center;font-weight:600;padding-bottom:2px}
+.cal .cd{aspect-ratio:1;border-radius:9px;border:0;font-size:12.5px;font-weight:600;color:var(--text);animation:pop .35s ease both;padding:0;min-width:0}
+.cd.l0{background:var(--input);color:var(--hint)}
+.cd.l1{background:color-mix(in srgb,var(--accent) 15%,var(--bg))}
+.cd.l2{background:color-mix(in srgb,var(--accent) 32%,var(--bg))}
+.cd.l3{background:color-mix(in srgb,var(--accent) 52%,var(--bg));color:#fff}
+.cd.l4{background:color-mix(in srgb,var(--accent) 74%,var(--bg));color:#fff}
+.cd.l5{background:var(--accent);color:#fff}
+.cal .cd.td{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text)}
+.cal .cd.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--over)}
+.cal .cd.fut{opacity:.4}
+.calleg{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:11px;color:var(--hint);margin-top:8px}
+.calleg .cd{width:14px;height:14px;border-radius:4px;display:inline-block}
+.calsel{margin-top:10px;padding-top:6px;border-top:1px solid var(--div)}
+.donutwrap svg.donut{flex:none}
+svg.donut .dc1{font-size:11px;fill:var(--hint)} svg.donut .dc2{font-size:17px;font-weight:700;fill:var(--text)}
+.legend button.tap{display:flex;align-items:center;gap:8px;font-size:13px;width:100%;background:none;border:0;padding:3px 0;margin:-3px 0;color:var(--text);text-align:left;font-weight:inherit;cursor:pointer}
+.legend button.tap svg{color:var(--hint);flex:none}
+.ddback{border:0;background:var(--input);border-radius:9px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle;color:var(--text);padding:0}
+.ddlist{margin-top:10px}
+.flowsvg{width:100%;height:auto}
+.flowsvg text{font-size:10px;fill:var(--text);dominant-baseline:middle;font-weight:600} .flowsvg text.v{fill:var(--hint);font-size:9px;font-weight:500}
+.trow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--div)}
+.trow:last-child{border:0}
+.trow .tn{flex:1;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .tn small{display:block;font-weight:500;color:var(--hint);font-size:12px}
+.spark{flex:none;overflow:visible}
+.spark polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spark circle{fill:var(--accent)}
+.trow em{font-style:normal;font-size:12px;font-weight:700;width:50px;text-align:right;flex:none}
+.trow em.bad,.wtop em.bad{color:var(--over)} .trow em.good,.wtop em.good{color:var(--inc)}
+.wtop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.wtop b{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.wtop span{color:var(--hint);font-size:14px}
+.wtop em{font-style:normal;font-size:12.5px;font-weight:600;margin-left:auto}
+.wrapban{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;margin:0 0 12px;border:0;border-radius:18px;background:var(--hero);color:#fff;text-align:left;box-shadow:0 10px 24px -14px rgba(29,78,216,.7);animation:fadeUp .5s ease both}
+.wrapban>span:first-child{font-size:28px}
+.wrapban>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
+.wrapban b{font-size:16px} .wrapban small{opacity:.82;font-size:12.5px}
+.wrapban.seen{background:var(--bg);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.wrapban.seen small{color:var(--hint);opacity:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-100deg) scale(.75)}}
+@keyframes prog{to{width:100%}}
+.anim-line{stroke-dasharray:1 1;animation:draw 1.1s cubic-bezier(.3,.7,.2,1) both}
+.anim-fade{animation:fadeUp .7s ease both .35s}
+.anim-bar{transform-box:fill-box;transform-origin:bottom;animation:growY .7s cubic-bezier(.2,.8,.2,1) both}
+.anim-spin{animation:spinIn .7s cubic-bezier(.2,.8,.2,1) both}
+/* Oy yakuni */
+#story{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#2563EB 0%,#0B1A4A 100%);color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 20px);user-select:none;
+  --text:#fff;--hint:rgba(255,255,255,.72);--bal-in:rgba(255,255,255,.18);--accent:#fff;--bg:#1D4ED8;--input:rgba(255,255,255,.12);--line:rgba(255,255,255,.25)}
+#story[hidden]{display:none}
+.sbar{display:flex;gap:4px;margin:4px 0 10px;padding-right:48px}
+.sbar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.sbar i b{display:block;height:100%;width:0;background:#fff}
+.sbar i.done b{width:100%}
+.sbar i.cur b{animation:prog 6.5s linear forwards}
+.sx{position:absolute;top:calc(env(safe-area-inset-top) + 6px);right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:16px}
+.sslide{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sv{width:100%;max-width:420px;text-align:center;animation:fadeUp .5s ease both}
+.sv small{display:block;font-size:15px;opacity:.78;margin-bottom:12px;font-weight:600;letter-spacing:.02em}
+.sv h1{font-size:38px;font-weight:700;letter-spacing:-.02em;margin:0 0 14px;line-height:1.1}
+.sv h1.sbig{font-size:54px}
+.sv h1 i{font-style:normal;font-size:20px;opacity:.75;margin-left:8px;font-weight:600}
+.sv p{font-size:16px;opacity:.92;line-height:1.5;margin:0 0 10px}
+.slogo{width:88px;height:88px;border-radius:50%;margin-bottom:18px;animation:pop .6s ease both}
+.shint{display:block;margin-top:44px;font-style:normal;opacity:.6;font-size:13px}
+.chip2{display:inline-block;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-weight:700;font-size:14px}
+.chip2.bad{color:#FECDCA} .chip2.good{color:#A6F4C5}
+.sicon .ic2{width:76px;height:76px;border-radius:24px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16)!important;color:#fff!important;animation:pop .6s ease both}
+.sicon svg{width:38px;height:38px}
+.sbars{margin-top:24px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.sbars div{display:grid;grid-template-columns:112px 1fr 44px;align-items:center;gap:10px;font-size:13px}
+.sbars span{opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbars i{height:10px;border-radius:6px;background:#fff;width:var(--w);transform-origin:left;animation:growX .9s cubic-bezier(.2,.8,.2,1) both}
+.sbars b{text-align:right}
+.sring{position:relative;width:190px;height:190px;margin:6px auto 18px}
+.sring svg{width:190px;height:190px}
+.sring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700}
+.sbadges{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.sbadges span{background:rgba(255,255,255,.12);border-radius:14px;padding:14px;font-weight:600;font-size:16px;animation:fadeUp .5s ease both}
+.sbadges span:nth-child(2){animation-delay:.12s} .sbadges span:nth-child(3){animation-delay:.24s}
+.sv.last .primary{background:#fff;color:#1D4ED8}
+.sv.last .secondary{background:rgba(255,255,255,.14);color:#fff;border:0}
+.shint2{font-size:12.5px!important;opacity:.7!important}
+body.noscroll{overflow:hidden}
+@media (prefers-reduced-motion: reduce){.anim-line,.anim-fade,.anim-bar,.anim-spin,.cal .cd,.ins .insr,.sv,.sbars i,.wrapban,.slogo,.sbadges span{animation:none!important}.anim-line{stroke-dasharray:none}}
 </style>
 </head>
 <body>
@@ -806,6 +927,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
   <button data-tab="accounts"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Hisoblar</span></button>
 </nav>
 <div id="toast" role="status"></div>
+<div id="story" hidden></div>
 <div id="undo" role="status" hidden><span></span><button data-act="undo">↩ Qaytarish</button></div>
 <div id="net" role="status" hidden></div>
 
@@ -1513,6 +1635,7 @@ function show(name) {
 }
 // Ekrandan chiqish: sozlamalardan saqlanmagan o'zgarish so'raladi, to'lov oynasidan sozlamalarga qaytiladi
 function goBack() {
+  if (ST) return closeStory();
   if (screen === "biz" && BZ.mode) { BZ.mode = ""; return renderBiz(); }
   if (screen === "prem" || screen === "cats" || (screen === "recs" && backTo !== "home")) return show("settings");
   if (screen === "settings") return leaveSettings().then(ok => ok && show(backTo));
@@ -2038,31 +2161,45 @@ function setLang(l, save = true) {
 const langButtons = () => `<div class="langs nt">${LANGS.map(([k, l]) => `<button class="${k === LANG ? "on" : ""}" data-lang="${k}">${l}</button>`).join("")}</div>`;
 
 /* ================= TAHLIL (DASHBOARD) ================= */
-const PALETTE = ["#4f8ef7", "#f0a53a", "#e5566e", "#3fb883", "#9a6fd8", "#9aa3ad"];
+const PALETTE = ["#2563EB", "#F59E0B", "#E5484D", "#16A34A", "#8B5CF6", "#06B6D4", "#94A3B8"];
+const MON3 = ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"];
 const daysIn = (y, m) => new Date(y, m, 0).getDate();
+const ymShift = (y, m, k) => { let mm = m + k, yy = y; while (mm < 1) { mm += 12; yy--; } while (mm > 12) { mm -= 12; yy++; } return { y: yy, m: mm }; };
+const expOf = E => E.filter(e => e.k === "x" && e.c !== CAT.BIZ && !e.adj);
+const incOf = E => E.filter(e => e.k === "t" && e.c !== CAT.BIZ && !e.adj);
+const sumU = E => E.reduce((s_, e) => s_ + uzsOf(e), 0);
+const monthE = (y, m) => DB[mkOf(y, m)] || [];
+const isCurYM = (y, m) => { const n = new Date(); return n.getFullYear() === y && n.getMonth() + 1 === m; };
+const kfmt = v => { const a = Math.abs(v), s_ = v < 0 ? "−" : ""; const f = (x, u) => s_ + x.toFixed(1).replace(/\.0$/, "").replace(".", ",") + u; return a >= 1e9 ? f(a / 1e9, " mlrd") : a >= 1e6 ? f(a / 1e6, " mln") : a >= 1e3 ? s_ + Math.round(a / 1e3) + " ming" : s_ + Math.round(a); };
+const byCatU = (L, key = e => e.c) => Object.entries(L.reduce((o, e) => (o[key(e)] = (o[key(e)] || 0) + uzsOf(e), o), {})).sort((a, b) => b[1] - a[1]);
+const RM = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+const mlow = m => MONTHS[m - 1].toLowerCase();
 function monthStats(y, m) {
-  const E = (DB[mkOf(y, m)] || []).filter(e => e.k !== "o");
-  const t = totals(E);
-  return { ...t, E };
+  const E = monthE(y, m).filter(e => e.k !== "o");
+  return { ...totals(E), E };
 }
 function pct(a, b) { if (!b) return null; return Math.round((a - b) / Math.abs(b) * 100); }
+// Raqamlar 0 dan sanalib chiqadi
+function countUp(root) {
+  if (RM()) return;
+  root.querySelectorAll("[data-count]").forEach(el => {
+    const v = +el.dataset.count, f = el.dataset.f || "fmt", t0 = performance.now(), dur = 800;
+    const F = x => f === "pct" ? Math.round(x) + "%" : f === "sfmt" ? sfmt(x) : fmt(x);
+    const step = t => { const k = Math.min(1, (t - t0) / dur), q = 1 - Math.pow(1 - k, 3); el.textContent = F(v * q); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = F(0); requestAnimationFrame(step);
+  });
+}
 function trendSvg(rows) {
   const W = 320, H = 150, pad = 18, bw = 16, max = Math.max(1, ...rows.flatMap(r => [r.inc, r.exp]));
   const step = (W - pad * 2) / rows.length;
   let g = "";
   rows.forEach((r, i) => {
     const x = pad + i * step + step / 2, hi = (H - 36) * r.inc / max, he = (H - 36) * r.exp / max;
-    g += `<rect x="${x - bw - 1}" y="${H - 20 - hi}" width="${bw}" height="${Math.max(1, hi)}" rx="3" fill="var(--inc)"/>`;
-    g += `<rect x="${x + 1}" y="${H - 20 - he}" width="${bw}" height="${Math.max(1, he)}" rx="3" fill="var(--exp)"/>`;
+    g += `<rect class="anim-bar" style="animation-delay:${i * 60}ms" x="${x - bw - 1}" y="${H - 20 - hi}" width="${bw}" height="${Math.max(1, hi)}" rx="3" fill="var(--inc)"/>`;
+    g += `<rect class="anim-bar" style="animation-delay:${i * 60 + 30}ms" x="${x + 1}" y="${H - 20 - he}" width="${bw}" height="${Math.max(1, he)}" rx="3" fill="var(--exp)"/>`;
     g += `<text x="${x}" y="${H - 5}" text-anchor="middle">${r.lbl}</text>`;
   });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Oylar bo'yicha tushum va xarajat">${g}</svg>`;
-}
-function donutSvg(parts) {
-  const r = 42, C = 2 * Math.PI * r, tot = parts.reduce((s, p) => s + p.v, 0) || 1;
-  let acc = 0, g = "";
-  parts.forEach((p, i) => { const len = C * p.v / tot; g += `<circle r="${r}" cx="55" cy="55" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="18" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-acc}" transform="rotate(-90 55 55)"/>`; acc += len; });
-  return `<svg width="110" height="110" viewBox="0 0 110 110" style="flex:none" role="img" aria-label="Xarajatlar tarkibi">${g}</svg>`;
 }
 function dailySvg(vals, today) {
   const W = 320, H = 110, max = Math.max(1, ...vals), n = vals.length, bw = (W - 10) / n;
@@ -2071,53 +2208,351 @@ function dailySvg(vals, today) {
   [1, 10, 20, n].forEach(d => g += `<text x="${5 + (d - .5) * bw}" y="${H - 3}" text-anchor="middle">${d}</text>`);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kunlik xarajatlar">${g}</svg>`;
 }
+
+/* ---------- Aqlli xulosalar ---------- */
+function insights(y, m) {
+  const out = [], E = monthE(y, m), X = expOf(E), I = incOf(E);
+  const isCur = isCurYM(y, m), nd = daysIn(y, m), day = isCur ? new Date().getDate() : nd;
+  const pm = ymShift(y, m, -1), PE = monthE(pm.y, pm.m), cut = e => !isCur || +e.d.slice(8) <= day;
+  const PX = expOf(PE).filter(cut), PI = incOf(PE).filter(cut), pIncFull = sumU(incOf(PE));
+  const spent = sumU(X), inc = sumU(I), cmp = isCur ? "o'tgan oyning shu kunlariga nisbatan" : "o'tgan oyga nisbatan";
+  // 1) oy oxiri prognozi
+  if (isCur && day >= 3 && spent > 0 && isPremium()) {
+    const proj = spent / day * nd + recLeftUzs(), expInc = Math.max(inc, pIncFull), byPrev = expInc > inc;
+    if (expInc > 0) { const left = expInc - proj; out.push({ w: 100, ic: left >= 0 ? "📈" : "⚠️", t: `${byPrev ? "Tushum o'tgan oydagidek bo'lsa, shu" : "Shu"} tezlikda oy oxirida ${left >= 0 ? `taxminan <b>${fmt(left)} so'm ortib qoladi</b>` : `xarajat tushumdan taxminan <b>${fmt(-left)} so'm oshib ketadi</b>`}` }); }
+    else out.push({ w: 60, ic: "🔮", t: `Shu tezlikda oy oxirigacha xarajat taxminan <b>${fmt(proj)} so'm</b> bo'ladi` });
+  }
+  // 2) kategoriya o'zgarishi
+  const C = Object.fromEntries(byCatU(X)), P = Object.fromEntries(byCatU(PX));
+  let up = null, down = null;
+  for (const c of new Set([...Object.keys(C), ...Object.keys(P)])) {
+    const a = C[c] || 0, b = P[c] || 0, d = a - b;
+    if (b >= 50000 && d >= 100000 && d / b >= .25 && (!up || d > up.d)) up = { c, d, p: Math.round(d / b * 100) };
+    if (b >= 100000 && d < 0 && -d / b >= .2 && (!down || d < down.d)) down = { c, d, p: Math.round(-d / b * 100) };
+  }
+  if (up) out.push({ w: 90, ic: "🔺", t: `<b>${esc(catLabel(up.c))}</b> xarajati ${cmp} <b>${up.p}% ko'p</b> (+${fmt(up.d)} so'm)` });
+  if (down) out.push({ w: 70, ic: "👏", t: `<b>${esc(catLabel(down.c))}</b> xarajati ${cmp} <b>${down.p}% kam</b>. Barakalla!` });
+  // 3) dam olish kunlari
+  const today = todayStr(), from90 = dayShift(today, -90);
+  const R = allEntries().filter(e => e.k === "x" && e.c !== CAT.BIZ && !e.adj && e.d > from90 && e.d <= today);
+  if (R.length >= 20) {
+    let wdN = 0, weN = 0; for (let i = 0; i < 90; i++) { const dw = new Date(Date.now() - i * 864e5).getDay(); dw === 0 || dw === 6 ? weN++ : wdN++; }
+    const agg = {};
+    R.forEach(e => { const g = agg[e.c] = agg[e.c] || { we: 0, wd: 0, n: 0 }; const dw = new Date(e.d + "T12:00:00").getDay(); dw === 0 || dw === 6 ? g.we += uzsOf(e) : g.wd += uzsOf(e); g.n++; });
+    let wk = null;
+    for (const [c, g] of Object.entries(agg)) { if (g.n < 6 || g.wd <= 0 || g.we <= 0) continue; const r = (g.we / weN) / (g.wd / wdN); if (r >= 1.8 && (!wk || r > wk.r)) wk = { c, r }; }
+    if (wk) out.push({ w: 75, ic: "🎉", t: `<b>${esc(catLabel(wk.c))}</b> uchun dam olish kunlari ish kunlariga qaraganda <b>${wk.r.toFixed(1).replace(".", ",")} barobar ko'p</b> sarflaysiz` });
+  }
+  // 4) 3 oylik trend
+  const sumM = (k0, k1) => { const o = {}; for (let k = k0; k <= k1; k++) { const t = ymShift(y, m, -k); expOf(monthE(t.y, t.m)).forEach(e => o[e.c] = (o[e.c] || 0) + uzsOf(e)); } return o; };
+  const L3 = sumM(1, 3), P3 = sumM(4, 6);
+  let tr = null;
+  for (const c of Object.keys(L3)) { const a = L3[c], b = P3[c] || 0; if (b >= 150000 && a >= 300000 && (a - b) / b >= .3 && (!tr || (a - b) / b > tr.p)) tr = { c, p: (a - b) / b }; }
+  if (tr) out.push({ w: 65, ic: "📊", t: `<b>${esc(catLabel(tr.c))}</b> xarajati oxirgi 3 oyda oldingi 3 oyga nisbatan <b>${Math.round(tr.p * 100)}% oshdi</b>` });
+  // 5) eng ko'p takrorlangan joy
+  const cnt = {}; X.forEach(e => { const k = e.s || e.c; const g = cnt[k] = cnt[k] || { n: 0, v: 0 }; g.n++; g.v += uzsOf(e); });
+  const fq = Object.entries(cnt).sort((a, b) => b[1].n - a[1].n)[0];
+  if (fq && fq[1].n >= 5) out.push({ w: 55, ic: "📍", t: `<b>${esc(catLabel(fq[0]))}</b>: ${isCur ? "bu oy" : MONTHS[m - 1] + "da"} ${fq[1].n} marta, jami ${fmt(fq[1].v)} so'm` });
+  // 6) tejash darajasi
+  const pInc = sumU(PI), pExp = sumU(PX);
+  if (inc > 0 && pInc > 0) { const r1 = Math.round((inc - spent) / inc * 100), r0 = Math.round((pInc - pExp) / pInc * 100), d = r1 - r0; if (Math.abs(d) >= 3) out.push({ w: 58, ic: d > 0 ? "💪" : "📉", t: `Tejash darajasi <b>${r1}%</b>: ${cmp} ${d > 0 ? "+" : "−"}${Math.abs(d)} punkt` }); }
+  // 7) doimiy to'lovlar
+  const RL = recList().filter(r => r.kind === "x");
+  if (RL.length) { const tot = RL.reduce((s_, r) => s_ + toUzs(r.a, r.cur), 0); out.push({ w: 50, ic: "🔁", t: `Doimiy to'lovlaringiz oyiga <b>${fmt(tot)} so'm</b> (${RL.length} ta). Yiliga bu ${fmt(tot * 12)} so'm` }); }
+  // 8) eng qimmat kun
+  const dsum = {}; X.forEach(e => dsum[e.d] = (dsum[e.d] || 0) + uzsOf(e));
+  const md = Object.entries(dsum).sort((a, b) => b[1] - a[1])[0];
+  if (md && X.length >= 8) out.push({ w: 40, ic: "📅", t: `Eng qimmat kun: <b>${+md[0].slice(8)}-${mlow(+md[0].slice(5, 7))}</b>, ${fmt(md[1])} so'm` });
+  return out.sort((a, b) => b.w - a.w).slice(0, 5);
+}
+function insightsCard(y, m) {
+  const L = insights(y, m); if (!L.length) return "";
+  const P = isPremium();
+  return `<section class="card ins"><h2>✨ Aqlli xulosalar</h2>${L.map((x, i) => `<div class="insr${!P && i > 0 ? " blur" : ""}" style="animation-delay:${i * 80}ms"><span>${x.ic}</span><p>${x.t}</p></div>`).join("")}
+    ${!P && L.length > 1 ? `<button class="primary" data-act="gopremium" style="margin-top:10px">💎 Yana ${L.length - 1} ta xulosani ochish</button>` : ""}</section>`;
+}
+
+/* ---------- Oy tezligi (yig'ma xarajat chizig'i) ---------- */
+let PACE = null;
+function paceCard(y, m) {
+  const nd = daysIn(y, m), isCur = isCurYM(y, m), day = isCur ? new Date().getDate() : nd;
+  const pm = ymShift(y, m, -1), pnd = daysIn(pm.y, pm.m);
+  const cumOf = (E, n) => { const a = Array(n).fill(0); expOf(E).forEach(e => a[+e.d.slice(8) - 1] += uzsOf(e)); let s_ = 0; return a.map(v => s_ += v); };
+  const cur = cumOf(monthE(y, m), nd).slice(0, day), prevAll = cumOf(monthE(pm.y, pm.m), pnd), prev = prevAll.slice(0, nd);
+  const last = cur[day - 1] || 0;
+  if (!last && !prevAll[pnd - 1]) return "";
+  const lim = limTotalOf(), P = isPremium();
+  const fc = isCur && P && day >= 3 && day < nd ? last + last / day * (nd - day) + recLeftUzs() : null;
+  const top = Math.max(1, ...cur, ...prev, lim || 0, fc || 0), max = top * 1.1;
+  const W = 320, H = 170, L0 = 6, T0 = 12, B0 = 22, iw = W - L0 * 2, ih = H - T0 - B0;
+  const X = d => L0 + (d - 1) / Math.max(1, nd - 1) * iw, Y = v => T0 + ih - v / max * ih;
+  const path = arr => arr.map((v, i) => `${i ? "L" : "M"}${X(i + 1).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  let g = "";
+  for (let k = 1; k <= 3; k++) { const v = top * k / 3; g += `<line x1="${L0}" x2="${W - L0}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="gl"/><text x="${W - L0}" y="${(Y(v) - 3).toFixed(1)}" text-anchor="end" class="gt">${kfmt(v)}</text>`; }
+  if (lim) g += `<line x1="${L0}" x2="${W - L0}" y1="${Y(lim).toFixed(1)}" y2="${Y(lim).toFixed(1)}" class="limline"/><text x="${L0 + 2}" y="${(Y(lim) - 4).toFixed(1)}" class="gt lim">Limit ${kfmt(lim)}</text>`;
+  if (prev.some(Boolean)) g += `<path d="${path(prev)}" class="ln prev anim-line" pathLength="1"/>`;
+  if (cur.length > 1) g += `<path d="${path(cur)}L${X(day).toFixed(1)},${T0 + ih}L${X(1)},${T0 + ih}Z" class="area anim-fade"/><path d="${path(cur)}" class="ln cur anim-line" pathLength="1"/>`;
+  if (fc !== null) g += `<path d="M${X(day).toFixed(1)},${Y(last).toFixed(1)}L${X(nd).toFixed(1)},${Y(fc).toFixed(1)}" class="ln fc anim-fade"/><circle cx="${X(nd).toFixed(1)}" cy="${Y(fc).toFixed(1)}" r="3.5" class="fcdot anim-fade"/>`;
+  g += `<circle cx="${X(day).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="4.5" class="nowdot anim-fade"/>`;
+  [1, 10, 20, nd].forEach(d => g += `<text x="${X(d).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="gt">${d}</text>`);
+  g += `<g class="scrub" visibility="hidden"><line class="sl" y1="${T0}" y2="${T0 + ih}"/><circle class="sd" r="4.5"/></g><rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+  PACE = { nd, day, cur, prev, W, L0, iw, X, Y, m, pm };
+  const pd = prevAll[Math.min(day, pnd) - 1] || 0, diff = pct(last, pd);
+  const st = diff === null ? (isCur ? "Bu oy qancha tez sarflayotganingiz" : "Oy davomida xarajat qanday yig'ilgani")
+    : diff > 3 ? `O'tgan oydan <b class="exp">${diff}% tezroq</b> sarflayapsiz` : diff < -3 ? `O'tgan oydan <b class="inc">${-diff}% sekinroq</b> sarflayapsiz` : "O'tgan oy bilan deyarli bir xil tezlikda";
+  let limTxt = "";
+  if (lim && fc !== null && fc > lim && last > 0) { const hit = last >= lim ? day : Math.min(nd, Math.ceil(lim / (last / day))); limTxt = `<br>⚠️ Shu tezlikda limitga taxminan <b>${hit}-${mlow(m)}</b>da yetasiz`; }
+  return `<section class="card"><h2>Oy tezligi</h2><p class="hint" style="margin:-4px 0 8px">${st}${limTxt}</p>
+    <div class="pacebox"><svg class="chart pace" viewBox="0 0 ${W} ${H}" role="img" aria-label="Oy davomida yig'ilgan xarajat">${g}</svg><div class="ptip" hidden></div></div>
+    <div class="plg"><span><i class="c1"></i>${MONTHS[m - 1]}</span>${prev.some(Boolean) ? `<span><i class="c2"></i>${MONTHS[pm.m - 1]}</span>` : ""}${lim ? `<span><i class="c3"></i>Limit</span>` : ""}${fc !== null ? `<span><i class="c4"></i>Prognoz</span>` : isCur && !P ? `<span>🔒 Prognoz Premium'da</span>` : ""}</div>
+    <p class="hint" style="margin:6px 0 0">Barmog'ingizni chiziq bo'ylab yurgizing: har kungi summa ko'rinadi.</p></section>`;
+}
+function paceScrub(ev) {
+  const svg = ev.target.closest && ev.target.closest("svg.pace"); if (!svg || !PACE) return;
+  const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * PACE.W;
+  const d = Math.max(1, Math.min(PACE.nd, Math.round((x - PACE.L0) / PACE.iw * (PACE.nd - 1)) + 1));
+  const v = d <= PACE.day ? PACE.cur[d - 1] : null, pv = PACE.prev[d - 1];
+  const g = svg.querySelector(".scrub"); g.setAttribute("visibility", "visible");
+  const sx = PACE.X(d), ln = g.querySelector(".sl"), sd = g.querySelector(".sd");
+  ln.setAttribute("x1", sx); ln.setAttribute("x2", sx);
+  if (v !== null) { sd.setAttribute("cx", sx); sd.setAttribute("cy", PACE.Y(v)); sd.style.display = ""; } else sd.style.display = "none";
+  const tip = svg.parentNode.querySelector(".ptip"); tip.hidden = false;
+  tip.innerHTML = `<b>${d}-${mlow(PACE.m)}</b>${v !== null ? `<span>${fmt(v)} so'm</span>` : "<span>—</span>"}${pv !== undefined && PACE.prev.some(Boolean) ? `<small>${MONTHS[PACE.pm.m - 1]}: ${fmt(pv)}</small>` : ""}`;
+  tip.style.left = Math.max(0, Math.min(r.width - 140, sx / PACE.W * r.width - 70)) + "px";
+  if (PACE.lastD !== d) { PACE.lastD = d; haptic("select"); }
+  clearTimeout(PACE.hide); PACE.hide = setTimeout(() => { tip.hidden = true; g.setAttribute("visibility", "hidden"); }, 2500);
+}
+
+/* ---------- Xarajatlar kalendari ---------- */
+let CALD = "";
+function calCard(y, m) {
+  const nd = daysIn(y, m), X = expOf(monthE(y, m)), ds = Array(nd).fill(0);
+  X.forEach(e => ds[+e.d.slice(8) - 1] += uzsOf(e));
+  if (!ds.some(Boolean)) return "";
+  const sorted = ds.filter(Boolean).sort((a, b) => a - b), q = p => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
+  const t = [q(.2), q(.45), q(.7), q(.9)], lvl = v => !v ? 0 : v <= t[0] ? 1 : v <= t[1] ? 2 : v <= t[2] ? 3 : v <= t[3] ? 4 : 5;
+  const first = (new Date(y, m - 1, 1).getDay() + 6) % 7, isCur = isCurYM(y, m), td = isCur ? new Date().getDate() : 0;
+  let cells = ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"].map(w => `<i class="wd">${w}</i>`).join("") + "<i></i>".repeat(first);
+  for (let d = 1; d <= nd; d++) { const k = `${y}-${pad(m)}-${pad(d)}`; cells += `<button class="cd l${lvl(ds[d - 1])}${d === td ? " td" : ""}${CALD === k ? " on" : ""}${isCur && d > td ? " fut" : ""}" data-act="calday" data-v="${k}" style="animation-delay:${d * 14}ms" aria-label="${d}-${mlow(m)}: ${fmt(ds[d - 1])} so'm">${d}</button>`; }
+  const avg = sumU(X) / Math.max(1, isCur ? td : nd);
+  const sel = CALD && CALD.startsWith(`${y}-${pad(m)}`) ? X.filter(e => e.d === CALD).sort((a, b) => uzsOf(b) - uzsOf(a)) : null;
+  return `<section class="card" id="calCard"><h2>Xarajatlar kalendari</h2><div class="cal">${cells}</div>
+    <div class="calleg"><span>Kam</span>${[1, 2, 3, 4, 5].map(l => `<i class="cd l${l}"></i>`).join("")}<span>Ko'p</span></div>
+    ${sel ? `<div class="calsel"><div class="kv"><span>${+CALD.slice(8)}-${mlow(m)}</span><b>${fmt(sumU(sel))} so'm</b></div>${sel.length ? `<div class="list">${sel.slice(0, 6).map(e => rowHtml(e, "data-sedit")).join("")}</div>` : `<p class="hint" style="margin:0">Bu kunda xarajat yo'q</p>`}</div>` : `<p class="hint" style="margin:8px 0 0">Kunni bossangiz, o'sha kungi xarajatlar chiqadi.</p>`}
+    <div class="kv"><span>O'rtacha kuniga</span><b>${fmt(avg)}</b></div></section>`;
+}
+
+/* ---------- Pul qayerga ketdi (ichkariga ochiladigan doira) ---------- */
+let DD = "";
+function donutSvg(parts, total, label) {
+  const r = 52, C = 2 * Math.PI * r, tot = parts.reduce((s_, p) => s_ + p.v, 0) || 1;
+  let acc = 0, g = "";
+  parts.forEach((p, i) => { const full = C * p.v / tot, len = Math.max(.5, full - (parts.length > 1 ? 2.5 : 0)); g += `<circle r="${r}" cx="70" cy="70" fill="none" stroke="${PALETTE[i % PALETTE.length]}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 70 70)"${p.k ? ` data-act="ddcat" data-v="${esc(p.k)}" style="cursor:pointer"` : ""}/>`; acc += full; });
+  return `<svg class="donut anim-spin" width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Xarajatlar tarkibi">${g}<text x="70" y="65" text-anchor="middle" class="dc1">${esc(label)}</text><text x="70" y="86" text-anchor="middle" class="dc2">${kfmt(total)}</text></svg>`;
+}
+function donutCard(y, m) {
+  const X = expOf(monthE(y, m)); if (!X.length) return "";
+  const inCat = DD && X.some(e => e.c === DD);
+  const arr = inCat ? byCatU(X.filter(e => e.c === DD), e => e.s || "Boshqa") : byCatU(X);
+  const top = arr.slice(0, 6).map(([k, v]) => ({ k: inCat ? "" : k, n: k, v }));
+  const rest = arr.slice(6).reduce((s_, [, v]) => s_ + v, 0); if (rest) top.push({ k: "", n: "Boshqalar", v: rest });
+  const tot = top.reduce((s_, p) => s_ + p.v, 0);
+  return `<section class="card" id="ddCard"><h2>${inCat ? `<button class="ddback" data-act="ddcat" data-v="" aria-label="Orqaga">${ic("back", 16)}</button>${esc(catLabel(DD))}` : "Pul qayerga ketdi"}</h2>
+    <div class="donutwrap">${donutSvg(top, tot, inCat ? "Jami" : "Xarajat")}<div class="legend">${top.map((p, i) => { const inner = `<i style="background:${PALETTE[i % PALETTE.length]}"></i><span>${esc(catLabel(p.n))}</span><b>${Math.round(p.v / tot * 100)}%</b>`; return p.k ? `<button class="tap" data-act="ddcat" data-v="${esc(p.k)}">${inner}${ic("chev", 14)}</button>` : `<div>${inner}</div>`; }).join("")}</div></div>
+    ${inCat ? `<div class="ddlist">${arr.map(([k, v]) => `<div class="kv"><span>${esc(catLabel(k))}</span><b>${fmt(v)}</b></div>`).join("")}</div>` : `<p class="hint" style="margin:8px 0 0">Kategoriyani bossangiz, ichidagi bo'limlar ochiladi.</p>`}</section>`;
+}
+
+/* ---------- Pul oqimi (Sankey) ---------- */
+function flowCard(y, m) {
+  const E = monthE(y, m), I = incOf(E), X = expOf(E), inc = sumU(I), exp = sumU(X);
+  if (!inc || !exp) return "";
+  if (!isPremium()) return lockCard("Pul oqimi", "Tushumlaringiz qaysi xarajatlarga oqib ketganini bitta diagrammada ko'ring.");
+  const grp = (L, n) => { const a = byCatU(L), top = a.slice(0, n), rest = a.slice(n).reduce((s_, [, v]) => s_ + v, 0); if (rest) top.push(["Boshqalar", rest]); return top; };
+  const left = grp(I, 3).map(([k, v]) => ({ n: catLabel(k), v, col: "#16A34A" }));
+  const right = grp(X, 5).map(([k, v], i) => ({ n: catLabel(k), v, col: PALETTE[i % PALETTE.length] }));
+  if (inc > exp) right.push({ n: "Tejaldi", v: inc - exp, col: "#0EA5E9" }); else if (exp > inc) left.push({ n: "Yetishmadi", v: exp - inc, col: "#E5484D" });
+  const total = Math.max(inc, exp), gap = 6, SLOT = 26, sc = 150 / total;
+  const x1 = 88, x2 = 154, x3 = 220, nw = 10;
+  const slots = arr => arr.map(p => { const h = Math.max(3, p.v * sc); return { h, s: Math.max(h, SLOT) }; });
+  const tall = arr => slots(arr).reduce((a, b) => a + b.s, 0) + gap * (arr.length - 1);
+  const W = 320, H = Math.max(tall(left), tall(right)) + 16;
+  const place = arr => { const S = slots(arr); let yy = (H - tall(arr)) / 2; return arr.map((p, i) => { const o = { ...p, y: yy + (S[i].s - S[i].h) / 2, h: S[i].h }; yy += S[i].s + gap; return o; }); };
+  const Lp = place(left), Rp = place(right);
+  const midH = Math.max(Lp.reduce((s_, p) => s_ + p.h, 0), Rp.reduce((s_, p) => s_ + p.h, 0)), midY = (H - midH) / 2;
+  const rib = (xa, ya, ha, xb, yb, hb, col, i) => { const xm = (xa + xb) / 2; return `<path d="M${xa},${ya.toFixed(1)}C${xm},${ya.toFixed(1)} ${xm},${yb.toFixed(1)} ${xb},${yb.toFixed(1)}L${xb},${(yb + hb).toFixed(1)}C${xm},${(yb + hb).toFixed(1)} ${xm},${(ya + ha).toFixed(1)} ${xa},${(ya + ha).toFixed(1)}Z" fill="${col}" opacity=".28" class="anim-fade" style="animation-delay:${200 + i * 70}ms"/>`; };
+  let g = "", my = midY;
+  Lp.forEach((p, i) => { g += rib(x1 + nw, p.y, p.h, x2, my, p.h, p.col, i); my += p.h; });
+  my = midY; Rp.forEach((p, i) => { g += rib(x2 + nw, my, p.h, x3, p.y, p.h, p.col, i + 3); my += p.h; });
+  const short = s => s.length > 13 ? s.slice(0, 12) + "…" : s;
+  Lp.forEach(p => g += `<rect x="${x1}" y="${p.y.toFixed(1)}" width="${nw}" height="${p.h.toFixed(1)}" rx="3" fill="${p.col}"/><text x="${x1 - 6}" y="${(p.y + p.h / 2).toFixed(1)}" text-anchor="end">${esc(short(p.n))}</text><text x="${x1 - 6}" y="${(p.y + p.h / 2 + 11).toFixed(1)}" text-anchor="end" class="v">${kfmt(p.v)}</text>`);
+  g += `<rect x="${x2}" y="${midY.toFixed(1)}" width="${nw}" height="${midH.toFixed(1)}" rx="3" fill="var(--text)" opacity=".8"/>`;
+  Rp.forEach(p => g += `<rect x="${x3}" y="${p.y.toFixed(1)}" width="${nw}" height="${p.h.toFixed(1)}" rx="3" fill="${p.col}"/><text x="${x3 + nw + 6}" y="${(p.y + p.h / 2).toFixed(1)}">${esc(short(p.n))}</text><text x="${x3 + nw + 6}" y="${(p.y + p.h / 2 + 11).toFixed(1)}" class="v">${kfmt(p.v)}</text>`);
+  return `<section class="card"><h2>Pul oqimi</h2><p class="hint" style="margin:-4px 0 8px">Chapda tushumlar, o'ngda ular qayerga ketgani</p><svg class="chart flowsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tushumdan xarajatlarga pul oqimi">${g}</svg></section>`;
+}
+
+/* ---------- Kategoriya trendlari ---------- */
+function trendsCard(y, m) {
+  if (!isPremium()) return "";
+  const months = [5, 4, 3, 2, 1, 0].map(k => ymShift(y, m, -k)), isCur = isCurYM(y, m), fr = isCur ? new Date().getDate() / daysIn(y, m) : 1;
+  const per = {}; months.forEach((t, i) => expOf(monthE(t.y, t.m)).forEach(e => { (per[e.c] = per[e.c] || Array(6).fill(0))[i] += uzsOf(e); }));
+  const rows = Object.entries(per).filter(([, a]) => a.filter(Boolean).length >= 3).sort((a, b) => b[1].reduce((s_, v) => s_ + v, 0) - a[1].reduce((s_, v) => s_ + v, 0)).slice(0, 6);
+  if (rows.length < 2) return "";
+  const spark = arr => { const mx = Math.max(1, ...arr), W = 84, H = 28, yy = v => (H - 4 - v / mx * (H - 8)).toFixed(1); return `<svg width="${W}" height="${H}" viewBox="0 0 ${W + 4} ${H}" class="spark" aria-hidden="true"><polyline points="${arr.map((v, i) => `${(i * W / 5).toFixed(1)},${yy(v)}`).join(" ")}" pathLength="1" class="anim-line"/><circle cx="${W}" cy="${yy(arr[5])}" r="2.8"/></svg>`; };
+  return `<section class="card"><h2>Kategoriya trendlari</h2><p class="hint" style="margin:-4px 0 6px">Oxirgi 6 oy. Foiz: shu oy oldingi 3 oy o'rtachasiga nisbatan${isCur ? " (joriy oy kunlariga moslab)" : ""}.</p>${rows.map(([c, a]) => { const av = (a[2] + a[3] + a[4]) / 3, p = av ? pct(a[5], av * fr) : null; return `<div class="trow">${icBox({ k: "x", c }, "s")}<span class="tn">${esc(catLabel(c))}<small>${fmt(a[5])}</small></span>${spark(a)}<em class="${p === null ? "" : p > 0 ? "bad" : "good"}">${p === null ? "" : (p > 0 ? "▲" : "▼") + Math.abs(p) + "%"}</em></div>`; }).join("")}</section>`;
+}
+
+/* ---------- Sof boylik ---------- */
+function worthCard(y, m) {
+  if (!isPremium()) return "";
+  const rate = +cfg.rate || 0, usd = new Set(cfg.accounts.filter(a => a.cur === "USD").map(a => a.id));
+  const months = []; for (let k = 11; k >= 0; k--) months.push(ymShift(y, m, -k));
+  const L = allEntries().slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); if (!L.length) return "";
+  const first = L[0].d, b = {}; cfg.accounts.forEach(a => b[a.id] = +a.open || 0);
+  let i = 0; const vals = [];
+  for (const t of months) {
+    const end = `${t.y}-${pad(t.m)}-${pad(daysIn(t.y, t.m))}`;
+    while (i < L.length && L[i].d <= end) { const e = L[i++]; if (e.k === "x" && e.acc in b) b[e.acc] -= e.a; else if (e.k === "t" && e.acc in b) b[e.acc] += e.a; else if (e.k === "o") { if (e.acc in b) b[e.acc] -= e.a; if (e.to in b) b[e.to] += (e.a2 ?? e.a); } }
+    vals.push(end.slice(0, 7) >= first.slice(0, 7) ? Object.entries(b).reduce((s_, [id, v]) => s_ + (usd.has(id) ? v * rate : v), 0) : null);
+  }
+  const pts = vals.map((v, k) => [k, v]).filter(([, v]) => v !== null);
+  if (pts.length < 2) return "";
+  const W = 320, H = 150, T0 = 26, B0 = 20, ih = H - T0 - B0, mn = Math.min(...pts.map(p => p[1])), mx = Math.max(...pts.map(p => p[1])), span = Math.max(1, mx - mn);
+  const X = k => 8 + k / 11 * (W - 16), Y = v => T0 + ih - (v - mn) / span * ih;
+  const d = pts.map(([k, v], j) => `${j ? "L" : "M"}${X(k).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const lastV = pts[pts.length - 1][1], firstV = pts[0][1], ch = lastV - firstV;
+  let g = `<defs><linearGradient id="wgr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`;
+  g += `<path d="${d}L${X(pts[pts.length - 1][0]).toFixed(1)},${T0 + ih}L${X(pts[0][0]).toFixed(1)},${T0 + ih}Z" fill="url(#wgr)" class="anim-fade"/><path d="${d}" class="ln cur anim-line" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g += `<circle cx="${X(pts[pts.length - 1][0]).toFixed(1)}" cy="${Y(lastV).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2.5" class="anim-fade"/>`;
+  months.forEach((t, k) => { if (k % 2 === 1 || k === 11) g += `<text x="${X(k).toFixed(1)}" y="${H - 5}" text-anchor="middle" class="gt">${MON3[t.m - 1]}</text>`; });
+  return `<section class="card"><h2>Sof boylik</h2><div class="wtop"><b data-count="${Math.round(lastV)}">${fmt(lastV)}</b><span>so'm</span><em class="${ch >= 0 ? "good" : "bad"}">${ch >= 0 ? "▲" : "▼"} ${fmt(Math.abs(ch))} · ${pts.length} oyda</em></div>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Oylar bo'yicha sof boylik">${g}</svg><p class="hint" style="margin:4px 0 0">Hisoblar va qarzlar bo'yicha (ilova hisobi), dollar bugungi kurs bilan.</p></section>`;
+}
+
+/* ---------- Oy yakuni banneri ---------- */
+function wrapBanner(y, m) {
+  const isCur = isCurYM(y, m);
+  if (isCur && new Date().getDate() > 10) return "";
+  const t = isCur ? ymShift(y, m, -1) : { y, m };
+  if (isCurYM(t.y, t.m) || !wrapData(t.y, t.m)) return "";
+  let seen = null; try { seen = localStorage.getItem(`sf_wr_${t.y}_${t.m}`); } catch (e) {}
+  return `<button class="wrapban${seen ? " seen" : ""}" data-act="stopen" data-v="${t.y}-${t.m}"><span>🎬</span><span><b>${MONTHS[t.m - 1]} yakuni${seen ? "" : " tayyor"}</b><small>${seen ? "Qayta ko'rish va Story'ga ulashish" : "Oyingiz qanday o'tganini ko'ring"}</small></span>${ic("chev", 18)}</button>`;
+}
+
 function renderDash() {
   const { y, m } = view, cur = monthStats(y, m);
-  const pm = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 };
-  const now0 = new Date(), isCurM = now0.getFullYear() === y && now0.getMonth() + 1 === m;
-  // Joriy oy hali tugamagan: uni o'tgan oyning xuddi shu kunlari bilan solishtiramiz (2 kunni 30 kun bilan emas)
+  const pm = ymShift(y, m, -1), isCurM = isCurYM(y, m), now0 = new Date();
   const prevAll = monthStats(pm.y, pm.m);
   const prev = isCurM ? totals(prevAll.E.filter(e => +e.d.slice(8) <= now0.getDate())) : prevAll;
   const cmpTxt = isCurM ? "o'tgan oyning shu kunlariga nisbatan" : "o'tgan oyga nisbatan";
   const saved = cur.inc - cur.exp, rate = cur.inc ? Math.round(saved / cur.inc * 100) : null;
-  const kpi = (lbl, val, p, good) => `<div class="kpi"><small>${lbl}</small><b>${val}</b>${p === null ? "<em>&nbsp;</em>" : `<em class="${(p >= 0) === good ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p)}% ${cmpTxt}</em>`}</div>`;
-  let h = `<div class="kpis">
-    ${kpi("Tushum", fmt(cur.inc), pct(cur.inc, prev.inc), true)}
-    ${kpi("Xarajat", fmt(cur.exp), pct(cur.exp, prev.exp), false)}
-    ${kpi("Tejaldi", sfmt(saved), null, true)}
-    <div class="kpi"><small>Tejash darajasi</small><b class="${rate !== null && rate < 0 ? "down" : ""}">${rate === null ? "—" : rate + "%"}</b><em style="color:var(--hint);font-weight:400">tushumdan qancha qoldi</em></div></div>`;
-  // xarajatlar tarkibi
-  const cats = {};
-  cur.E.forEach(e => { if (e.k === "x" && e.c !== CAT.BIZ) cats[e.c] = (cats[e.c] || 0) + uzsOf(e); });
-  const arr = Object.entries(cats).sort((a, b) => b[1] - a[1]);
-  if (arr.length) {
-    const top = arr.slice(0, 5).map(([k, v]) => ({ k, v }));
-    const rest = arr.slice(5).reduce((s, [, v]) => s + v, 0); if (rest) top.push({ k: "Boshqalar", v: rest });
-    const tot = top.reduce((s, p) => s + p.v, 0);
-    h += `<section class="card"><h2>Pul qayerga ketdi</h2><div class="donutwrap">${donutSvg(top)}<div class="legend">${top.map((p, i) => `<div><i style="background:${PALETTE[i % PALETTE.length]}"></i><span>${esc(catLabel(p.k))}</span><b>${Math.round(p.v / tot * 100)}%</b></div>`).join("")}</div></div></section>`;
-  }
-  // kunlik xarajat va prognoz
-  const nd = daysIn(y, m), now = new Date(), isCur = now.getFullYear() === y && now.getMonth() + 1 === m, today = isCur ? now.getDate() : nd;
-  const daily = Array(nd).fill(0);
-  cur.E.forEach(e => { if (e.k === "x" && e.c !== CAT.BIZ) daily[+e.d.slice(8) - 1] += uzsOf(e); });
-  const spent = daily.slice(0, today).reduce((a, b) => a + b, 0), avg = spent / Math.max(1, today);
-  h += `<section class="card"><h2>Kunlik xarajat</h2>${dailySvg(daily, today)}
-    <div class="kv"><span>O'rtacha kuniga</span><b>${fmt(avg)}</b></div>
-    ${isCur ? (isPremium() ? `<div class="kv"><span>Oy oxirigacha prognoz</span><b class="exp">≈ ${fmt(avg * nd + recLeftUzs())}</b></div>${recLeftUzs() ? `<p class="hint" style="margin:-2px 0 4px">Hali to'lanmagan doimiy to'lovlar ham qo'shilgan: ${fmt(recLeftUzs())}</p>` : ""}` : `<div class="kv"><span>Oy oxirigacha prognoz</span><b>🔒 Premium</b></div>`) : ""}</section>`;
-  // 6 oylik dinamika
+  const kpi = (lbl, v, f, p, good) => `<div class="kpi"><small>${lbl}</small><b data-count="${Math.round(v)}" data-f="${f}">${f === "sfmt" ? sfmt(v) : fmt(v)}</b>${p === null ? "<em>&nbsp;</em>" : `<em class="${(p >= 0) === good ? "up" : "down"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p)}% ${cmpTxt}</em>`}</div>`;
+  let h = wrapBanner(y, m) + `<div class="kpis">
+    ${kpi("Tushum", cur.inc, "fmt", pct(cur.inc, prev.inc), true)}
+    ${kpi("Xarajat", cur.exp, "fmt", pct(cur.exp, prev.exp), false)}
+    ${kpi("Tejaldi", saved, "sfmt", null, true)}
+    <div class="kpi"><small>Tejash darajasi</small><b class="${rate !== null && rate < 0 ? "down" : ""}"${rate === null ? "" : ` data-count="${rate}" data-f="pct"`}>${rate === null ? "—" : rate + "%"}</b><em style="color:var(--hint);font-weight:400">tushumdan qancha qoldi</em></div></div>`;
+  h += insightsCard(y, m) + paceCard(y, m) + donutCard(y, m) + calCard(y, m) + flowCard(y, m);
   if (isPremium()) {
     const rows = [];
-    for (let i = 5; i >= 0; i--) { let yy = y, mm = m - i; while (mm < 1) { mm += 12; yy--; } const st = monthStats(yy, mm); rows.push({ lbl: ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"][mm - 1], inc: st.inc, exp: st.exp }); }
+    for (let i = 5; i >= 0; i--) { const t = ymShift(y, m, -i), st = monthStats(t.y, t.m); rows.push({ lbl: MON3[t.m - 1], inc: st.inc, exp: st.exp }); }
     const full = rows.filter((r, i) => r.exp && !(isCurM && i === rows.length - 1));
-    const avgExp = full.length ? full.reduce((s, r) => s + r.exp, 0) / full.length : 0;
+    const avgExp = full.length ? full.reduce((s_, r) => s_ + r.exp, 0) / full.length : 0;
     h += `<section class="card"><h2>6 oylik dinamika</h2>${trendSvg(rows)}
       <p class="hint" style="margin:6px 0 0"><span style="color:var(--inc)">■</span> tushum &nbsp; <span style="color:var(--exp)">■</span> xarajat${avgExp ? `<br>O'rtacha oylik xarajat${isCurM ? " (tugagan oylar)" : ""}: <b>${fmt(avgExp)}</b>` : ""}</p></section>`;
-  } else h += lockCard("6 oylik dinamika", "Oylar bo'yicha tushum va xarajat grafigi hamda oy oxirigacha prognoz Premium'da.");
-  // eng katta xarajatlar
-  const big = cur.E.filter(e => e.k === "x" && e.c !== CAT.BIZ).sort((a, b) => uzsOf(b) - uzsOf(a)).slice(0, 5);
-  if (big.length) h += `<section class="card"><h2>Eng katta xarajatlar</h2>${big.map(e => `<div class="topx"><span>${esc(entryTitle(e))}<br><small>${+e.d.slice(8)}-${MONTHS[+e.d.slice(5, 7) - 1].toLowerCase()} · ${esc(e.c)}</small></span><b>${money(e.a, e.cur)}</b></div>`).join("")}</section>`;
+  } else h += lockCard("6 oylik dinamika va trendlar", "Oylar bo'yicha tushum va xarajat, kategoriya trendlari, sof boylik grafigi va oy oxirigacha prognoz Premium'da.");
+  h += trendsCard(y, m) + worthCard(y, m);
+  const big = expOf(cur.E).sort((a, b) => uzsOf(b) - uzsOf(a)).slice(0, 5);
+  if (big.length) h += `<section class="card"><h2>Eng katta xarajatlar</h2>${big.map(e => `<div class="topx"><span>${esc(entryTitle(e))}<br><small>${+e.d.slice(8)}-${mlow(+e.d.slice(5, 7))} · ${esc(catLabel(e.c))}</small></span><b>${money(e.a, e.cur)}</b></div>`).join("")}</section>`;
   if (!cur.E.length) h += `<section class="card"><p class="empty">Bu oyda hali yozuv yo'q. Xarajat va tushumlarni kiritganingizda bu yerda grafiklar paydo bo'ladi.</p></section>`;
   $("#dash").innerHTML = h;
+  countUp($("#dash"));
+}
+// Doira bo'laklari (SVG) ham bosiladi: asosiy ishlovchi faqat tugmalarni ko'radi
+document.addEventListener("click", ev => { const c = ev.target.closest && ev.target.closest("circle[data-act=ddcat]"); if (!c) return; DD = c.dataset.v || ""; haptic("select"); redrawCard("ddCard", donutCard(view.y, view.m)); });
+["pointerdown", "pointermove"].forEach(t => document.addEventListener(t, ev => { if (screen === "dash" && ev.target.closest && ev.target.closest("svg.pace")) paceScrub(ev); }, { passive: true }));
+function redrawCard(id, html) { const el = document.getElementById(id); if (el && html) { el.outerHTML = html; countUp(document.getElementById(id) || document.body); } else renderDash(); }
+
+/* ---------- Oy yakuni: hikoyalar va Story'ga ulashish ---------- */
+let ST = null;
+function wrapData(y, m) {
+  const E = monthE(y, m), X = expOf(E), I = incOf(E); if (X.length < 5) return null;
+  const nd = daysIn(y, m), spent = sumU(X), inc = sumU(I), pm = ymShift(y, m, -1), pSpent = sumU(expOf(monthE(pm.y, pm.m)));
+  const byC = byCatU(X);
+  const cnt = {}; X.forEach(e => { const k = e.s || e.c; const g = cnt[k] = cnt[k] || { n: 0, v: 0 }; g.n++; g.v += uzsOf(e); });
+  const fq = Object.entries(cnt).sort((a, b) => b[1].n - a[1].n)[0];
+  const dsum = {}; X.forEach(e => dsum[e.d] = (dsum[e.d] || 0) + uzsOf(e));
+  const big = Object.entries(dsum).sort((a, b) => b[1] - a[1])[0];
+  const bigE = X.filter(e => e.d === big[0]).sort((a, b) => uzsOf(b) - uzsOf(a))[0];
+  return { y, m, nd, spent, inc, d: pct(spent, pSpent), byC, fq, big, bigE, days: new Set(E.map(e => e.d)).size, rate: inc > 0 ? Math.round((inc - spent) / inc * 100) : null };
+}
+function storySlides(w) {
+  const M = MONTHS[w.m - 1], S = [], c0 = w.byC[0], share = v => Math.round(v / w.spent * 100);
+  S.push(`<div class="sv"><img src="${LOGO}" class="slogo" alt=""><small>${M} ${w.y}</small><h1>Sizning oyingiz</h1><p>${M} qanday o'tganini birga ko'ramiz</p><em class="shint">Davom etish uchun ekranni bosing →</em></div>`);
+  S.push(`<div class="sv"><small>${M}da sarfladingiz</small><h1 class="sbig"><span data-count="${Math.round(w.spent)}">${fmt(w.spent)}</span><i>so'm</i></h1><p>Kuniga o'rtacha <b>${fmt(w.spent / w.nd)} so'm</b></p>${w.d !== null ? `<p><span class="chip2 ${w.d > 0 ? "bad" : "good"}">${w.d > 0 ? "▲" : "▼"} ${Math.abs(w.d)}% o'tgan oyga nisbatan</span></p>` : ""}</div>`);
+  const t3 = w.byC.slice(0, 3), mx = t3[0][1];
+  S.push(`<div class="sv"><small>Eng ko'p ketgani</small><div class="sicon">${icBox({ k: "x", c: c0[0] })}</div><h1>${esc(catLabel(c0[0]))}</h1><p><b>${share(c0[1])}%</b> · ${fmt(c0[1])} so'm</p><div class="sbars">${t3.map(([c, v], i) => `<div><span>${esc(catLabel(c))}</span><i style="--w:${Math.max(4, v / mx * 100).toFixed(0)}%;animation-delay:${350 + i * 160}ms"></i><b>${share(v)}%</b></div>`).join("")}</div></div>`);
+  if (w.fq && w.fq[1].n >= 3) S.push(`<div class="sv"><small>Eng ko'p takrorlangani</small><h1 class="sbig"><span data-count="${w.fq[1].n}">${w.fq[1].n}</span><i>marta</i></h1><p><b>${esc(catLabel(w.fq[0]))}</b>, jami ${fmt(w.fq[1].v)} so'm</p></div>`);
+  S.push(`<div class="sv"><small>Eng qimmat kun</small><h1 class="sbig">${+w.big[0].slice(8)}<i>${mlow(w.m)}</i></h1><p><b>${fmt(w.big[1])} so'm</b>${w.bigE ? `<br>Eng kattasi: ${esc(entryTitle(w.bigE))}` : ""}</p></div>`);
+  if (w.rate !== null) S.push(w.rate >= 0
+    ? `<div class="sv"><small>Tejash darajasi</small><div class="sring">${ringSvg(Math.min(100, w.rate), "inc")}<b data-count="${w.rate}" data-f="pct">${w.rate}%</b></div><p>Tushumning <b>${w.rate}%</b> qismi qoldi${w.rate >= 20 ? ". Zo'r natija 💪" : ""}</p></div>`
+    : `<div class="sv"><small>Tejash darajasi</small><h1 class="sbig">${w.rate}%</h1><p>Xarajat tushumdan ${-w.rate}% ko'p bo'ldi. Keyingi oy Byudjet bo'limida limit qo'yib ko'ring.</p></div>`);
+  S.push(`<div class="sv"><small>Intizom</small><h1 class="sbig"><span data-count="${w.days}">${w.days}</span><i>kun</i></h1><p>${w.nd} kundan ${w.days} kunida hisob yuritdingiz${w.days >= w.nd * .8 ? " 🔥" : ""}</p></div>`);
+  S.push(`<div class="sv last"><small>${M} ${w.y}</small><h1>Oy yakunlandi</h1><div class="sbadges">${w.rate !== null && w.rate >= 0 ? `<span>💰 ${w.rate}% tejaldi</span>` : ""}<span>📅 ${w.days} kun hisob yuritildi</span><span>🏆 ${esc(catLabel(c0[0]))}: ${share(c0[1])}%</span></div><p class="shint2">Ulashiladigan rasmda summalar ko'rinmaydi, faqat foizlar.</p><button class="primary" data-act="stshare">📤 Story'ga ulashish</button><button class="secondary" data-act="stclose" style="margin-top:8px">Yopish</button></div>`);
+  return S;
+}
+function openStory(y, m) {
+  const w = wrapData(y, m); if (!w) { toast("Bu oyda yetarli yozuv yo'q"); return false; }
+  ST = { w, S: storySlides(w), i: 0, t: null };
+  const el = $("#story"); el.hidden = false; document.body.classList.add("noscroll");
+  try { localStorage.setItem(`sf_wr_${y}_${m}`, "1"); } catch (e) {}
+  el.onclick = ev => { if (!ST || ev.target.closest("button")) return; storyGo(ST.i + (ev.clientX / innerWidth < .3 ? -1 : 1)); };
+  storyGo(0); return true;
+}
+function storyGo(i) {
+  if (!ST) return;
+  if (i >= ST.S.length) return;
+  ST.i = Math.max(0, i);
+  const el = $("#story");
+  el.innerHTML = `<div class="sbar">${ST.S.map((_, k) => `<i class="${k < ST.i ? "done" : k === ST.i ? "cur" : ""}"><b></b></i>`).join("")}</div><button class="sx" data-act="stclose" aria-label="Yopish">✕</button><div class="sslide">${ST.S[ST.i]}</div>`;
+  countUp(el); haptic("select");
+  clearTimeout(ST.t); if (ST.i < ST.S.length - 1) ST.t = setTimeout(() => storyGo(ST.i + 1), 6500);
+}
+function closeStory() { if (ST) clearTimeout(ST.t); ST = null; const el = $("#story"); el.hidden = true; el.innerHTML = ""; document.body.classList.remove("noscroll"); if (screen === "dash") renderDash(); }
+const rrect = (x, a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+async function storyImage(w) {
+  try { await document.fonts.ready; } catch (e) {}
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, "#2563EB"); g.addColorStop(1, "#0B1A4A"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = "rgba(255,255,255,.06)"; x.beginPath(); x.arc(940, 240, 330, 0, 7); x.fill(); x.beginPath(); x.arc(100, 1720, 400, 0, 7); x.fill();
+  const logo = await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = LOGO; });
+  if (logo) { x.save(); x.beginPath(); x.arc(540, 330, 95, 0, 7); x.clip(); x.drawImage(logo, 445, 235, 190, 190); x.restore(); }
+  const F = (wt, sz) => `${wt} ${sz}px Inter, system-ui, -apple-system, sans-serif`;
+  x.textAlign = "center"; x.fillStyle = "#fff";
+  x.font = F(600, 46); x.globalAlpha = .8; x.fillText(`${MONTHS[w.m - 1]} ${w.y}`, 540, 530); x.globalAlpha = 1;
+  x.font = F(700, 100); x.fillText("Oy yakuni", 540, 645);
+  const items = [];
+  if (w.rate !== null && w.rate >= 0) items.push([`${w.rate}%`, "tushumdan tejaldi"]);
+  items.push([`${w.days} kun`, `${w.nd} kundan hisob yuritildi`]);
+  items.push([`${Math.round(w.byC[0][1] / w.spent * 100)}%`, `eng ko'pi: ${catLabel(w.byC[0][0])}`]);
+  if (w.d !== null) items.push([`${w.d > 0 ? "+" : "−"}${Math.abs(w.d)}%`, "xarajat o'tgan oyga nisbatan"]);
+  let yy = 770;
+  items.slice(0, 4).forEach(([a, b]) => { x.fillStyle = "rgba(255,255,255,.11)"; rrect(x, 120, yy, 840, 190, 44); x.fill(); x.fillStyle = "#fff"; x.font = F(700, 86); x.fillText(a, 540, yy + 100); x.font = F(500, 38); x.globalAlpha = .82; x.fillText(b.length > 34 ? b.slice(0, 33) + "…" : b, 540, yy + 155); x.globalAlpha = 1; yy += 215; });
+  x.font = F(700, 54); x.fillText("Sub Finance", 540, 1790); x.font = F(500, 34); x.globalAlpha = .75; x.fillText("@subfinancebot · shaxsiy moliya Telegram'da", 540, 1846); x.globalAlpha = 1;
+  const data = c.toDataURL("image/jpeg", .88).split(",")[1];
+  const r = await api("/api/story", { img: data });
+  if (!r || !r.url) throw new Error("upload");
+  return r.url;
+}
+async function storyShare() {
+  if (!ST) return; const w = ST.w; clearTimeout(ST.t);
+  toast("Rasm tayyorlanmoqda…");
+  try {
+    const url = await storyImage(w), ref = PLAN.ref && PLAN.ref.link;
+    const text = `${MONTHS[w.m - 1]} yakuni${w.rate !== null && w.rate >= 0 ? `: ${w.rate}% tejadim 💪` : ""}. Hisobimni Sub Finance'da yurityapman${ref ? "\n" + ref : ""}`.slice(0, 200);
+    if (tg.shareToStory && ver("7.8")) tg.shareToStory(url, { text, ...(tg.initDataUnsafe?.user?.is_premium && ref ? { widget_link: { url: ref, name: "Sub Finance" } } : {}) });
+    else if (tg.downloadFile && ver("8.0")) tg.downloadFile({ url, file_name: `subfinance-${w.y}-${pad(w.m)}.jpg` });
+    else if (tg.openLink) tg.openLink(url); else window.open(url, "_blank");
+  } catch (e) { toast("Rasmni tayyorlab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."); }
 }
 
 /* ================= BOSHQA AKKAUNTGA KO'CHIRISH ================= */
@@ -4238,6 +4673,11 @@ document.addEventListener("click", ev => {
   if (t.dataset.scat) { Object.assign(SQ, { q: "", k: "", per: "all", acc: "", cat: t.dataset.scat, min: "", max: "", page: 1 }); if ($("#sq")) $("#sq").value = ""; return show("search"); }
   if (a === "fixbal") return fixBalance();
   if (a === "openshift") return show("shift");
+  if (a === "ddcat") { DD = t.dataset.v || ""; haptic("select"); return redrawCard("ddCard", donutCard(view.y, view.m)); }
+  if (a === "calday") { CALD = CALD === t.dataset.v ? "" : t.dataset.v; haptic("select"); return redrawCard("calCard", calCard(view.y, view.m)); }
+  if (a === "stopen") { const [yy, mm] = t.dataset.v.split("-").map(Number); return openStory(yy, mm); }
+  if (a === "stclose") return closeStory();
+  if (a === "stshare") return storyShare();
   if (a === "openbiz" || (a && a.startsWith("bz"))) return bizAct(a, t);
   if (a === "shcar") { SH.car = t.dataset.v; return renderShift(); }
   if (a === "shsave") return shiftSave();
@@ -4470,6 +4910,8 @@ setInterval(() => { if (document.visibilityState === "visible") sync(); }, 90000
   const rh = location.hash.match(/report=(\d{4})-(\d{2})/);
   if (rh) { view = { y: +rh[1], m: +rh[2] }; return show("report"); }
   if (/^#prem/.test(location.hash) && inTg) return show("prem");
+  const wr = location.hash.match(/wrapped=(\d{4})-(\d{2})/);
+  if (wr) { show("dash"); openStory(+wr[1], +wr[2]); return; }
   if (cfg.bizHome && cfg.biz.includes(cfg.bizHome) && !/gap=/.test(location.hash)) { BZ.biz = cfg.bizHome; return show("biz"); }
   show(/gap=/.test(location.hash) ? "gap" : "home");
 })();
