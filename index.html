@@ -462,7 +462,8 @@ body.netoff{padding-top:30px}
 .c-orange{background:var(--c-orange-bg);color:var(--c-orange)} .c-pink{background:var(--c-pink-bg);color:var(--c-pink)} .c-red{background:var(--c-red-bg);color:var(--c-red)}
 .c-cyan{background:var(--c-cyan-bg);color:var(--c-cyan)} .c-gray{background:var(--c-gray-bg);color:var(--c-gray)} .c-exp{background:var(--exp-bg);color:var(--exp)}
 /* bosh sahifa */
-.hhead{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.hhead{display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.hhead .ib{width:42px;height:42px;flex:none}
 .hhead .avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none}
 .hhead .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .hhead .hname{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -714,6 +715,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
       <div class="hname"><b>Sub Finance</b><small id="greet"></small></div>
       <button class="ib" data-act="opensearch" aria-label="Qidirish"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
       <button class="ib" data-act="openinbox" aria-label="Botdan kelgan yozuvlar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot" hidden></i></button>
+      <button class="ib" data-act="opensettings" aria-label="Sozlamalar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </header>
     <section class="balcard">
       <div class="bt"><span id="balLbl">Umumiy balans</span><button class="eye" data-act="hidebal" aria-label="Summani yashirish"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
