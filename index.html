@@ -683,6 +683,19 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
 :root[data-theme] .list h3{font-weight:600}
 .hhead .hname b{font-weight:700}
 .balcard .eye{background:rgba(255,255,255,.14);color:#fff}
+
+.pnext{margin:12px 0 2px;padding:12px 14px;border-radius:14px;background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.pnext b{display:block;color:var(--warn);font-size:14px;margin-bottom:3px}
+.pnext small{color:var(--text);font-size:12.5px;line-height:1.45}
+
+.reflink{background:var(--input);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--brand);word-break:break-all;margin-bottom:10px}
+.refbtn{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.refbtn button{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;margin:0}
+.refrow{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--sel-bg);border:1px solid var(--line);text-align:left;color:var(--text)}
+.refrow>span:first-child{font-size:22px}
+.refrow>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
+.refrow small{color:var(--hint);font-size:12.5px}
+.refrow svg{color:var(--hint)}
 </style>
 </head>
 <body>
@@ -1809,6 +1822,7 @@ function renderSettings() {
   const P = isPremium();
   $("#settings").innerHTML = `${settingsHead()}
     ${premiumCard()}
+    ${refCard()}
     <section class="card"><h2>❓ Yordam</h2>
       <p class="hint" style="margin:-4px 0 10px">Qo'llanma va savollar botda. Savolingizni oddiy tilda yozsangiz, yordamchi javob beradi.</p>
       <button class="secondary" data-act="helpbot" style="background:var(--input)">📖 Qo'llanma va savol berish</button>
@@ -2519,7 +2533,8 @@ async function loadPlan() {
   if (!inTg) return;
   try {
     PLAN = await Promise.race([api("/api/me"), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000))]);
-    try { localStorage.setItem("hk_plan", JSON.stringify(PLAN)); } catch (e) {}
+    if (PLAN.bonus) setTimeout(() => toast(`🎁 Do'stingiz taklifi uchun +${PLAN.bonus} kun Premium qo'shildi`), 900);
+    try { localStorage.setItem("hk_plan", JSON.stringify({ ...PLAN, bonus: 0 })); } catch (e) {}
   } catch (e) {
     let c = null; try { c = JSON.parse(localStorage.getItem("hk_plan")); } catch (_) {}
     PLAN = c || { premium: true, kind: "offline", plans: [], price: 50 };
@@ -2532,7 +2547,9 @@ async function loadShared() {
 }
 const dstr = ts => { const d = new Date(ts * 1000); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`; };
 const lockCard = (title, text) => `<section class="card lock"><h2>🔒 ${title}</h2><p class="hint" style="margin:0 0 12px">${text}</p><button class="primary" data-act="gopremium">💎 Premium olish</button></section>`;
-const PLANS_DEF = [{ code: "m12", days: 365, uzs: 89990, label: "12 oy" }, { code: "m3", days: 90, uzs: 26990, label: "3 oy" }, { code: "m1", days: 30, uzs: 9990, label: "1 oy" }];
+// Server javob bermasa ishlatiladi; 15-dekabr 2026 dan yangi narx (server bilan bir xil)
+const PLANS_DEF = Date.now() < Date.UTC(2026, 11, 14, 19) ? [{ code: "m12", days: 365, uzs: 89990, label: "12 oy" }, { code: "m3", days: 90, uzs: 26990, label: "3 oy" }, { code: "m1", days: 30, uzs: 9990, label: "1 oy" }]
+  : [{ code: "m12", days: 365, uzs: 149990, label: "12 oy" }, { code: "m3", days: 90, uzs: 49990, label: "3 oy" }, { code: "m1", days: 30, uzs: 19990, label: "1 oy" }];
 let PAY = { plan: "m12", method: "card" };
 function planStatus() {
   const k = PLAN.kind, left = PLAN.until ? Math.max(0, Math.ceil((PLAN.until * 1000 - Date.now()) / 86400000)) : 0;
@@ -2542,6 +2559,20 @@ function planStatus() {
     : k === "offline" ? ["Holatni tekshirib bo'lmadi", "Internetni tekshiring"]
     : ["Bepul tarif", "Kirim-chiqim, hisoblar va joriy oy hisoboti"];
 }
+// Do'stni taklif qilish: ikkalasiga +7 kun Premium
+function refCard() {
+  if (!inTg || !PLAN.ref) return "";
+  const R = PLAN.ref;
+  return `<section class="card refcard"><h2>🤝 Do'stni taklif qiling</h2>
+    <p class="hint" style="margin:-4px 0 10px">Do'stingiz havolangiz orqali kelib ilovani ochsa, <b>ikkalangizga +${R.days} kun Premium</b> qo'shiladi.${R.count ? ` Siz taklif qilganlar: <b>${R.count}</b>.` : ""}</p>
+    <div class="reflink">${esc(R.link.replace("https://", ""))}</div>
+    <div class="refbtn"><button class="primary" data-act="refshare">${ic("upload", 17)}Do'stga yuborish</button><button class="secondary" data-act="refcopy">Nusxalash</button></div></section>`;
+}
+async function refCopy() {
+  const l = PLAN.ref && PLAN.ref.link; if (!l) return;
+  try { await navigator.clipboard.writeText(l); haptic("success"); toast("Havola nusxalandi"); }
+  catch (e) { const i = document.createElement("textarea"); i.value = l; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); toast("Havola nusxalandi"); } catch (_) { toast(l); } i.remove(); }
+}
 function premiumCard() {
   if (!inTg) return "";
   const [t, sub] = planStatus();
@@ -2550,7 +2581,7 @@ function premiumCard() {
 }
 function renderPrem() {
   const plans = (PLAN.plans && PLAN.plans.length ? [...PLAN.plans] : PLANS_DEF).sort((a, b) => b.days - a.days);
-  const base = (plans.find(p => p.code === "m1") || { uzs: 9990 }).uzs;
+  const base = (plans.find(p => p.code === "m1") || plans[plans.length - 1]).uzs;
   const stars = PAY.method === "stars";
   if (stars) PAY.plan = "m1";
   const sel = plans.find(p => p.code === PAY.plan) || plans[0];
@@ -2566,9 +2597,12 @@ function renderPrem() {
   $("#prem").innerHTML = `
     <div class="ptop"><div class="plogo">💎</div><h1>SubFinance Premium</h1><p class="sub" style="margin-bottom:12px">${t} · ${sub}</p></div>
     <div class="pfeat">
-      <div><b>👭</b>Umumiy gap</div><div><b>📦</b>Biznes va ombor</div>
-      <div><b>🔔</b>Eslatmalar</div><div><b>📊</b>Oylik limitlar</div>
-      <div><b>🧾</b>Qarz jadvali</div><div><b>📑</b>Barcha hisobotlar</div></div>
+      <div><b>📦</b>Biznes paneli</div><div><b>🔁</b>Doimiy to'lovlar</div>
+      <div><b>🔔</b>Eslatmalar</div><div><b>🎯</b>Oylik limitlar</div>
+      <div><b>📑</b>Barcha oylar hisoboti</div><div><b>📈</b>Prognoz va dinamika</div>
+      <div><b>📤</b>Excel eksport</div><div><b>👭</b>Gap yaratish</div></div>
+    ${PLAN.ref && PLAN.kind !== "lifetime" ? `<button class="refrow" data-act="refshare"><span>🤝</span><span><b>Bepul olish yo'li</b><small>Do'stingizni taklif qiling: ikkalangizga +${PLAN.ref.days} kun Premium</small></span>${ic("chev", 18)}</button>` : ""}
+    ${PLAN.next && PLAN.kind !== "lifetime" ? `<div class="pnext"><b>⏳ ${dstr(PLAN.next.at)} dan narx oshadi</b><small>1 oy ${fmt((PLAN.next.plans.find(p => p.code === "m1") || {}).uzs || 0)} so'm, yillik ${fmt((PLAN.next.plans.find(p => p.code === "m12") || {}).uzs || 0)} so'm, Stars ${PLAN.next.price} ⭐. Hozir to'langan muddat eski narxda qoladi, Stars obunasi esa eski narxda davom etadi.</small></div>` : ""}
     <div class="lab" style="margin-top:14px">Obuna turini tanlang</div>${cards}
     <div class="lab" style="margin-top:10px">To'lov usuli</div>
     <div class="mrow">
@@ -3488,6 +3522,22 @@ function repeatEntry() {
 
 /* ================= HISOB TARIXI VA QOLDIQNI TO'G'RILASH (1.7) ================= */
 let ACCT = null;
+// Hisob turiga qarab tepadagi karta: qarz/nasiyada «kirgan» aslida to'lov
+function acctHead(a, bal, inn, out) {
+  const U = a.cur === "USD", m = v => money(v, a.cur), cur = U ? "" : "so'm";
+  const card = (lbl, val, neg, split, extra = "") => `<section class="balcard"><div class="bt"><span>${lbl}</span></div><div class="bv"><b class="${neg ? "neg" : ""}">${val}</b><span>${cur}</span></div>${extra}<div class="bsplit">${split.map(([t, v]) => `<div><span>${t}</span><b>${v}</b></div>`).join("")}</div></section>`;
+  if (a.type === "debt") {
+    const owe = Math.max(0, -bal), total = owe + inn, pct = total > 0 ? Math.min(100, inn / total * 100) : 0;
+    const left = a.monthly && owe > 0.001 ? Math.ceil(owe / a.monthly - 1e-9) : 0;
+    const info = owe <= 0.001 ? "Qarz to'liq yopilgan" : a.monthly ? `Oylik to'lov ${m(a.monthly)}${a.day ? `, har oy ${a.day}-sanada` : ""} · qolgan ${left} ta to'lov` : "";
+    return card("Qolgan qarz", m(owe), false, [["To'langan", m(inn)], ["Umumiy qarz", m(total)]],
+      `<div class="track" style="margin-top:-2px"><i class="inc" style="width:${pct.toFixed(1)}%"></i></div><small style="margin-top:-4px">${Math.round(pct)}% to'langan${info ? " · " + info : ""}</small>`)
+      + (owe > 0.001 && isPremium() ? `<button class="primary" data-act="pay" data-id="${esc(a.id)}" style="margin:0 0 14px">To'lov kiritish</button>` : "");
+  }
+  if (a.type === "recv") return card("Sizga qaytarilishi kerak", (bal < 0 ? "−" : "") + m(bal), bal < 0, [["Qarzga berilgan", m(inn)], ["Qaytarilgan", m(out)]]);
+  if (a.type === "save") return card("Jamg'armada", (bal < 0 ? "−" : "") + m(bal), bal < 0, [["Qo'shilgan", "+" + m(inn)], ["Olingan", "−" + m(out)]]);
+  return card("Hozirgi qoldiq (ilova hisobi)", (bal < 0 ? "−" : "") + m(bal), bal < 0, [["Kirgan", "+" + m(inn)], ["Chiqqan", "−" + m(out)]]);
+}
 function renderAcct() {
   const a = accById(ACCT); if (!a) return show("accounts");
   const bal = balances()[a.id] || 0, U = a.cur === "USD";
@@ -3498,8 +3548,7 @@ function renderAcct() {
   L.forEach(e => { const v = amt(e) * sgn(e); v > 0 ? inn += v : out -= v; });
   const canFix = ["card", "cash", "invest"].includes(a.type);
   let h = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>${esc(a.name)}</b><span class="ib ghost"></span></div>
-    <section class="balcard"><div class="bt"><span>Hozirgi qoldiq (ilova hisobi)</span></div><div class="bv"><b class="${bal < 0 ? "neg" : ""}">${bal < 0 ? "−" : ""}${money(bal, a.cur)}</b><span>${U ? "" : "so'm"}</span></div>
-      <div class="bsplit"><div><span>Kirgan</span><b>+${money(inn, a.cur)}</b></div><div><span>Chiqqan</span><b>−${money(out, a.cur)}</b></div></div></section>`;
+    ${acctHead(a, bal, inn, out)}`;
   if (canFix) h += `<section class="card"><h2>Qoldiqni to'g'rilash</h2><p class="hint" style="margin:-4px 0 10px">Kartangiz yoki hamyoningizdagi haqiqiy qoldiqni yozing. Farq «Qoldiq farqi» bo'lib yoziladi va oddiy xarajatlarga aralashmaydi.</p>
     <div class="newsub"><input id="realBal" inputmode="decimal" placeholder="Haqiqiy qoldiq (${U ? "$" : "so'm"})"><button data-act="fixbal">To'g'rilash</button></div></section>`;
   h += `<div class="sh">Barcha amallar · ${L.length} ta</div><section class="card list">`;
@@ -4293,6 +4342,8 @@ document.addEventListener("click", ev => {
   if (a === "onbback") { onbReadInputs(); onb.step--; if (onb.step === 1) onb.slide = slideList().length - 1; return renderOnb(); }
   if (a === "onbdone") return onbDone();
   if (a === "onbstart") { leaveSettings().then(ok => ok && startOnb()); return; }
+  if (a === "refshare") { const l = PLAN.ref && PLAN.ref.share; if (!l) return; return inTg && tg.openTelegramLink ? tg.openTelegramLink(l) : window.open(l, "_blank"); }
+  if (a === "refcopy") return refCopy();
   if (a === "helpbot") { const l = `https://t.me/${BOT_USERNAME}?start=help`; return inTg && tg.openTelegramLink ? tg.openTelegramLink(l) : window.open(l, "_blank"); }
   if (a === "gopremium") { leaveSettings().then(ok => ok && goPremium()); return; }
   if (a === "paycard") return payCard();
@@ -4416,6 +4467,7 @@ setInterval(() => { if (document.visibilityState === "visible") sync(); }, 90000
   pingSoon(1500);
   const rh = location.hash.match(/report=(\d{4})-(\d{2})/);
   if (rh) { view = { y: +rh[1], m: +rh[2] }; return show("report"); }
+  if (/^#prem/.test(location.hash) && inTg) return show("prem");
   if (cfg.bizHome && cfg.biz.includes(cfg.bizHome) && !/gap=/.test(location.hash)) { BZ.biz = cfg.bizHome; return show("biz"); }
   show(/gap=/.test(location.hash) ? "gap" : "home");
 })();
