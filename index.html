@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&text=Sub%20FinancePremium&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
@@ -32,6 +33,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,select,textarea{font:inherit;color:var(--text)}
 .wrap{max-width:560px;margin:0 auto;padding:10px 12px 96px}
+:root.fs .wrap,:root.fs[data-theme] .wrap{padding-top:calc(var(--sat,0px) + 6px)}
 [hidden]{display:none!important}
 .bal,.sum,td,.bar b,.kv b,#amt,#amt2{font-variant-numeric:tabular-nums}
 
@@ -156,7 +158,7 @@ textarea{min-height:110px;resize:vertical;font-size:13px;margin-bottom:8px}
 .link{color:var(--accent);padding:12px 0 4px;font-weight:500}
 .filebtn{display:inline-block;color:var(--accent);font-weight:500;margin:0 0 10px;cursor:pointer}
 
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding-bottom:max(var(--sab,0px), env(safe-area-inset-bottom,0px));z-index:5}
 .tabs button{flex:1;max-width:140px;height:54px;font-size:13px;color:var(--hint);font-weight:500}
 .tabs button.on{color:var(--accent);font-weight:600}
 
@@ -292,7 +294,7 @@ details.bar .det .kv.sub b{font-weight:600}
 .ptotal{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:14px;padding:14px 16px;margin:12px 0 8px;font-size:15px}
 .ptotal b{font-size:19px}
 .psteps{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:var(--hint);margin-bottom:10px}
-.pfoot{position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg2) 22%)}
+.pfoot{position:sticky;bottom:0;padding:10px 0 calc(10px + max(var(--sab,0px), env(safe-area-inset-bottom,0px)));background:linear-gradient(transparent,var(--bg2) 22%)}
 .trust{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--hint);margin-bottom:8px}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;height:58px;padding:0 2px}
 .tabs button i{font-style:normal;font-size:19px;line-height:1;filter:grayscale(1);opacity:.55}
@@ -346,19 +348,19 @@ button:active{transform:scale(.98)}
 .trow button{width:auto;padding:0 16px;margin:0}
 /* tahrirlash, saqlash paneli, qo'shish ekrani */
 .edhead{font-weight:600;font-size:16px;margin:2px 4px 10px}
-#add #save{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+#add #save{position:sticky;bottom:calc(10px + max(var(--sab,0px), env(safe-area-inset-bottom,0px)));z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.14)}
 #add #save:disabled{opacity:1;background:var(--bg);color:var(--hint);box-shadow:0 6px 20px rgba(0,0,0,.10)}
 #accBox .chips{position:relative;scroll-behavior:auto}
 #accBox .chips.more{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
 #settings{padding-bottom:60px}
-.dirty #toast{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
-.savebar{position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--text);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.22);font-size:14px;font-weight:500}
+.dirty #toast{bottom:calc(136px + max(var(--sab,0px), env(safe-area-inset-bottom,0px)))}
+.savebar{position:fixed;left:12px;right:12px;bottom:calc(66px + max(var(--sab,0px), env(safe-area-inset-bottom,0px)));max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--text);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.22);font-size:14px;font-weight:500}
 .savebar button{background:var(--accent);color:var(--accent-text);border-radius:10px;padding:9px 18px;font-weight:600}
 .big.exp{background:#d4433b} .big.inc{background:#1c9a55} .big.tr{background:#6a6fd1}
 #toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:rgba(20,20,24,.9);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 body.netoff{padding-top:30px}
-#net{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:rgba(20,20,24,.88);color:#fff;padding:5px 12px;border-radius:14px;font-size:12px;z-index:9;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#net{position:fixed;top:calc(4px + max(var(--sat,0px), env(safe-area-inset-top,0px)));left:50%;transform:translateX(-50%);background:rgba(20,20,24,.88);color:#fff;padding:5px 12px;border-radius:14px;font-size:12px;z-index:9;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #loading{text-align:center;color:var(--hint);padding:60px 20px}
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
 /* ================= DIZAYN TIZIMI: tun / kun ================= */
@@ -434,7 +436,7 @@ body.netoff{padding-top:30px}
 :root[data-theme] .gnext.me,:root[data-theme] .trialbox{background:var(--bal-bg)}
 :root[data-theme] .big{display:none}
 /* pastki menyu */
-:root[data-theme] .tabs{height:calc(84px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom,0px)}
+:root[data-theme] .tabs{height:calc(84px + max(var(--sab,0px), env(safe-area-inset-bottom,0px)));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:0 8px max(var(--sab,0px), env(safe-area-inset-bottom,0px))}
 :root[data-theme] .tabs button{max-width:none;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--hint)}
 :root[data-theme] .tabs button::after{content:"";width:16px;height:3px;border-radius:2px;background:transparent}
 :root[data-theme] .tabs button.on{color:var(--text);font-weight:700}
@@ -574,7 +576,7 @@ body.hidebal .hb{filter:blur(9px);user-select:none}
 .cpick button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;background:currentColor}
 .cpick button.on{border-color:var(--text)}
 
-#undo{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--text);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:10;box-shadow:0 8px 24px var(--shadow)}
+#undo{position:fixed;left:50%;bottom:calc(96px + max(var(--sab,0px), env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--text);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:10;box-shadow:0 8px 24px var(--shadow)}
 #undo button{background:var(--accent);color:var(--accent-text);border-radius:10px;padding:8px 12px;font-weight:700}
 .fee{display:flex;align-items:center;gap:10px;margin-top:10px}
 .fee span{flex:1;font-size:13px;color:var(--hint)}
@@ -780,7 +782,7 @@ svg.donut .dc1{font-size:11px;fill:var(--hint)} svg.donut .dc2{font-size:17px;fo
 .anim-bar{transform-box:fill-box;transform-origin:bottom;animation:growY .7s cubic-bezier(.2,.8,.2,1) both}
 .anim-spin{animation:spinIn .7s cubic-bezier(.2,.8,.2,1) both}
 /* Oy yakuni */
-#story{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#2563EB 0%,#0B1A4A 100%);color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 20px);user-select:none;
+#story{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#2563EB 0%,#0B1A4A 100%);color:#fff;display:flex;flex-direction:column;padding:calc(max(var(--sat,0px), env(safe-area-inset-top,0px)) + 12px) 20px calc(max(var(--sab,0px), env(safe-area-inset-bottom,0px)) + 20px);user-select:none;
   --text:#fff;--hint:rgba(255,255,255,.72);--bal-in:rgba(255,255,255,.18);--accent:#fff;--bg:#1D4ED8;--input:rgba(255,255,255,.12);--line:rgba(255,255,255,.25)}
 #story[hidden]{display:none}
 .sbar{display:flex;gap:4px;margin:4px 0 10px;padding-right:48px}
@@ -788,7 +790,7 @@ svg.donut .dc1{font-size:11px;fill:var(--hint)} svg.donut .dc2{font-size:17px;fo
 .sbar i b{display:block;height:100%;width:0;background:#fff}
 .sbar i.done b{width:100%}
 .sbar i.cur b{animation:prog 6.5s linear forwards}
-.sx{position:absolute;top:calc(env(safe-area-inset-top) + 6px);right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:16px}
+.sx{position:absolute;top:calc(max(var(--sat,0px), env(safe-area-inset-top,0px)) + 6px);right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:16px}
 .sslide{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sv{width:100%;max-width:420px;text-align:center;animation:fadeUp .5s ease both}
 .sv small{display:block;font-size:15px;opacity:.78;margin-bottom:12px;font-weight:600;letter-spacing:.02em}
@@ -818,11 +820,18 @@ svg.donut .dc1{font-size:11px;fill:var(--hint)} svg.donut .dc2{font-size:17px;fo
 .shint2{font-size:12.5px!important;opacity:.7!important}
 body.noscroll{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.anim-line,.anim-fade,.anim-bar,.anim-spin,.cal .cd,.ins .insr,.sv,.sbars i,.wrapban,.slogo,.sbadges span{animation:none!important}.anim-line{stroke-dasharray:none}}
+
+/* 1.17 brend yozuvi: «Sub Finance» QAWI'dagidek Forum shriftida, qolgan matn o'zgarmaydi */
+.wm{font-family:"Forum",Georgia,"Times New Roman",serif!important;font-weight:400!important;letter-spacing:.01em!important}
+.hhead .hname b.wm{font-size:22px;line-height:1.1}
+.brand b.wm{font-size:30px}
+.foot .wm{font-size:15px}
+.ptop h1.wm{font-size:26px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div id="loading" class="brand"><img src="data:image/webp;base64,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" alt="SubFinance"><b>SubFinance</b><span>Yuklanmoqda…</span></div>
+  <div id="loading" class="brand"><img src="data:image/webp;base64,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" alt="SubFinance"><b class="wm nt">Sub Finance</b><span>Yuklanmoqda…</span></div>
 
   <header class="month" id="monthBar" hidden>
     <button class="mnav" data-act="prev" aria-label="Oldingi oy">‹</button>
@@ -833,7 +842,7 @@ body.noscroll{overflow:hidden}
   <main id="home" hidden>
     <header class="hhead">
       <button class="avatar" data-act="opensettings" aria-label="Profil va sozlamalar"><img id="hLogo" alt=""></button>
-      <div class="hname"><b>Sub Finance</b><small id="greet"></small></div>
+      <div class="hname"><b class="wm nt">Sub Finance</b><small id="greet"></small></div>
       <button class="ib" data-act="opensearch" aria-label="Qidirish"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
       <button class="ib" data-act="openinbox" aria-label="Botdan kelgan yozuvlar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot" hidden></i></button>
       <button class="ib" data-act="opensettings" aria-label="Sozlamalar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -941,6 +950,19 @@ if (inTg) {
   document.documentElement.dataset.tg = "1";
   tg.ready(); tg.expand();
   try { if (ver("7.7")) tg.disableVerticalSwipes(); } catch (e) {}
+  // 1.16: telefonda to'liq ekran (Bot API 8.0). Telegram sarlavhasi yo'qoladi, ilova tepagacha chiqadi;
+  // tepada soat/batareya va Telegram'ning ✕ / ⋮ tugmalari uchun joy qoldiriladi (--sat)
+  const safeTop = () => {
+    const s = tg.safeAreaInset || {}, c = tg.contentSafeAreaInset || {}, R = document.documentElement;
+    R.classList.toggle("fs", !!tg.isFullscreen);
+    R.style.setProperty("--sat", (tg.isFullscreen ? (+s.top || 0) + (+c.top || 0) : 0) + "px");
+    R.style.setProperty("--sab", (tg.isFullscreen ? +s.bottom || 0 : 0) + "px");
+  };
+  try {
+    if (/^(ios|android)$/.test(tg.platform || "") && ver("8.0") && tg.requestFullscreen && !tg.isFullscreen) tg.requestFullscreen();
+    ["safeAreaChanged", "contentSafeAreaChanged", "fullscreenChanged", "viewportChanged"].forEach(ev => tg.onEvent(ev, safeTop));
+  } catch (e) {}
+  safeTop();
 }
 
 const $ = s => document.querySelector(s);
@@ -1702,7 +1724,7 @@ function renderHome() {
   $("#famBox").innerHTML = cfg.preset === "ayol" && cfg.family.length
     ? `<section class="card"><h2>Bu oy kimga qancha</h2><div class="tiles">${cfg.family.map(n => `<div class="tile">${esc(n)}<b>${fmt(fam[n] || 0)}</b></div>`).join("")}<div class="tile">O'zimga<b>${fmt(me)}</b></div></div></section>` : "";
   $("#limBox").innerHTML = budgetCard(E);
-  $("#recBox").innerHTML = (isPremium() ? cfg.biz.map(b => `<button class="shiftbtn" data-act="openbiz" data-v="${esc(b)}"><span class="ic2 s c-orange">${ic("package", 17)}</span><span><b class="nt">${esc(b)}</b><small>Biznes paneli: buyurtma, xarid, foyda, mijozlar</small></span>${ic("chev", 18)}</button>`).join("") : "") + ((cfg.taxiCars || []).length ? `<button class="shiftbtn" data-act="openshift"><span class="ic2 s c-green">${ic("car", 17)}</span><span><b>Smena yakuni</b><small>Naqd, Yandex, karta va km bitta oynada</small></span>${ic("chev", 18)}</button>` : "") + recCardHtml();
+  $("#recBox").innerHTML = (isPremium() ? cfg.biz.map(b => `<button class="shiftbtn" data-act="openbiz" data-v="${esc(b)}"><span class="ic2 s c-orange">${ic("package", 17)}</span><span><b class="nt">${esc(b)}</b><small>Biznes paneli: buyurtma, xarid, foyda, mijozlar</small></span>${ic("chev", 18)}</button>`).join("") : "") + ((cfg.taxiCars || []).length ? shiftBtnHtml() : taxiAskHtml()) + recCardHtml();
   $("#inboxBox").innerHTML = inboxHtml();
   $("#dueBox").innerHTML = (isPremium() ? dueList() : []).map(d => `<div class="due${d.late ? " late" : ""}"><span><b>${esc(d.a.name)}: ${money(d.left, d.a.cur)}</b><small>${d.late ? "Muddati o'tgan" : "To'lov sanasi"}: ${d.date}</small></span><button data-act="pay" data-id="${esc(d.a.id)}">To'lash</button></div>`).join("");
   const head = `<div class="lhead"><button class="mnav" data-act="prev" aria-label="Oldingi oy">${ic("back", 17)}</button><b>${MONTHS[view.m - 1]} ${view.y}</b><button class="mnav" data-act="next" aria-label="Keyingi oy">${ic("chev", 17)}</button></div>`;
@@ -1992,7 +2014,7 @@ function renderSettings() {
       <input id="expFrom" type="date" hidden><input id="expTo" type="date" hidden></div>
       <button class="secondary" data-act="export">${P ? "Excel faylni botga yuborish" : "🔒 Excel eksport Premium'da"}</button></section>
     <button class="danger" data-act="reset">Barcha ma'lumotlarni o'chirish</button>
-    <div class="foot nt"><img src="${LOGO}" alt="">SubFinance</div>
+    <div class="foot nt"><img src="${LOGO}" alt=""><span class="wm">Sub Finance</span></div>
     <p class="hint" id="syncInfo">${syncText()}</p>`;
   setDirty(false);
 }
@@ -2020,7 +2042,7 @@ function renameEverywhere(cat, from, to) {
     if (cat && e.c === cat && e.b === from) e.b = to;
     if (!cat && e.h === from) e.h = to;
   }
-  if (cat === CAT.CAR) { cfg.accounts.forEach(a => { if (a.car === from) a.car = to; }); cfg.taxiCars = (cfg.taxiCars || []).map(x => x === from ? to : x); }
+  if (cat === CAT.CAR) { cfg.accounts.forEach(a => { if (a.car === from) a.car = to; }); cfg.taxiCars = (cfg.taxiCars || []).map(x => x === from ? to : x); if (cfg.shOpen && cfg.shOpen.car === from) cfg.shOpen.car = to; }
   if (cat === CAT.BIZ) {
     cfg.accounts.forEach(a => { if (a.biz === from) a.biz = to; });
     if (cfg.prices && cfg.prices[from]) { cfg.prices[to] = Object.assign({}, cfg.prices[to], cfg.prices[from]); delete cfg.prices[from]; }
@@ -2086,6 +2108,8 @@ Object.assign(RU, {"Internet yo'q": "Нет интернета", "ta o'zgarish k
 Object.assign(EN, {"Internet yo'q": "No internet", "ta o'zgarish keyin yuboriladi": "changes will upload later", "ta o'zgarish serverga yuborilishini kutmoqda": "changes waiting to upload", "Hammasi serverda saqlangan": "Everything is saved on the server", "Ma'lumotlar SubFinance serverida saqlanadi va Telegram akkauntingizga bog'langan: telefon va kompyuterda bir xil ko'rinadi. Internet bo'lmasa ham yozaverasiz, keyin o'zi yuboriladi.": "Your data is stored on the SubFinance server and tied to your Telegram account: the same on phone and computer. You can keep logging offline — it uploads by itself later.", "Sinov rejimi: ma'lumotlar faqat shu brauzerda saqlanmoqda. Telegram ichida ochilganda serverga saqlanadi.": "Test mode: data is stored only in this browser. Inside Telegram it is saved on the server.", "Ma'lumotlaringiz serverga ko'chirilmoqda…": "Moving your data to the server…", "oy ma'lumotini o'qib bo'lmadi. U Telegram bulutida saqlanib qoldi.": "month(s) couldn't be read. The data stayed in Telegram cloud.", "Eski versiyadan": "From the old version:", "O'chirib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.": "Couldn't delete. Check your connection and try again."});
 Object.assign(RU, {"Yozuvni tahrirlash": "Редактирование записи", "Yozuvni o'chirish": "Удалить запись", "O'zgartirildi": "Изменено", "Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.": "Нажмите на запись, чтобы изменить или удалить её.", "O'zgarishlar saqlanmagan": "Изменения не сохранены", "Sozlamalardagi o'zgarishlar saqlanmagan. Saqlaymi?": "Изменения в настройках не сохранены. Сохранить?", "ta yozuv shu hisobga bog'langan.": "записей привязано к этому счёту.", "Hisobni o'chirsangiz, bu yozuvlar hisobsiz qoladi va qoldiqlar noto'g'ri chiqadi. Baribir o'chiraymi?": "Если удалить счёт, они останутся без счёта и остатки будут неверными. Всё равно удалить?", "Hisobni o'chirish": "Удалить счёт", "Hisob nomi": "Название счёта", "Turi": "Тип", "Valyuta": "Валюта", "Boshlang'ich balans": "Начальный баланс", "Qolgan qarz": "Остаток долга", "To'lov kuni": "День платежа", "Birinchi oylik to'lov oyi": "Месяц первого платежа", "Mashina yoki biznesga bog'lash (ixtiyoriy)": "Привязать к машине или бизнесу (необязательно)", "Bog'lanmagan": "Не привязан", "o'tgan oyning shu kunlariga nisbatan": "к тем же дням прошлого месяца", "O'rtacha oylik xarajat": "Средний расход в месяц", "(tugagan oylar)": "(завершённые месяцы)"});
 Object.assign(EN, {"Yozuvni tahrirlash": "Edit entry", "Yozuvni o'chirish": "Delete entry", "O'zgartirildi": "Updated", "Yozuvni o'zgartirish yoki o'chirish uchun ustiga bosing.": "Tap an entry to edit or delete it.", "O'zgarishlar saqlanmagan": "Unsaved changes", "Sozlamalardagi o'zgarishlar saqlanmagan. Saqlaymi?": "Your settings changes are not saved. Save them?", "ta yozuv shu hisobga bog'langan.": "entries are linked to this account.", "Hisobni o'chirsangiz, bu yozuvlar hisobsiz qoladi va qoldiqlar noto'g'ri chiqadi. Baribir o'chiraymi?": "If you delete it, they will lose their account and balances will be wrong. Delete anyway?", "Hisobni o'chirish": "Delete account", "Hisob nomi": "Account name", "Turi": "Type", "Valyuta": "Currency", "Boshlang'ich balans": "Opening balance", "Qolgan qarz": "Remaining debt", "To'lov kuni": "Payment day", "Birinchi oylik to'lov oyi": "First payment month", "Mashina yoki biznesga bog'lash (ixtiyoriy)": "Link to a car or business (optional)", "Bog'lanmagan": "Not linked", "o'tgan oyning shu kunlariga nisbatan": "vs. same days last month", "O'rtacha oylik xarajat": "Average monthly spending", "(tugagan oylar)": "(completed months)"});
+Object.assign(RU, {"Smena davomida yozasizmi?": "Записываете во время смены?", "Smenani boshlash": "Начать смену", "Yoki smena oxirida jamini yozing": "Или запишите итог в конце смены", "Smenani yakunlash": "Завершить смену", "Smenani bekor qilish": "Отменить смену", "Smena yakunlandi": "Смена завершена", "Smena ochiq": "Смена открыта", "Smena boshlandi. Endi yozuvlar shu smenaga qo'shiladi": "Смена начата. Записи будут добавляться в неё", "Saqlandi · smenaga qo'shildi": "Сохранено · добавлено в смену", "Yurilgan km": "Пробег, км", "Tugadi": "Закончилась", "yakunlash uchun bosing": "нажмите, чтобы завершить", "ta tushum": "поступл.", "so'm sof": "сум чистыми", "taksida ishlaysizmi?": "работаете в такси?", "allaqachon yozilgan": "уже записано", "Yana bittasini qo'shaymi?": "Добавить ещё одну?", "Ha, qo'shish": "Да, добавить", "Smena bekor qilindi": "Смена отменена", "Belgilandi. «Smena» tugmasi bosh oynada": "Отмечено. Кнопка «Смена» на главной"});
+Object.assign(EN, {"Smena davomida yozasizmi?": "Logging during the shift?", "Smenani boshlash": "Start shift", "Yoki smena oxirida jamini yozing": "Or enter the totals at the end of the shift", "Smenani yakunlash": "End shift", "Smenani bekor qilish": "Cancel shift", "Smena yakunlandi": "Shift finished", "Smena ochiq": "Shift open", "Smena boshlandi. Endi yozuvlar shu smenaga qo'shiladi": "Shift started. New entries will be added to it", "Saqlandi · smenaga qo'shildi": "Saved · added to shift", "Yurilgan km": "Distance, km", "Tugadi": "Ended", "yakunlash uchun bosing": "tap to finish", "ta tushum": "income entries", "so'm sof": "UZS net", "taksida ishlaysizmi?": "do you drive a taxi?", "allaqachon yozilgan": "is already recorded", "Yana bittasini qo'shaymi?": "Add another one?", "Ha, qo'shish": "Yes, add", "Smena bekor qilindi": "Shift cancelled", "Belgilandi. «Smena» tugmasi bosh oynada": "Done. The «Shift» button is on the home screen"});
 const LANGS = [["uz", "O'zbekcha"], ["uzc", "Ўзбекча"], ["ru", "Русский"], ["en", "English"]];
 let LANG = "uz";
 const defaultLang = () => { const c = inTg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code; return c === "ru" ? "ru" : "uz"; };
@@ -2520,7 +2544,7 @@ function storyGo(i) {
 function closeStory() { if (ST) clearTimeout(ST.t); ST = null; const el = $("#story"); el.hidden = true; el.innerHTML = ""; document.body.classList.remove("noscroll"); if (screen === "dash") renderDash(); }
 const rrect = (x, a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
 async function storyImage(w) {
-  try { await document.fonts.ready; } catch (e) {}
+  try { await document.fonts.load("400 64px Forum"); await document.fonts.ready; } catch (e) {}
   const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
   const g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, "#2563EB"); g.addColorStop(1, "#0B1A4A"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
   x.fillStyle = "rgba(255,255,255,.06)"; x.beginPath(); x.arc(940, 240, 330, 0, 7); x.fill(); x.beginPath(); x.arc(100, 1720, 400, 0, 7); x.fill();
@@ -2537,7 +2561,7 @@ async function storyImage(w) {
   if (w.d !== null) items.push([`${w.d > 0 ? "+" : "−"}${Math.abs(w.d)}%`, "xarajat o'tgan oyga nisbatan"]);
   let yy = 770;
   items.slice(0, 4).forEach(([a, b]) => { x.fillStyle = "rgba(255,255,255,.11)"; rrect(x, 120, yy, 840, 190, 44); x.fill(); x.fillStyle = "#fff"; x.font = F(700, 86); x.fillText(a, 540, yy + 100); x.font = F(500, 38); x.globalAlpha = .82; x.fillText(b.length > 34 ? b.slice(0, 33) + "…" : b, 540, yy + 155); x.globalAlpha = 1; yy += 215; });
-  x.font = F(700, 54); x.fillText("Sub Finance", 540, 1790); x.font = F(500, 34); x.globalAlpha = .75; x.fillText("@subfinancebot · shaxsiy moliya Telegram'da", 540, 1846); x.globalAlpha = 1;
+  x.font = `400 64px Forum, Georgia, serif`; x.fillText("Sub Finance", 540, 1790); x.font = F(500, 34); x.globalAlpha = .75; x.fillText("@subfinancebot · shaxsiy moliya Telegram'da", 540, 1846); x.globalAlpha = 1;
   const data = c.toDataURL("image/jpeg", .88).split(",")[1];
   const r = await api("/api/story", { img: data });
   if (!r || !r.url) throw new Error("upload");
@@ -2640,7 +2664,7 @@ function entryFromText(text, at) {
   if (r.kind === "o") {
     const f = accById(r.from), t = accById(r.to);
     if (!f || !t || f.id === t.id || f.cur !== t.cur) return null;
-    e = { id: uid(), d, k: "o", a: r.amount, cur: f.cur, acc: f.id, to: t.id, n: text };
+    e = { id: uid(), d, k: "o", a: r.amount, cur: f.cur, acc: f.id, to: t.id, n: cleanNote(text, r.drop) };
   } else {
     const res = resolve(r.kind, r.path || []);
     if (!res || !res.leaf) return null;
@@ -2649,8 +2673,9 @@ function entryFromText(text, at) {
     const last = accById(cfg.lastAcc);
     let acc = r.acc || (last ? last.id : ""), cur = acc ? accById(acc).cur : (r.cur || "UZS");
     if (r.cur === "USD" && cur !== "USD") { acc = ""; cur = "USD"; }
-    e = { id: uid(), d, k: r.kind, c: p[0], b: p.length === 3 ? p[1] : "", s: p[p.length - 1], a: r.amount, cur, acc, n: text };
+    e = { id: uid(), d, k: r.kind, c: p[0], b: p.length === 3 ? p[1] : "", s: p[p.length - 1], a: r.amount, cur, acc, n: cleanNote(text, r.drop, p[p.length - 1]) };
     if (isItem) { e.item = r.item; if (p[2] !== ITEM_CARGO) e.q = r.q; }
+    if (p[0] === CAT.CAR && p[2] === "Yoqilg'i") { if (r.fl) e.fl = r.fl; if (r.ft && FUELS.includes(r.ft)) e.ft = r.ft; }
   }
   if (e.cur === "USD" || (e.k === "o" && accById(e.to)?.cur === "USD")) e.r = +cfg.rate;
   return e;
@@ -3032,7 +3057,7 @@ function renderPrem() {
       <span class="rprice">${save ? `<s>${fmt(full)}</s>` : ""}${fmt(p.uzs)} so'm</span></button>`;
   }).join("");
   $("#prem").innerHTML = `
-    <div class="ptop"><div class="plogo">💎</div><h1>SubFinance Premium</h1><p class="sub" style="margin-bottom:12px">${t} · ${sub}</p></div>
+    <div class="ptop"><div class="plogo">💎</div><h1 class="wm nt">Sub Finance Premium</h1><p class="sub" style="margin-bottom:12px">${t} · ${sub}</p></div>
     <div class="pfeat">
       <div><b>📦</b>Biznes paneli</div><div><b>🔁</b>Doimiy to'lovlar</div>
       <div><b>🔔</b>Eslatmalar</div><div><b>🎯</b>Oylik limitlar</div>
@@ -3348,6 +3373,17 @@ async function saveEntry() {
     if (p[0] === CAT.CAR && p[2] === "Yoqilg'i") { if (parseNum(d.fl) > 0) e.fl = parseNum(d.fl); if (parseNum(d.odo) > 0) e.odo = parseNum(d.odo); if (d.full) e.full = 1; if (d.ft) { e.ft = d.ft; cfg.lastFt = cfg.lastFt || {}; cfg.lastFt[p[1]] = d.ft; } }
     else if (p.length && (cfg.houses || []).length === 1 && askHouseCat(p[0])) e.h = cfg.houses[0];
   }
+  // 2.5 ochiq smena: tahrirlanganda smenadan chiqib ketmaydi; yangi taksi tushumi va yoqilg'i ochiq smenaga qo'shiladi
+  if (old && old.sid && e.k !== "o") { e.sid = old.sid; if (old.sh) e.sh = old.sh; }
+  const so = cfg.shOpen;
+  if (so && !old && e.k !== "o" && e.c === CAT.CAR && e.b === so.car && (e.k === "t" || e.s === "Yoqilg'i") && e.a > 0 && (e.d === so.d || e.d === dayShift(so.d, 1))) { e.sid = so.sid; e.sh = { st: so.st }; }
+  // 1.14: bir kunda xuddi shunday yozuv bo'lsa (summa, hisob, kategoriya bir xil), saqlashdan oldin so'raydi
+  if (!old && !d.recId) {
+    const same = x => x.d === e.d && x.k === e.k && Math.abs(+x.a - +e.a) < 0.005 && x.cur === e.cur && (x.acc || "") === (e.acc || "") && (x.h || "") === (e.h || "")
+      && (e.k === "o" ? x.to === e.to : x.c === e.c && (x.b || "") === (e.b || "") && x.s === e.s && (x.item || "") === (e.item || ""));
+    const twin = (DB[mk] || []).find(same);
+    if (twin && !await ask(`${dmy(e.d)} kuni «${e.k === "o" ? accName(e.acc) + " → " + accName(e.to) : e.s}» ${money(Math.abs(e.a), e.cur)} allaqachon yozilgan${twin.n ? ` («${twin.n.slice(0, 40)}»)` : ""}. Yana bittasini qo'shaymi?`, "Ha, qo'shish")) return;
+  }
   // dollar kursi: tahrirlashda yozuv kiritilgan kundagi kurs saqlanib qoladi
   if (e.cur === "USD" || (e.k === "o" && accById(e.to)?.cur === "USD")) e.r = old && +old.r ? +old.r : +cfg.rate;
   const touched = old && old.id && d.editMk !== mk ? [mk, d.editMk] : [mk];
@@ -3385,7 +3421,7 @@ async function saveEntry() {
     if (e.h && cfg.lastHouse !== e.h) { cfg.lastHouse = e.h; cfgDirty = true; }
     if (e.item && e.q > 0 && e.s === ITEM_SALE) { cfg.prices = cfg.prices || {}; (cfg.prices[e.b] = cfg.prices[e.b] || {})[e.item] = Math.round(uzsOf(e) / e.q); cfgDirty = true; }
     if (cfgDirty) saveCfgStore().catch(() => {});
-    haptic("success"); toast(old ? "O'zgartirildi" : "Saqlandi");
+    haptic("success"); toast(old ? "O'zgartirildi" : e.sid && so && e.sid === so.sid ? "Saqlandi · smenaga qo'shildi" : "Saqlandi");
     view = { y: +date.slice(0, 4), m: +date.slice(5, 7) };
     show("home");
   } catch (err) {
@@ -3432,6 +3468,7 @@ function exportTsv() {
   copyText(text).then(() => toast("Nusxalandi")).catch(() => toast("Nusxalab bo'lmadi"));
 }
 const norm = s => String(s || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/[ʻʼ‘’`´]/g, "'").trim().toLowerCase();
+const fixQ = s => String(s ?? "").replace(/[ʻʼ‘’`´]/g, "'");      // 1.15: yangi nomlarda egri apostrof (’ ʻ) oddiy ' ga almashadi
 function matchKey(keys, name) { const n = norm(name); return keys.find(k => norm(k) === n); }
 function parseDate(s) {
   s = String(s || "").trim();
@@ -3481,8 +3518,8 @@ async function doImport() {
     if (!d || !k || !(a > 0)) { skipped++; continue; }
     const cfgBefore = cfg; cfg = newCfg;
     const top = tree(k);
-    const c = matchKey(Object.keys(top), cols[2]) || cols[2] || "📌 Boshqa";
-    let b = cols[3] || "";
+    const c = matchKey(Object.keys(top), cols[2]) || fixQ(cols[2]) || "📌 Boshqa";
+    let b = fixQ(cols[3] || "");
     if (c === CAT.FAMILY && !b) b = "Umumiy oila";
     const list = c === CAT.FAMILY ? newCfg.family : c === CAT.CAR ? newCfg.cars : c === CAT.BIZ ? newCfg.biz : null;
     if (list && b) { const ex = matchKey(list.concat(c === CAT.FAMILY ? ["Umumiy oila"] : []), b); if (ex) b = ex; else list.push(b); }
@@ -3491,7 +3528,8 @@ async function doImport() {
     const cur = /usd|\$|dollar|usdt/i.test(cols[6] || "") ? "USD" : "UZS";
     const accObj = cols[8] ? newCfg.accounts.find(x => norm(x.name) === norm(cols[8])) : null;
     const acc = accObj ? accObj.id : "";
-    const e = fixLegacy({ id: uid(), d, k, c, b, s: cols[4] || "Boshqa", a, cur, acc, n: cols[7] || "" });
+    const leaves = top[c] ? (Array.isArray(top[c]) ? top[c] : Object.values(top[c]).flat()) : [];
+    const e = fixLegacy({ id: uid(), d, k, c, b, s: matchKey(leaves, cols[4]) || fixQ(cols[4]) || "Boshqa", a, cur, acc, n: cols[7] || "" });
     if (cur === "USD") e.r = +newCfg.rate || +cfg.rate;
     if (cols[9]) e.item = cols[9];
     if (parseNum(cols[10]) > 0) e.q = parseNum(cols[10]);
@@ -3562,22 +3600,38 @@ function leafPaths(kind) {
 }
 function parseQuick(text) {
   let s = lat(text), prev;
-  do { prev = s; s = s.replace(/(\d)[\s\u00a0.](\d{3})(?!\d)/g, "$1$2"); } while (s !== prev);
+  do { prev = s; s = s.replace(/(\d)[\s\u00a0.](\d{3})(?!\d)(?!\s*(?:km|kilometr|litrov|litra|litr|ltr|lt|l)(?![a-z]))/g, "$1$2"); } while (s !== prev);
   const isUsd = /\$|dollar|dollor|usd/.test(s);
   const toks = s.split(/[^a-z0-9.,]+/).map(t => t.replace(/^[.,]+|[.,]+$/g, "")).filter(Boolean);
-  const used = new Set(), groups = []; let g = null;
+  const used = new Set(), groups = [], curT = []; let g = null, ft = "";
+  const LIT = /^(l|lt|ltr|litr|litra|litrov)$/, KM = /^(km|kilometr)$/;
   toks.forEach((t, i) => {
     const qm = t.match(/^(\d+)(ta|dona|sht)$/);
-    if (qm) { groups.push({ vals: [+qm[1]], qty: true }); used.add(i); g = null; return; }
-    if (/^(ta|dona|sht|shtuk|shtuki)$/.test(t) && g) { g.qty = true; used.add(i); g = null; return; }
+    if (qm) { groups.push({ vals: [+qm[1]], qty: true, toks: [t] }); used.add(i); g = null; return; }
+    if (/^(ta|dona|sht|shtuk|shtuki)$/.test(t) && g) { g.qty = true; g.toks.push(t); used.add(i); g = null; return; }
+    // 2.4b: «17l», «17,39 litr» — yoqilg'i litri summa emas; «400km» ham summa emas
+    const lm = t.match(/^(\d+(?:[.,]\d+)?)(l|lt|ltr|litr|litra|litrov)$/);
+    if (lm) { groups.push({ vals: [parseFloat(lm[1].replace(",", "."))], lit: true, toks: [t] }); g = null; return; }
+    // «172490 400 km»: faqat oxirgi son km/litr, oldingilari summa bo'lib qoladi
+    const tail = (flag) => { if (g.vals.length > 1) { const v = g.vals.pop(), tk = g.toks.pop(); groups.push({ vals: [v], toks: [tk], [flag]: true }); } else g[flag] = true; g = null; };
+    if (LIT.test(t) && g) return tail("lit");
+    if (KM.test(t) && g) return tail("km");
+    // yoqilg'i turi: «a92», «ai 95», propan, metan
+    const fm = t.match(/^(?:a|ai)-?(80|92|95)$/);
+    if (fm) { ft = "AI-" + fm[1]; g = null; return; }
+    if (/^(80|92|95)$/.test(t) && /^(a|ai)$/.test(toks[i - 1] || "")) { ft = "AI-" + t; used.add(i); g = null; return; }
+    if (/^propan/.test(t)) ft = "Propan"; else if (/^metan/.test(t)) ft = "Metan";
     const nv = numVals(t);
-    if (nv) { used.add(i); if (!g) { g = { vals: [], qty: false }; groups.push(g); } g.vals.push(...nv); return; }
-    if (/^(som|sum|sumov|dollar|dollor|dollara|usd)$/.test(t)) { used.add(i); g = null; return; }
+    if (nv) { used.add(i); if (!g) { g = { vals: [], qty: false, toks: [] }; groups.push(g); } g.vals.push(...nv); g.toks.push(t); return; }
+    if (/^(som|sum|sumov|dollar|dollor|dollara|usd)$/.test(t)) { used.add(i); curT.push(t); g = null; return; }
     g = null;
   });
-  const amounts = groups.filter(x => !x.qty).map(x => groupValue(x.vals)).filter(v => v > 0);
-  const amount = amounts.length ? Math.max(...amounts) : 0;
+  let amount = 0, amtG = null;
+  groups.forEach(x => { if (x.qty || x.lit || x.km) return; const v = groupValue(x.vals); if (v > amount) { amount = v; amtG = x; } });
   const qg = groups.find(x => x.qty); const q = qg ? groupValue(qg.vals) : 0;
+  const lg = groups.find(x => x.lit), fl = lg ? Math.round(groupValue(lg.vals) * 100) / 100 : 0;
+  // 1.13: izohdan olib tashlanadigan so'zlar (summa, valyuta, son, hisob nomi)
+  const drop = new Set([...(amtG ? amtG.toks : []), ...(qg ? qg.toks : []), ...curT]);
   const ctoks = toks.filter((t, i) => !used.has(i));
   const hitLen = kws => { let L = 0; for (const k of kws) if (k && ctoks.some(t => t.startsWith(k))) L = Math.max(L, k.length); return L; };
   const hit = kws => hitLen(kws) > 0;
@@ -3599,25 +3653,28 @@ function parseQuick(text) {
     }
   });
   const fixCur = a => { if (isUsd && a.cur !== "USD") { const alt = cfg.accounts.find(x => x.cur === "USD" && awords(x.name)[0] === awords(a.name)[0]); return alt || a; } return a; };
+  accHits.forEach(h => { const w = awords(h.a.name).filter(x => !["karta", "karti", "card"].includes(x)); ctoks.forEach(t => { if (!strong.has(t) && (t === h.t || w.some(x => t.startsWith(x)) || (w[0] === "naqd" && /^(nalichn|nalik|kesh|naxt)/.test(t)))) drop.add(t); }); });
+  const TRV = /^(otkaz|perevod|perevel|almashtir|obmen|yechdim|snyal|tashladim|toldirdim)/;
+  const out = (o, trv) => { if (trv) ctoks.forEach(t => { if (TRV.test(t)) drop.add(t); }); return Object.assign(o, { drop: [...drop] }); };
   // gap
   const gapHit = (cfg.gaps || []).length && ctoks.some(t => t.startsWith("gap"));
   if (gapHit) {
     const g = cfg.gaps.find(x => words(x.name).some(w => ctoks.some(t => t.startsWith(w)))) || cfg.gaps[0];
     const payer = accHits.find(h => ["card", "cash", "invest", "recv"].includes(h.a.type));
     const got = has(/^(oldim|oldi|navbatim|yigdim|tushdi|keldi)/);
-    return got ? { kind: "o", amount, cur: g.cur, from: g.acc, to: payer ? payer.a.id : "" }
-               : { kind: "o", amount, cur: g.cur, from: payer ? fixCur(payer.a).id : "", to: g.acc };
+    return out(got ? { kind: "o", amount, cur: g.cur, from: g.acc, to: payer ? payer.a.id : "" }
+               : { kind: "o", amount, cur: g.cur, from: payer ? fixCur(payer.a).id : "", to: g.acc });
   }
   // o'tkazma
   const moneyAcc = accHits.filter(h => !["asset"].includes(h.a.type));
   const payers = accHits.filter(h => ["card", "cash", "invest", "recv"].includes(h.a.type));
   const debtHit = accHits.find(h => h.a.type === "debt" && /^(nasiya|rassroch)/.test(h.t) || h.a.type === "debt" && has(/^(nasiya|rassroch|tolov)/));
-  if (debtHit && payers.length) return { kind: "o", amount, cur: isUsd ? "USD" : undefined, from: fixCur(payers[0].a).id, to: debtHit.a.id };
+  if (debtHit && payers.length) return out({ kind: "o", amount, cur: isUsd ? "USD" : undefined, from: fixCur(payers[0].a).id, to: debtHit.a.id }, 1);
   const dirWords = moneyAcc.some(h => /dan$/.test(h.t)) && moneyAcc.some(h => /(ga|ka|qa)$/.test(h.t));
   if (moneyAcc.length >= 2 && (has(/^(otkaz|perevod|perevel|almashtir|obmen|yechdim|snyal|tashladim|toldirdim)/) || dirWords)) {
     const from = moneyAcc.find(h => /dan$/.test(h.t)) || moneyAcc[0];
     const to = moneyAcc.find(h => h !== from && /(ga|ka|qa)$/.test(h.t)) || moneyAcc.find(h => h !== from);
-    return { kind: "o", amount, cur: isUsd ? "USD" : undefined, from: fixCur(from.a).id, to: to.a.id };
+    return out({ kind: "o", amount, cur: isUsd ? "USD" : undefined, from: fixCur(from.a).id, to: to.a.id }, 1);
   }
   // kategoriya: hisob nomidagi so'zlar kategoriya tanlashga ta'sir qilmaydi (1.12)
   const accTok = new Set(accHits.map(h => h.t).filter(t => !strong.has(t)));
@@ -3662,7 +3719,25 @@ function parseQuick(text) {
   const allowed = accHits.filter(h => ["card", "cash", "invest", "recv"].includes(h.a.type));
   let acc = allowed.length ? fixCur(allowed[0].a) : null;
   if (acc && isUsd && acc.cur !== "USD") acc = null;
-  return { kind, amount, cur: isUsd ? "USD" : (acc ? acc.cur : undefined), acc: acc ? acc.id : null, path, item, q };
+  // tanlangan bo'limning to'liq yozilgan ko'p so'zli nomi («yandex pro») izohda takrorlanmaydi
+  const lw = path.length ? awords(path[path.length - 1]) : [];
+  if (lw.length >= 2) ctoks.forEach(t => { if (strong.has(t) && lw.some(x => t.startsWith(x))) drop.add(t); });
+  return out({ kind, amount, cur: isUsd ? "USD" : (acc ? acc.cur : undefined), acc: acc ? acc.id : null, path, item, q, fl, ft });
+}
+// 1.13: tez yozishda izohga butun matn emas, summa va hisob nomisiz qismi qoladi («Kofe onamga 20000 naqd» → «Kofe onamga»)
+function cleanNote(text, drop, leaf) {
+  const D = new Set(drop || []);
+  let s = String(text || ""), prev;
+  do { prev = s; s = s.replace(/(\d)[\s\u00a0.](\d{3})(?!\d)(?!\s*(?:km|kilometr|litrov|litra|litr|ltr|lt|l)(?![a-zA-Z]))/g, "$1$2"); } while (s !== prev);
+  const keep = s.split(/\s+/).filter(Boolean).filter(w => {
+    if (/\d{1,2}:\d{2}/.test(w)) return true;                // vaqt: 19:00-24:00
+    const tk = lat(w).split(/[^a-z0-9.,]+/).map(t => t.replace(/^[.,]+|[.,]+$/g, "")).filter(Boolean);
+    return tk.length ? !tk.every(t => D.has(t)) : !/^[$=+]+$/.test(w);
+  });
+  let n = keep.join(" ").replace(/\s+([,.;:!?])/g, "$1").replace(/^[\s,.;:–—-]+|[\s,.;:–—-]+$/g, "").trim();
+  const flat = x => lat(x).replace(/[^a-z0-9]/g, "");
+  if (leaf && flat(n) === flat(leaf)) n = "";
+  return n;
 }
 function applyQuick(textArg, meta) {
   const text = (textArg ?? $("#quick").value).trim(); if (!text) return;
@@ -3678,7 +3753,8 @@ function applyQuick(textArg, meta) {
     if (r.q) { d.q = r.q; $("#qty").value = String(r.q); }
   }
   if (r.amount) { $("#amt").value = cleanNum(String(r.amount), true); d.amtTouched = true; }
-  $("#note").value = text;
+  $("#note").value = cleanNote(text, r.drop, r.path && r.path.length ? r.path[r.path.length - 1] : "");
+  if (r.kind === "x" && d.path[0] === CAT.CAR && d.path[2] === "Yoqilg'i") { if (r.fl) d.fl = String(r.fl).replace(".", ","); if (r.ft && FUELS.includes(r.ft)) d.ft = r.ft; }
   if (meta && meta.at) { const dt = new Date(meta.at * 1000); $("#date").value = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`; }
   syncAmt(); renderAdd();
   if (!textArg) $("#quick").value = "";
@@ -3814,7 +3890,7 @@ function searchTsv() {
 
 /* Xarajat kiritayotganda shu joyning o'zida yangi bo'lim / kategoriya / ism qo'shish (1.3) */
 function addOwnItem() {
-  const d = draft, name = ($("#newSub")?.value || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  const d = draft, name = fixQ(($("#newSub")?.value || "").trim().replace(/\s+/g, " ").slice(0, 40));
   if (!name) return toast("Nomini yozing");
   const base = $("#grid")._base, kind = d.kind;
   cfg.addSub = cfg.addSub || { x: {}, t: {} }; cfg.addSub[kind] = cfg.addSub[kind] || {};
@@ -3896,7 +3972,7 @@ function catsAct(a, v) {
   else if (a === "cshouse") { cfg.houseCats = cfg.houseCats || []; const i = cfg.houseCats.indexOf(c); if (i >= 0) cfg.houseCats.splice(i, 1); else cfg.houseCats.push(c); }
   else if (a === "csic" || a === "cscol") { cfg.catMeta = cfg.catMeta || {}; const m = cfg.catMeta[c] = cfg.catMeta[c] || {}; m[a === "csic" ? "i" : "c"] = v; }
   else if (a === "csaddsub") {
-    const name = ($("#csNewSub").value || "").trim().replace(/\s+/g, " "); if (!name) return toast("Nomini yozing");
+    const name = fixQ(($("#csNewSub").value || "").trim().replace(/\s+/g, " ")); if (!name) return toast("Nomini yozing");
     const t = tree(k)[c], have = Array.isArray(t) ? t : Object.values(t).flat();
     if (have.some(x => norm(x) === norm(name))) return toast("Bunday bo'lim bor");
     (cfg.addSub[k] = cfg.addSub[k] || {}); (cfg.addSub[k][c] = cfg.addSub[k][c] || []).push(name);
@@ -3908,7 +3984,7 @@ function catsAct(a, v) {
   }
   else if (a === "cskwdel") { const key = hideKey(k, c, CS.kw); cfg.kw[key] = (cfg.kw[key] || []).filter(x => x !== v); if (!cfg.kw[key].length) delete cfg.kw[key]; }
   else if (a === "csnewcat") {
-    const name = ($("#newCat").value || "").trim().replace(/\s+/g, " "); if (!name) return toast("Nomini yozing");
+    const name = fixQ(($("#newCat").value || "").trim().replace(/\s+/g, " ")); if (!name) return toast("Nomini yozing");
     if (Object.keys(tree(k)).some(x => norm(catLabel(x)) === norm(name))) return toast("Bunday kategoriya bor");
     (cfg.addCat[k] = cfg.addCat[k] || []).push({ name }); CS.cat = name;
   }
@@ -4288,18 +4364,20 @@ function renderShift() {
   const row = (id, label, accId, def) => `<div class="shr"><label>${label}<input id="${id}" inputmode="decimal" placeholder="0" value="${esc(SH[id] || "")}"></label>${accId ? sel(accId, def) : ""}</div>`;
   let h = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Smena yakuni</b><span class="ib ghost"></span></div>`;
   if (!cars.length) { $("#shift").innerHTML = h + `<section class="card"><p class="hint" style="margin:0">Sozlamalar → Mashinalar bo'limida mashinani «Taksi / ish uchun» deb belgilang.</p></section>`; return; }
+  if (cfg.shOpen) { $("#shift").innerHTML = h.replace("<b>Smena yakuni</b>", "<b>Smena</b>") + shiftOpenHtml(); return; }
   h += `${cars.length > 1 ? `<div class="chips">${cars.map(c => `<button class="chip${c === SH.car ? " on" : ""}" data-act="shcar" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+    ${shiftOpenHtml()}
     <section class="card"><div class="sht"><label>Sana<input id="shDate" type="date" value="${SH.date}"></label><label>Boshlandi<input id="shSt" type="time" value="${esc(SH.st)}"></label><label>Tugadi<input id="shEn" type="time" value="${esc(SH.en)}"></label></div>
       <p class="hint" style="margin:8px 0 0">Yarim tundan o'tsa ham (masalan 22:00 – 01:35) to'g'ri hisoblanadi.</p></section>
-    <section class="card"><h2>Tushum</h2>${row("shCash", "Naqd", "shCashAcc", cash)}${row("shYb", "Yandex balans", "shYbAcc", yb)}${row("shCard", "Kartaga tushgan", "shCardAcc", card)}${row("shDel", "Yetkazib berish (alohida)", "shDelAcc", cash)}</section>
+    <section class="card"><h2>Tushum</h2>${row("shCash", "Naqd", "shCashAcc", cash)}${row("shYb", "Yandex balans", "shYbAcc", yb)}${row("shCard", "Kartaga tushgan", "shCardAcc", card)}${row("shBon", "Bonus", "shBonAcc", yb)}${row("shDel", "Yetkazib berish (alohida)", "shDelAcc", cash)}</section>
     <section class="card"><h2>Yo'l va yoqilg'i (ixtiyoriy)</h2>${row("shKm", "Yurilgan km")}${row("shFuel", "Yoqilg'i, so'm", "shFuelAcc", cash)}${row("shL", "Yoqilg'i, litr")}</section>
     <div id="shRes"></div><button class="primary" data-act="shsave">Saqlash</button>`;
   $("#shift").innerHTML = h; shiftCalc();
 }
-function shiftRead() { for (const id of ["shDate", "shSt", "shEn", "shCash", "shYb", "shCard", "shDel", "shKm", "shFuel", "shL", "shCashAcc", "shYbAcc", "shCardAcc", "shDelAcc", "shFuelAcc"]) { const el = $("#" + id); if (el) SH[id === "shDate" ? "date" : id === "shSt" ? "st" : id === "shEn" ? "en" : id] = el.value; } }
+function shiftRead() { for (const id of ["shDate", "shSt", "shEn", "shCash", "shYb", "shCard", "shBon", "shDel", "shKm", "shFuel", "shL", "shCashAcc", "shYbAcc", "shCardAcc", "shBonAcc", "shDelAcc", "shFuelAcc"]) { const el = $("#" + id); if (el) SH[id === "shDate" ? "date" : id === "shSt" ? "st" : id === "shEn" ? "en" : id] = el.value; } }
 function shiftCalc() {
   shiftRead(); const box = $("#shRes"); if (!box) return;
-  const inc = ["shCash", "shYb", "shCard"].reduce((s_, k) => s_ + parseNum(SH[k]), 0), del = parseNum(SH.shDel), fuel = parseNum(SH.shFuel), hrs = shiftHours(SH.st, SH.en), km = parseNum(SH.shKm);
+  const inc = ["shCash", "shYb", "shCard", "shBon"].reduce((s_, k) => s_ + parseNum(SH[k]), 0), del = parseNum(SH.shDel), fuel = parseNum(SH.shFuel), hrs = shiftHours(SH.st, SH.en), km = parseNum(SH.shKm);
   if (!inc && !del) { box.innerHTML = ""; return; }
   box.innerHTML = `<section class="balcard"><div class="bt"><span>Smena natijasi${hrs ? ` · ${SH.st}→${SH.en} (${hrs.toFixed(1).replace(".", ",")} soat)` : ""}</span></div><div class="bv"><b>${fmt(inc + del - fuel)}</b><span>so'm sof</span></div>
     <div class="bsplit"><div><span>Soatiga</span><b>${hrs ? "~" + fmt((inc - fuel) / hrs) : "—"}</b></div><div><span>1 km ga</span><b>${km ? "~" + fmt(inc / km) : "—"}</b></div></div></section>`;
@@ -4312,12 +4390,73 @@ async function shiftSave() {
   if (parseNum(SH.shCash) > 0) L.push(mk("Shaxsiy yo'lovchi (naqd)", parseNum(SH.shCash), SH.shCashAcc));
   if (parseNum(SH.shYb) > 0) L.push(mk("Yandex Pro", parseNum(SH.shYb), SH.shYbAcc));
   if (parseNum(SH.shCard) > 0) L.push(mk("Yandex Pro", parseNum(SH.shCard), SH.shCardAcc));
+  if (parseNum(SH.shBon) > 0) L.push(mk("Bonus", parseNum(SH.shBon), SH.shBonAcc));
   if (parseNum(SH.shDel) > 0) L.push(mk("Yetkazib berish xizmati", parseNum(SH.shDel), SH.shDelAcc));
   if (!L.length) return toast("Kamida bitta tushumni yozing");
   if (parseNum(SH.shFuel) > 0) L.push({ ...mk("Yoqilg'i", parseNum(SH.shFuel), SH.shFuelAcc), k: "x", fl: parseNum(SH.shL) || undefined });
   L.forEach(e => putEntry(DB, e)); await enqueue(() => saveMonth()); haptic("success"); toast("Smena saqlandi");
   for (const k of Object.keys(SH)) delete SH[k];
   view = { y: +date.slice(0, 4), m: +date.slice(5, 7) }; show("home");
+}
+/* ---------- 2.5 Ochiq smena: kun davomidagi yozuvlar smenaga o'zi qo'shiladi ---------- */
+const hmNow = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const shiftEntries = sid => allEntries().filter(e => e.sid === sid);
+function shiftSum(L) {
+  const inc = L.filter(e => e.k === "t").reduce((a, e) => a + uzsOf(e), 0), fuel = L.filter(e => e.k === "x").reduce((a, e) => a + uzsOf(e), 0);
+  return { inc, fuel, net: inc - fuel, n: L.filter(e => e.k === "t").length };
+}
+function shiftBtnHtml() {
+  const so = cfg.shOpen;
+  if (!so) return `<button class="shiftbtn" data-act="openshift"><span class="ic2 s c-green">${ic("car", 17)}</span><span><b>Smena</b><small>Boshlang: kun davomidagi tushumlar o'zi qo'shiladi</small></span>${ic("chev", 18)}</button>`;
+  const S = shiftSum(shiftEntries(so.sid));
+  return `<button class="shiftbtn shon" data-act="openshift"><span class="ic2 s c-green">${ic("car", 17)}</span><span><b>Smena ochiq · ${esc(so.st)} dan</b><small>${S.n} ta tushum · sof ${fmt(S.net)} so'm · yakunlash uchun bosing</small></span>${ic("chev", 18)}</button>`;
+}
+function taxiAskHtml() {
+  const from = dayShift(todayStr(), -60), asked = cfg.taxiAsk || [];
+  const car = (cfg.cars || []).find(c => !isTaxi(c) && !asked.includes(c) && allEntries().filter(e => e.k === "t" && e.c === CAT.CAR && e.b === c && e.d >= from).length >= 3);
+  return car ? `<div class="due"><span><b>🚕 ${esc(car)}: taksida ishlaysizmi?</b><small>Belgilasangiz, «Smena» chiqadi: soatiga daromad, eng foydali kun va vaqt</small></span><button data-act="taxiyes" data-v="${esc(car)}">Ha</button><button data-act="taxino" data-v="${esc(car)}" style="background:transparent;color:var(--hint);padding:8px 4px" aria-label="Yopish">✕</button></div>` : "";
+}
+function shiftOpenHtml() {
+  const so = cfg.shOpen;
+  if (!so) return `<section class="card"><h2>Smena davomida yozasizmi?</h2><p class="hint" style="margin:-4px 0 12px">«Boshlash» ni bosing. Bugungi Yandex, naqd, bonus va yoqilg'i yozuvlari shu smenaga o'zi qo'shiladi. Oxirida soatiga daromad chiqadi.</p><button class="primary" data-act="shstart" style="margin:0">▶  Smenani boshlash</button></section>
+    <div class="lab" style="margin:16px 4px 8px">Yoki smena oxirida jamini yozing</div>`;
+  const S = shiftSum(shiftEntries(so.sid)), now = hmNow(), mins = so.ts ? Math.max(0, Math.round((Date.now() - so.ts) / 60000)) : Math.round(shiftHours(so.st, now) * 60);
+  const dur = mins < 1 ? "Smena hozirgina boshlandi." : "Smena boshlanganiga " + `${mins >= 60 ? Math.floor(mins / 60) + " soat " : ""}${mins % 60 ? (mins % 60) + " daqiqa" : ""}`.trim() + " bo'ldi.";
+  return `<section class="balcard"><div class="bt"><span>Smena ochiq · ${esc(so.car)} · ${dmy(so.d).slice(0, 5)}, ${esc(so.st)} dan</span></div><div class="bv"><b>${fmt(S.net)}</b><span>so'm sof</span></div>
+    <div class="bsplit"><div><span>Tushum · ${S.n} ta</span><b>${fmt(S.inc)}</b></div><div><span>Yoqilg'i</span><b>${S.fuel ? "−" + fmt(S.fuel) : "—"}</b></div></div></section>
+    <section class="card"><p class="hint" style="margin:0 0 12px">Tushum va yoqilg'ini odatdagidek «Mashina → ${esc(so.car)}» ga yozavering, ular shu smenaga qo'shiladi. ${dur}</p>
+      <div class="sht"><label>Tugadi<input id="shEnd" type="time" value="${now}"></label><label>Yurilgan km<input id="shEndKm" inputmode="decimal" placeholder="ixtiyoriy"></label></div>
+      <button class="primary" data-act="shend" style="margin:14px 0 0">⏹  Smenani yakunlash</button>
+      <button class="link" data-act="shcancel" style="display:block;width:100%;margin-top:8px;text-align:center">Smenani bekor qilish</button></section>`;
+}
+async function shiftStart() {
+  const car = SH.car || (cfg.taxiCars || [])[0]; if (!car) return;
+  cfg.shOpen = { sid: "sh" + uid(), car, d: todayStr(), st: hmNow(), ts: Date.now() };
+  try { await saveCfgStore(); } catch (e) {}
+  haptic("success"); toast("Smena boshlandi. Endi yozuvlar shu smenaga qo'shiladi"); renderShift();
+}
+async function shiftEnd() {
+  const so = cfg.shOpen; if (!so) return renderShift();
+  const en = ($("#shEnd") || {}).value || hmNow(), km = parseNum(($("#shEndKm") || {}).value), L = shiftEntries(so.sid);
+  if (!L.length && !await ask("Smenada hali yozuv yo'q. Baribir yopaymi?", "Yopish")) return;
+  L.forEach(e => { e.sh = { st: so.st, en, km }; });
+  if (L.length) await enqueue(() => saveMonth());
+  cfg.shOpen = null; try { await saveCfgStore(); } catch (e) {}
+  const S = shiftSum(L), hrs = shiftHours(so.st, en);
+  haptic("success");
+  $("#shift").innerHTML = `<div class="topbar"><button class="ib" data-act="goback" aria-label="Orqaga">${ic("back")}</button><b>Smena yakunlandi</b><span class="ib ghost"></span></div>
+    <section class="balcard"><div class="bt"><span>${esc(so.car)} · ${dmy(so.d).slice(0, 5)} · ${esc(so.st)}→${esc(en)}${hrs ? ` (${hrs.toFixed(1).replace(".", ",")} soat)` : ""}</span></div><div class="bv"><b>${fmt(S.net)}</b><span>so'm sof</span></div>
+    <div class="bsplit"><div><span>Soatiga</span><b>${hrs ? "~" + fmt(S.net / hrs) : "—"}</b></div><div><span>1 km ga</span><b>${km ? "~" + fmt(S.inc / km) : "—"}</b></div></div>
+    <div class="bsplit"><div><span>Tushum · ${S.n} ta</span><b>${fmt(S.inc)}</b></div><div><span>Yoqilg'i</span><b>${S.fuel ? "−" + fmt(S.fuel) : "—"}</b></div></div></section>
+    <button class="primary" data-act="goback">Tayyor</button>`;
+}
+async function shiftCancel() {
+  const so = cfg.shOpen; if (!so) return renderShift();
+  if (!await ask("Smena bekor qilinsinmi? Yozuvlar o'chmaydi, faqat smenadan chiqariladi.", "Bekor qilish")) return;
+  const L = shiftEntries(so.sid); L.forEach(e => { delete e.sid; delete e.sh; });
+  if (L.length) await enqueue(() => saveMonth());
+  cfg.shOpen = null; try { await saveCfgStore(); } catch (e) {}
+  toast("Smena bekor qilindi"); renderShift();
 }
 /* ================= YOQILG'I VA MASHINA TAHLILI (2.4) ================= */
 const FUELS = ["AI-80", "AI-92", "AI-95", "Propan", "Metan"];
@@ -4673,6 +4812,10 @@ document.addEventListener("click", ev => {
   if (t.dataset.scat) { Object.assign(SQ, { q: "", k: "", per: "all", acc: "", cat: t.dataset.scat, min: "", max: "", page: 1 }); if ($("#sq")) $("#sq").value = ""; return show("search"); }
   if (a === "fixbal") return fixBalance();
   if (a === "openshift") return show("shift");
+  if (a === "shstart") return shiftStart();
+  if (a === "shend") return shiftEnd();
+  if (a === "shcancel") return shiftCancel();
+  if (a === "taxiyes" || a === "taxino") { const v = t.dataset.v; if (a === "taxiyes") cfg.taxiCars = [...new Set([...(cfg.taxiCars || []), v])]; else cfg.taxiAsk = [...new Set([...(cfg.taxiAsk || []), v])]; saveCfgStore().catch(() => {}); haptic("select"); if (a === "taxiyes") toast("Belgilandi. «Smena» tugmasi bosh oynada"); return renderHome(); }
   if (a === "ddcat") { DD = t.dataset.v || ""; haptic("select"); return redrawCard("ddCard", donutCard(view.y, view.m)); }
   if (a === "calday") { CALD = CALD === t.dataset.v ? "" : t.dataset.v; haptic("select"); return redrawCard("calCard", calCard(view.y, view.m)); }
   if (a === "stopen") { const [yy, mm] = t.dataset.v.split("-").map(Number); return openStory(yy, mm); }
@@ -4688,7 +4831,7 @@ document.addEventListener("click", ev => {
   if (a === "repeat") return repeatEntry();
   if (a === "opencats") { CS.cat = null; CS.kw = null; return leaveSettings().then(ok => ok && show("cats")); }
   if (a && a.startsWith("cs")) return catsAct(a, t.dataset.v);
-  if (a === "taxi") { const v = t.dataset.v; cfg.taxiCars = isTaxi(v) ? cfg.taxiCars.filter(x => x !== v) : [...(cfg.taxiCars || []), v]; saveCfgStore().catch(() => {}); t.classList.toggle("on", isTaxi(v)); haptic("select"); return; }
+  if (a === "taxi") { const v = t.dataset.v; cfg.taxiCars = isTaxi(v) ? cfg.taxiCars.filter(x => x !== v) : [...(cfg.taxiCars || []), v]; cfg.taxiAsk = [...new Set([...(cfg.taxiAsk || []), v])]; saveCfgStore().catch(() => {}); t.classList.toggle("on", isTaxi(v)); haptic("select"); return; }
   if (a === "opensettings") return show("settings");
   if (a === "opensearch") return show("search");
   if (a === "openinbox") { const ib = $("#inboxBox section"); if (ib) ib.scrollIntoView({ behavior: "smooth", block: "start" }); else toast("Botdan yangi yozuv yo'q. Botga «non 12000 naqd» kabi yozsangiz, shu yerda chiqadi."); return; }
